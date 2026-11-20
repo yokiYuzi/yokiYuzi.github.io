@@ -23,101 +23,6 @@
     });"></script>
 
   <style>
-    .post-header { margin-bottom: 2rem; }
-    .post-header h1 {
-      font-size: clamp(1.05rem, 2.4vw, 1.55rem);
-      color: var(--accent);
-      letter-spacing: 0.03em;
-      line-height: 1.45;
-      margin-bottom: 0.45rem;
-    }
-    .post-header .meta { font-size: 0.76rem; color: var(--muted); }
-
-    .post-body { line-height: 1.88; }
-    .post-body h2 {
-      color: var(--accent);
-      font-size: 0.84rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      margin: 2rem 0 0.75rem;
-      padding-bottom: 0.35rem;
-      border-bottom: 1px solid var(--line);
-    }
-    .post-body h3 {
-      color: var(--text);
-      font-size: 0.88rem;
-      margin: 1.3rem 0 0.4rem;
-      letter-spacing: 0.06em;
-    }
-    .post-body p  { margin-bottom: 0.9rem; }
-    .post-body ul, .post-body ol { padding-left: 1.4rem; margin-bottom: 0.9rem; }
-    .post-body li { margin: 0.38rem 0; }
-
-    .katex-display {
-      overflow-x: auto;
-      margin: 1.3rem 0;
-      padding: 0.9rem 1.2rem;
-      background: var(--surface-alt);
-      border-left: 3px solid var(--accent);
-    }
-
-    .post-figure {
-      margin: 1.6rem 0;
-      text-align: center;
-    }
-    .post-figure img {
-      width: 100%;
-      max-width: 820px;
-      height: auto;
-      border: 1px solid var(--line);
-      box-shadow: 0 3px 16px var(--glow);
-      transition: box-shadow 0.25s;
-    }
-    .post-figure img:hover { box-shadow: 0 5px 24px var(--glow-strong); }
-    .post-figure figcaption {
-      margin-top: 0.45rem;
-      font-size: 0.74rem;
-      color: var(--muted);
-      letter-spacing: 0.06em;
-    }
-
-    .result-table {
-      border-collapse: collapse;
-      font-size: 0.80rem;
-      width: 100%;
-      overflow-x: auto;
-      display: block;
-      margin: 1rem 0;
-    }
-    .result-table th, .result-table td {
-      border: 1px solid var(--line);
-      padding: 0.38rem 0.72rem;
-      white-space: nowrap;
-    }
-    .result-table th { background: var(--surface-alt); color: var(--accent); }
-    .result-table td:first-child { color: var(--accent2); font-weight: bold; }
-
-    .highlight-box {
-      background: var(--surface-alt);
-      border-left: 3px solid var(--accent2);
-      padding: 0.75rem 1rem;
-      margin: 1rem 0;
-      font-size: 0.88rem;
-    }
-    .highlight-box strong { color: var(--accent2); }
-
-    .divider { border: none; border-top: 1px solid var(--line); margin: 2.4rem 0; }
-
-    .back-link {
-      display: inline-block;
-      margin-bottom: 2rem;
-      font-size: 0.78rem;
-      color: var(--muted);
-      letter-spacing: 0.08em;
-      text-decoration: none;
-    }
-    .back-link:hover { color: var(--accent); }
-
     .block-diagram {
       font-family: monospace;
       font-size: 0.82rem;
@@ -131,8 +36,9 @@
     }
   </style>
   <link rel="stylesheet" href="/css/jade-pages.css">
+  <link rel="stylesheet" href="/css/blog-post.css">
 </head>
-<body class="jade-page page--blog jade-reading">
+<body class="jade-page page--blog blog-post">
 
   <header>
     <div class="container nav">
@@ -141,7 +47,7 @@
         <a href="/">Home</a>
         <a href="/resume/">Resume</a>
         <a href="/archives/">Archives</a>
-        <a href="/blog/">Blog</a>
+        <a class="nav-active" href="/blog/" aria-current="location">Blog</a>
         <a href="/column/">Column</a>
         <a href="/visitors/">Visitors</a>
         <a href="/guestbook/">Guestbook</a>
@@ -150,7 +56,9 @@
   </header>
 
   <main class="container">
-    <a class="back-link" href="/blog/">← Back to Blog</a>
+    <div class="post-tools">
+      <a class="back-link" href="/blog/">Back to Blog</a>
+    </div>
 
     <article>
       <div class="post-header">
@@ -234,6 +142,7 @@ s(k) ──► [ H_p(z) ] ──► u(k) ──► [ H(z) ] ──► y(k)
         </p>
 
         <h3>Algorithm parameters</h3>
+        <div class="table-scroll" tabindex="0">
         <table class="result-table">
           <thead>
             <tr>
@@ -248,6 +157,7 @@ s(k) ──► [ H_p(z) ] ──► u(k) ──► [ H(z) ] ──► y(k)
             <tr><td>Input signal</td><td>$s(k)$</td><td>White noise, $\sigma^2_s = 1$</td></tr>
           </tbody>
         </table>
+        </div>
 
         <!-- ── 4. Weight Trajectories ── -->
         <hr class="divider">
@@ -261,7 +171,7 @@ s(k) ──► [ H_p(z) ] ──► u(k) ──► [ H(z) ] ──► y(k)
         <div class="post-figure">
           <figure>
             <img src="/blog/images/midterm2-p2/iir-weights.png"
-                 alt="IIR LMS weight trajectories for a0, a1, a2, b1, b2 over 80,000 iterations">
+                 alt="IIR LMS weight trajectories for a0, a1, a2, b1, b2 over 80,000 iterations" width="1773" height="1154" loading="lazy">
             <figcaption>
               Fig. 1 — IIR LMS weight trajectories.
               Dashed horizontal lines mark the optimal values
@@ -272,6 +182,7 @@ s(k) ──► [ H_p(z) ] ──► u(k) ──► [ H(z) ] ──► y(k)
 
         <div class="highlight-box">
           <strong>Converged weights vs. optimal:</strong>
+          <div class="table-scroll" tabindex="0">
           <table class="result-table" style="margin-top:0.5rem;">
             <thead>
               <tr>
@@ -288,6 +199,7 @@ s(k) ──► [ H_p(z) ] ──► u(k) ──► [ H(z) ] ──► y(k)
               <tr><td>$b_2$</td><td>$-0.800$</td><td>$\approx -0.800$</td></tr>
             </tbody>
           </table>
+          </div>
         </div>
 
         <!-- ── 5. Learning Curve ── -->
@@ -301,7 +213,7 @@ s(k) ──► [ H_p(z) ] ──► u(k) ──► [ H(z) ] ──► y(k)
         <div class="post-figure">
           <figure>
             <img src="/blog/images/midterm2-p2/learning-curve.png"
-                 alt="Average IIR LMS learning curve over 50 trials">
+                 alt="Average IIR LMS learning curve over 50 trials" width="1779" height="1154" loading="lazy">
             <figcaption>
               Fig. 2 — Average learning curve (50 trials).
               $T_\text{MSE} \approx 3.4 \times 10^3$ iterations;
@@ -332,7 +244,7 @@ s(k) ──► [ H_p(z) ] ──► u(k) ──► [ H(z) ] ──► y(k)
         <div class="post-figure">
           <figure>
             <img src="/blog/images/midterm2-p2/freq-response.png"
-                 alt="Magnitude and phase responses of H_p(z), H(z), and cascade H(z)H_p(z)">
+                 alt="Magnitude and phase responses of H_p(z), H(z), and cascade H(z)H_p(z)" width="1776" height="1158" loading="lazy">
             <figcaption>
               Fig. 3 — Frequency responses.
               <em>Top:</em> magnitude (dB) of $H_p(z)$ (blue), $H(z)$ (orange),

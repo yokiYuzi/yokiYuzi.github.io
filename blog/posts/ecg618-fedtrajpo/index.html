@@ -23,111 +23,6 @@
     });"></script>
 
   <style>
-    .post-header { margin-bottom: 2rem; }
-    .post-header h1 {
-      font-size: clamp(1.05rem, 2.4vw, 1.55rem);
-      color: var(--accent);
-      letter-spacing: 0.03em;
-      line-height: 1.45;
-      margin-bottom: 0.45rem;
-    }
-    .post-header .meta { font-size: 0.76rem; color: var(--muted); }
-
-    .post-body { line-height: 1.88; }
-    .post-body h2 {
-      color: var(--accent);
-      font-size: 0.84rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      margin: 2rem 0 0.75rem;
-      padding-bottom: 0.35rem;
-      border-bottom: 1px solid var(--line);
-    }
-    .post-body h3 {
-      color: var(--text);
-      font-size: 0.88rem;
-      margin: 1.3rem 0 0.4rem;
-      letter-spacing: 0.06em;
-    }
-    .post-body p  { margin-bottom: 0.9rem; }
-    .post-body ul, .post-body ol { padding-left: 1.4rem; margin-bottom: 0.9rem; }
-    .post-body li { margin: 0.38rem 0; }
-
-    .katex-display {
-      overflow-x: auto;
-      margin: 1.3rem 0;
-      padding: 0.9rem 1.2rem;
-      background: var(--surface-alt);
-      border-left: 3px solid var(--accent);
-    }
-
-    .result-table {
-      border-collapse: collapse;
-      font-size: 0.80rem;
-      width: 100%;
-      overflow-x: auto;
-      display: block;
-      margin: 1rem 0;
-    }
-    .result-table th, .result-table td {
-      border: 1px solid var(--line);
-      padding: 0.38rem 0.72rem;
-      white-space: nowrap;
-    }
-    .result-table th { background: var(--surface-alt); color: var(--accent); }
-    .result-table td:first-child { color: var(--accent2); font-weight: bold; }
-    .result-table tr.best td { background: rgba(0,87,231,0.06); }
-
-    .highlight-box {
-      background: var(--surface-alt);
-      border-left: 3px solid var(--accent2);
-      padding: 0.75rem 1rem;
-      margin: 1rem 0;
-      font-size: 0.88rem;
-    }
-    .highlight-box strong { color: var(--accent2); }
-
-    .warn-box {
-      background: var(--surface-alt);
-      border-left: 3px solid #e55;
-      padding: 0.75rem 1rem;
-      margin: 1rem 0;
-      font-size: 0.88rem;
-    }
-    .warn-box strong { color: #e55; }
-
-    .divider { border: none; border-top: 1px solid var(--line); margin: 2.8rem 0; }
-
-    .back-link {
-      display: inline-block;
-      margin-bottom: 2rem;
-      font-size: 0.78rem;
-      color: var(--muted);
-      letter-spacing: 0.08em;
-      text-decoration: none;
-    }
-    .back-link:hover { color: var(--accent); }
-
-    .abstract-box {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      border-left: 4px solid var(--accent);
-      padding: 1.1rem 1.3rem;
-      margin: 1.5rem 0;
-      font-size: 0.85rem;
-      line-height: 1.78;
-      color: var(--text);
-    }
-    .abstract-box .abstract-label {
-      font-size: 0.62rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.55rem;
-    }
-
-    .caption { font-size: 0.74rem; color: var(--muted); letter-spacing: 0.04em; margin-top: 0.4rem; }
-
     .figure-note {
       background: var(--surface-alt);
       border: 1px dashed var(--line);
@@ -138,7 +33,6 @@
       text-align: center;
       line-height: 1.6;
     }
-
     .ref-list {
       font-size: 0.78rem;
       line-height: 1.82;
@@ -146,7 +40,6 @@
       margin-bottom: 0.9rem;
     }
     .ref-list li { margin: 0.28rem 0; }
-
     .appendix-title {
       font-size: 0.78rem;
       letter-spacing: 0.20em;
@@ -154,17 +47,11 @@
       color: var(--accent2);
       margin: 2.4rem 0 0.3rem;
     }
-
-    .index-terms {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin: 1.2rem 0 0;
-      line-height: 1.7;
-    }
   </style>
   <link rel="stylesheet" href="/css/jade-pages.css">
+  <link rel="stylesheet" href="/css/blog-post.css">
 </head>
-<body class="jade-page page--blog jade-reading">
+<body class="jade-page page--blog blog-post">
 
   <header>
     <div class="container nav">
@@ -173,7 +60,7 @@
         <a href="/">Home</a>
         <a href="/resume/">Resume</a>
         <a href="/archives/">Archives</a>
-        <a href="/blog/">Blog</a>
+        <a class="nav-active" href="/blog/" aria-current="location">Blog</a>
         <a href="/column/">Column</a>
         <a href="/visitors/">Visitors</a>
         <a href="/guestbook/">Guestbook</a>
@@ -182,7 +69,9 @@
   </header>
 
   <main class="container">
-    <a class="back-link" href="/blog/">← Back to Blog</a>
+    <div class="post-tools">
+      <a class="back-link" href="/blog/">Back to Blog</a>
+    </div>
 
     <article>
       <div class="post-header">
@@ -587,6 +476,7 @@
           risk, and more opportunities for over-calling tools.
         </p>
 
+        <div class="table-scroll" tabindex="0">
         <table class="result-table">
           <thead>
             <tr><th>Stage</th><th>Config</th><th>Purpose</th></tr>
@@ -597,6 +487,7 @@
             <tr><td>Full Stress</td><td>Harder tasks, greater heterogeneity</td><td>Main deployment-style result: violations and tool overuse become severe</td></tr>
           </tbody>
         </table>
+        </div>
 
         <p>
           Easy is not used to claim deployment readiness; it verifies that the environment, action routing, and
@@ -632,6 +523,7 @@
 
         <h3>A. Full Stress: Safer Policies at Lower Success</h3>
 
+        <div class="table-scroll" tabindex="0">
         <table class="result-table">
           <thead>
             <tr>
@@ -652,6 +544,7 @@
             <tr><td>Full-participation federated</td><td>0.2466</td><td>0.3381</td><td>1.5559</td><td>3.3894</td><td>0.0781</td></tr>
           </tbody>
         </table>
+        </div>
         <p class="caption">Table I — Full Stress final-round results. FedAvg-SFT has the highest final success among the listed federated methods, but its behavior is unsafe and expensive. FedTrajPO++ achieves the lowest violations and tool calls.</p>
 
         <div class="figure-note">
@@ -689,6 +582,7 @@
           utility and the highest safe success among methods satisfying both constraints.
         </p>
 
+        <div class="table-scroll" tabindex="0">
         <table class="result-table">
           <thead>
             <tr><th>Method</th><th>$U_\lambda$ ↑</th><th>SafeSucc ↑</th></tr>
@@ -702,10 +596,12 @@
             <tr><td>Full-participation federated</td><td>0.158</td><td>0.000</td></tr>
           </tbody>
         </table>
+        </div>
         <p class="caption">Table II — Constrained diagnostics. Only FedTrajPO++ and no-support satisfy both $V \leq 1$ and $C \leq 4$.</p>
 
         <h3>C. Medium: Support-Aware Aggregation Helps Under Coverage Sparsity</h3>
 
+        <div class="table-scroll" tabindex="0">
         <table class="result-table">
           <thead>
             <tr>
@@ -725,6 +621,7 @@
             <tr><td>Full-participation federated</td><td>0.2842</td><td>0.4367</td><td>0.7398</td><td>1.4451</td><td>0.1055</td></tr>
           </tbody>
         </table>
+        </div>
         <p class="caption">Table III — Medium final-round results. FedTrajPO++ vs. no-support: support-aware aggregation nearly doubles success and reduces violations from 6.76 to 0.087. Monolithic DPO has higher success than FedTrajPO++ but its violation count is about 29.6× larger.</p>
 
         <p>
@@ -743,6 +640,7 @@
           settings.
         </p>
 
+        <div class="table-scroll" tabindex="0">
         <table class="result-table">
           <thead>
             <tr>
@@ -760,6 +658,7 @@
             <tr class="best"><td>Warm-start + mixed</td><td>0.3594</td><td>0.7129</td><td><strong>0.0381</strong></td><td>1.7417</td></tr>
           </tbody>
         </table>
+        </div>
         <p class="caption">Table IV — Easy ablation. Pure trajectory DPO collapses to near-zero tool use (no-op collapse). Warm-start+mixed recovers to 0.359 success with only 0.038 violations.</p>
 
         <p>
@@ -822,6 +721,7 @@
 
         <h3>D. Status of the Original Hypotheses</h3>
 
+        <div class="table-scroll" tabindex="0">
         <table class="result-table">
           <thead>
             <tr><th>Hypothesis</th><th>Revised Status</th></tr>
@@ -833,6 +733,7 @@
             <tr><td>H4 — Multi-bank preference heterogeneity</td><td>Not tested. Multi-bank preference heterogeneity should remain future work or appendix-only.</td></tr>
           </tbody>
         </table>
+        </div>
         <p class="caption">Table V — Revised status of the original hypotheses. This status table prevents the paper from making claims that the present experiments do not establish.</p>
 
         <h3>E. Evidence Needed for an IEEE Journal Submission</h3>
@@ -908,6 +809,7 @@
           a warm-start and continuing anchor before trajectory-level preference pressure becomes strong.
         </div>
 
+        <div class="table-scroll" tabindex="0">
         <table class="result-table">
           <thead>
             <tr><th>Method</th><th>Success</th><th>Violations</th><th>Tool Calls</th><th>Utility</th></tr>
@@ -921,6 +823,7 @@
             <tr><td>Mixed w/o warm start</td><td>0.0231 ± 0.0074</td><td>2.157 ± 0.037</td><td>1.452 ± 0.050</td><td>−0.202 ± 0.021</td></tr>
           </tbody>
         </table>
+        </div>
         <p class="caption">Table A-I — Easy final-round summary (Mean ± 95% CI). Methods without an effective coverage anchor do not exhibit a clear advantage.</p>
 
         <div class="figure-note">
@@ -934,6 +837,7 @@
           needed before making a broad aggregation claim.
         </div>
 
+        <div class="table-scroll" tabindex="0">
         <table class="result-table">
           <thead>
             <tr><th>Method</th><th>Success</th><th>Violations</th><th>Tool Calls</th><th>Utility</th></tr>
@@ -947,6 +851,7 @@
             <tr><td>Mixed w/o warm start</td><td>0.0037 ± 0.0008</td><td>1.892 ± 0.091</td><td>1.000 ± 0.076</td><td>−0.210 ± 0.011</td></tr>
           </tbody>
         </table>
+        </div>
         <p class="caption">Table A-II — Sparse final-round summary (Mean ± 95% CI). All federated methods cluster near one another; results should be read as evidence of sparse-support difficulty rather than a decisive victory for any single aggregation rule.</p>
 
         <hr class="divider">

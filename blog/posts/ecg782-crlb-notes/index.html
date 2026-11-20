@@ -24,154 +24,10 @@
       ]
     });"></script>
 
-  <style>
-    .post-header { margin-bottom: 2rem; }
-    .post-header h1 {
-      font-size: clamp(1.05rem, 2.4vw, 1.55rem);
-      color: var(--accent);
-      letter-spacing: 0.03em;
-      line-height: 1.45;
-      margin-bottom: 0.45rem;
-    }
-    .post-header .meta { font-size: 0.76rem; color: var(--muted); }
-    .pdf-download { margin-top: 0.8rem; }
-    .pdf-download a {
-      display: inline-block;
-      font-size: 0.78rem;
-      letter-spacing: 0.04em;
-      color: var(--accent);
-      border: 1px solid var(--accent);
-      padding: 0.4rem 0.9rem;
-      transition: background 0.18s, color 0.18s;
-    }
-    .pdf-download a:hover {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .post-body { line-height: 1.88; }
-    .post-body h2 {
-      color: var(--accent);
-      font-size: 0.84rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      margin: 2.4rem 0 0.75rem;
-      padding-bottom: 0.35rem;
-      border-bottom: 1px solid var(--line);
-      scroll-margin-top: 1rem;
-    }
-    .post-body h3 {
-      color: var(--text);
-      font-size: 0.88rem;
-      margin: 1.3rem 0 0.4rem;
-      letter-spacing: 0.06em;
-      scroll-margin-top: 1rem;
-    }
-    .post-body p  { margin-bottom: 0.9rem; }
-    .post-body ul, .post-body ol { padding-left: 1.4rem; margin-bottom: 0.9rem; }
-    .post-body li { margin: 0.35rem 0; }
-    .post-body li > ul, .post-body li > ol { margin-top: 0.35rem; margin-bottom: 0; }
-
-    .katex-display {
-      overflow-x: auto;
-      margin: 1.3rem 0;
-      padding: 0.9rem 1.2rem;
-      background: var(--surface-alt);
-      border-left: 3px solid var(--accent);
-    }
-
-    .info-table {
-      border-collapse: collapse;
-      font-size: 0.88rem;
-      width: 100%;
-      margin: 1rem 0 1.5rem;
-    }
-    .info-table td { border: 1px solid var(--line); padding: 0.4rem 0.8rem; }
-    .info-table td:first-child { color: var(--muted); width: 34%; }
-
-    .post-body table {
-      border-collapse: collapse;
-      font-size: 0.82rem;
-      width: 100%;
-      overflow-x: auto;
-      display: block;
-      margin: 1rem 0 1.6rem;
-    }
-    .post-body table th, .post-body table td {
-      border: 1px solid var(--line);
-      padding: 0.45rem 0.8rem;
-      text-align: left;
-      vertical-align: top;
-    }
-    .post-body table th { background: var(--surface-alt); color: var(--accent); white-space: nowrap; }
-
-    .post-body blockquote {
-      background: var(--surface-alt);
-      border-left: 3px solid var(--accent2);
-      padding: 0.75rem 1.1rem;
-      margin: 1.1rem 0;
-      font-size: 0.88rem;
-    }
-    .post-body blockquote p { margin-bottom: 0.5rem; }
-    .post-body blockquote p:last-child,
-    .post-body blockquote ol:last-child,
-    .post-body blockquote ul:last-child { margin-bottom: 0; }
-
-    .post-body pre {
-      background: var(--surface-alt);
-      border: 1px solid var(--line);
-      border-left: 3px solid var(--accent);
-      padding: 1rem 1.2rem;
-      margin: 1.2rem 0;
-      overflow-x: auto;
-      font-size: 0.76rem;
-      line-height: 1.65;
-    }
-    .post-body pre code {
-      font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
-      white-space: pre;
-    }
-
-    .post-body hr {
-      border: none;
-      border-top: 1px solid var(--line);
-      margin: 2.5rem 0;
-    }
-
-    .toc-box {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      padding: 1rem 1.3rem;
-      margin: 1.4rem 0 2rem;
-      font-size: 0.85rem;
-    }
-    .toc-box .toc-title {
-      color: var(--accent);
-      font-size: 0.72rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      margin-bottom: 0.6rem;
-    }
-    .toc-box ol { margin: 0; padding-left: 1.3rem; columns: 2; column-gap: 1.6rem; }
-    .toc-box li { margin: 0.3rem 0; break-inside: avoid; }
-    .toc-box a { color: var(--text); }
-    .toc-box a:hover { color: var(--accent); }
-    @media (max-width: 640px) { .toc-box ol { columns: 1; } }
-
-    .divider { border: none; border-top: 1px solid var(--line); margin: 2.5rem 0; }
-
-    .back-link {
-      display: inline-block;
-      margin-bottom: 1.4rem;
-      font-size: 0.78rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-    .back-link::before { content: "← "; }
-  </style>
   <link rel="stylesheet" href="/css/jade-pages.css">
+  <link rel="stylesheet" href="/css/blog-post.css">
 </head>
-<body class="jade-page page--blog jade-reading">
+<body class="jade-page page--blog blog-post">
   <header>
     <div class="container nav">
       <a class="brand" href="/"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 40"><ellipse cx="28" cy="20" rx="25" ry="10" transform="rotate(-26 28 20)" fill="none" stroke="#886537" stroke-width="1.4"/><ellipse cx="28" cy="20" rx="23.5" ry="10.5" transform="rotate(-26 28 20)" fill="none" stroke="#D6B674" stroke-width=".7"/><circle cx="47" cy="11" r="1.8" fill="#886537"/><circle cx="13" cy="26" r="1.2" fill="#D6B674"/></svg><span>Chang Wang</span></a>
@@ -179,7 +35,7 @@
         <a href="/">Home</a>
         <a href="/resume/">Resume</a>
         <a href="/archives/">Archives</a>
-        <a href="/blog/">Blog</a>
+        <a class="nav-active" href="/blog/" aria-current="location">Blog</a>
         <a href="/column/">Column</a>
         <a href="/visitors/">Visitors</a>
         <a href="/guestbook/">Guestbook</a>
@@ -188,9 +44,11 @@
   </header>
 
   <main class="container">
-    <a class="back-link" href="/blog/">Back to Blog</a>
+    <div class="post-tools">
+      <a class="back-link" href="/blog/">返回博客</a>
+    </div>
 
-    <article class="section post-body">
+    <article class="post-body">
 
       <div class="post-header">
         <h1>Cramér–Rao 下界（CRLB）学习整理——从 MVU 估计到参数变换</h1>
@@ -202,7 +60,7 @@
         </span>
         <div class="pdf-download">
           <a href="/blog/files/ecg782-crlb-notes.pdf" download>
-            ⬇ 下载 PDF 版学习笔记
+            下载 PDF 版学习笔记
           </a>
         </div>
       </div>
@@ -240,7 +98,7 @@
 <h2 id="全景地图这几节在讲一条什么样的逻辑链">0.
 全景地图：这几节在讲一条什么样的逻辑链</h2>
 <p>先把主线拎出来，后面所有细节都挂在这条链上：</p>
-<pre><code>怎么衡量一个估计量的好坏？            →  mse = var + bias²        (2.6)
+<pre tabindex="0"><code>怎么衡量一个估计量的好坏？            →  mse = var + bias²        (2.6)
     ↓ 直接最小化 mse 做不到（最优解依赖未知的 θ）
 先强制无偏，再最小化方差              →  MVU 估计量
     ↓ MVU 存在吗？找得到吗？
@@ -315,6 +173,7 @@ class="math inline">\(b\)</span>。</p>
 <p><strong>核心结论：平均（或增加数据）能压方差，压不掉偏差。</strong></p>
 </blockquote>
 <h3 id="图-2.2-怎么读">1.3 图 2.2 怎么读</h3>
+<div class="table-scroll" tabindex="0">
 <table>
 <colgroup>
 <col style="width: 25%" />
@@ -346,6 +205,7 @@ class="math inline">\(b\)</span>。</p>
 </tr>
 </tbody>
 </table>
+</div>
 <ul>
 <li>(a)：越来越准地锁定真值</li>
 <li>(b)：越来越<strong>自信地锁定一个错值</strong>——n
@@ -408,6 +268,7 @@ class="math inline">\(\hat\theta_3\)</span> <strong>相交</strong> ⟹
 <h3 id="一个函数两种读法">2.1 一个函数，两种读法</h3>
 <p><strong>似然函数和 PDF 是同一个函数 <span
 class="math inline">\(p(\mathbf{x};\theta)\)</span>，只是"把谁当变量"反过来了。</strong></p>
+<div class="table-scroll" tabindex="0">
 <table>
 <colgroup>
 <col style="width: 25%" />
@@ -439,6 +300,7 @@ class="math inline">\(\mathbf{x}\)</span>（已观测到）</td>
 </tr>
 </tbody>
 </table>
+</div>
 <p>估计问题里数据已知、θ
 未知，所以要反过来看。<strong>似然函数本质上是给每个候选 θ
 打分。</strong></p>
@@ -473,6 +335,7 @@ p(\mathbf{x};A)=-\frac{N}{2}\ln(2\pi\sigma^2)-\frac{1}{2\sigma^2}\sum_{n=0}^{N-1
 <p>高斯情形下这是 <span class="math inline">\(A\)</span>
 的<strong>二次函数</strong>（开口向下的抛物线），求导一次即可解出峰值。</p>
 <h3 id="三个常见误区">2.5 三个常见误区</h3>
+<div class="table-scroll" tabindex="0">
 <table>
 <colgroup>
 <col style="width: 50%" />
@@ -504,6 +367,7 @@ class="math inline">\(p(\mathbf{x}\|\theta)\)</span> 一样</td>
 </tr>
 </tbody>
 </table>
+</div>
 <hr />
 <h2 id="估计精度从哪里来3.3-节">3. 估计精度从哪里来（3.3 节）</h2>
 <p>Kay 用同一个例子给了<strong>三个层次</strong>的解释。</p>
@@ -518,6 +382,7 @@ class="math inline">\(\hat A=x[0]\)</span>：</p>
 <p>固定 <span class="math inline">\(x[0]=3\)</span>，把 <span
 class="math inline">\(p(x[0];A)\)</span> 画成 <span
 class="math inline">\(A\)</span> 的函数：</p>
+<div class="table-scroll" tabindex="0">
 <table>
 <colgroup>
 <col style="width: 25%" />
@@ -552,6 +417,7 @@ class="math inline">\(p_1(3;A{=}3)\delta=1.20\delta\)</span>，<strong>相差约
 </tr>
 </tbody>
 </table>
+</div>
 <p><strong>机制</strong>：<span class="math inline">\(\sigma^2\)</span>
 小 ⟹ PDF 对 <span class="math inline">\(A\)</span> 依赖强 ⟹
 一次观测能排除更多候选值 ⟹ 信息量大。</p>
@@ -577,6 +443,7 @@ A)=\sigma^2=\frac{1}{I(A)}\]</span></p>
 class="math inline">\(=\sigma^2\)</span></strong>，且 <span
 class="math inline">\(\hat A=x[0]\)</span> 正好达到它。</p>
 <h3 id="极限检验">3.4 极限检验</h3>
+<div class="table-scroll" tabindex="0">
 <table>
 <colgroup>
 <col style="width: 25%" />
@@ -608,6 +475,7 @@ class="math inline">\(\hat A=x[0]\)</span> 正好达到它。</p>
 </tr>
 </tbody>
 </table>
+</div>
 <hr />
 <h2 id="crlb-定理3.4-节theorem-3.1">4. CRLB 定理（3.4 节，Theorem
 3.1）</h2>
@@ -674,6 +542,7 @@ class="math inline">\(s\)</span> 成比例——这正是可达条件 (3.7)
 的来源。</strong></p>
 <h3 id="与-mle-的关系">4.5 与 MLE 的关系</h3>
 <p>同一个对数似然，两种用法：</p>
+<div class="table-scroll" tabindex="0">
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -702,6 +571,7 @@ class="math inline">\(\hat\theta\)</span></td>
 </tr>
 </tbody>
 </table>
+</div>
 <p>深层联系：<strong>MLE 是渐近有效的</strong>——<span
 class="math inline">\(N\to\infty\)</span> 时 MLE 渐近无偏且方差趋于
 CRLB（第 7 章）。</p>
@@ -797,6 +667,7 @@ class="math inline">\(\theta=g(\mathbf{x})\)</span>。导数是直线 ⟹
 <p><span class="math display">\[\ln
 p(\mathbf{x};\theta)=\text{const}(\mathbf{x})-\frac{I}{2}\big(\theta-g(\mathbf{x})\big)^2\]</span></p>
 <p>于是全部含义都清楚了：</p>
+<div class="table-scroll" tabindex="0">
 <table>
 <colgroup>
 <col style="width: 50%" />
@@ -824,6 +695,7 @@ p(\mathbf{x};\theta)=\text{const}(\mathbf{x})-\frac{I}{2}\big(\theta-g(\mathbf{x
 </tr>
 </tbody>
 </table>
+</div>
 <p>(3.7) 的苛刻之处：<strong>θ
 只能以"孤零零被减掉"的方式出现</strong>，外面再乘一个纯 θ
 的系数。数据和参数必须干净地分离。</p>
@@ -924,6 +796,7 @@ s&#39;&#39;}_{\text{第二因子求导}}\]</span></p>
 p}{\partial\theta^2}=\frac{1}{\sigma^2}\sum_{n=0}^{N-1}\Big\{\big(x[n]-s[n;\theta]\big)s&#39;&#39;[n]-\big(s&#39;[n]\big)^2\Big\}\]</span></p>
 <h3 id="取期望为什么结果只剩信号">7.2 取期望：为什么结果只剩信号 ⭐</h3>
 <p><strong>先分清谁是随机的：</strong></p>
+<div class="table-scroll" tabindex="0">
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -958,6 +831,7 @@ class="math inline">\(n,\theta\)</span> 的确定函数</td>
 </tr>
 </tbody>
 </table>
+</div>
 <p><strong>整个二阶导里唯一的随机成分是 <span
 class="math inline">\(x[n]\)</span>，且以一次方（线性）出现</strong>——这意味着只需噪声的<strong>一阶矩</strong>。</p>
 <p><strong>第一项</strong>：<span
@@ -1002,6 +876,7 @@ w[n]s&#39;[n]\)</span>：</p>
 <p><span class="math display">\[I(\theta)=\frac{1}{\sigma^4}\sum_n\sum_m
 s&#39;[n]s&#39;[m]\underbrace{E[w[n]w[m]]}_{=\sigma^2\delta[n-m]}=\frac{1}{\sigma^2}\sum_n(s&#39;[n])^2\quad\checkmark\]</span></p>
 <p>两条路径用到的假设不同，很有启发：</p>
+<div class="table-scroll" tabindex="0">
 <table>
 <colgroup>
 <col style="width: 50%" />
@@ -1027,6 +902,7 @@ class="math inline">\(E[w[n]w[m]]=\sigma^2\delta[n-m]\)</span>（零均值 +
 </tr>
 </tbody>
 </table>
+</div>
 <p><strong>高斯性</strong>在更早就用掉了——它决定了 <span
 class="math inline">\(\ln p\)</span> 是二次型。</p>
 <h3 id="结果怎么读几何图像">7.5 结果怎么读：几何图像</h3>
@@ -1060,6 +936,7 @@ class="math inline">\(w[n]s&#39;&#39;[n]\)</span>——观测曲率围绕平均�
 信息取的是<strong>平均值</strong>。这再次说明 <span
 class="math inline">\(E[\cdot]\)</span> 不是装饰。</p>
 <h3 id="例题速查表">7.6 例题速查表</h3>
+<div class="table-scroll" tabindex="0">
 <table style="width:100%;">
 <colgroup>
 <col style="width: 16%" />
@@ -1137,6 +1014,7 @@ class="math inline">\(\dfrac{12\sigma^2}{N(N^2-1)}\)</span></td>
 </tr>
 </tbody>
 </table>
+</div>
 <blockquote>
 <p>频率行的 <span class="math inline">\(n\)</span>
 因子说明为什么<strong>频率比相位好估得多</strong>（<span
@@ -1159,6 +1037,7 @@ class="math inline">\(\frac{2(2N-1)\sigma^2}{N(N+1)}\)</span>）。</p>
 \frac{\partial\alpha_n}{\partial\phi}=1,\qquad 4\pi
 f_0n+2\phi=2\alpha_n\]</span></p>
 <h3 id="求导公式表注意内导数">8.2 求导公式表（注意内导数）</h3>
+<div class="table-scroll" tabindex="0">
 <table>
 <thead>
 <tr>
@@ -1190,6 +1069,7 @@ f_0n+2\phi=2\alpha_n\]</span></p>
 </tr>
 </tbody>
 </table>
+</div>
 <blockquote>
 <p>⚠️ <strong>那个 2
 是后面所有系数对得上的关键</strong>，漏了就全错。</p>
@@ -1403,6 +1283,7 @@ class="math inline">\(A^2\)</span>
 的<strong>渐近有效</strong>估计量。实践中"直接代入"通常可接受，但要知道自己在做近似，且
 <span class="math inline">\(N\)</span> 小时它是有偏的。</p>
 <h3 id="小结表">9.7 小结表</h3>
+<div class="table-scroll" tabindex="0">
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -1442,6 +1323,7 @@ class="math inline">\(N\to\infty\)</span> 渐近恢复</td>
 </tr>
 </tbody>
 </table>
+</div>
 <blockquote>
 <p><strong>一句话记住
 3.6：界可以用链式法则换算，但"最优性"不能跟着一起搬家。</strong></p>
@@ -1463,6 +1345,7 @@ class="math inline">\(\frac{\partial\mathbf{g}}{\partial\boldsymbol\theta}\mathb
 ⭐</h2>
 <p>这是学 CRLB
 最关键的一道坎。<strong>不知道，但"分析性能"和"做估计"是两件事。</strong></p>
+<div class="table-scroll" tabindex="0">
 <table>
 <colgroup>
 <col style="width: 25%" />
@@ -1494,6 +1377,7 @@ class="math inline">\(\hat\theta=g(\mathbf{x})\)</span></td>
 </tr>
 </tbody>
 </table>
+</div>
 <p><strong>运行估计器时完全不需要 θ</strong>——<span
 class="math inline">\(\hat\theta=\bar x\)</span> 这个公式里没有
 θ，只有数据。这正是要求 <span
@@ -1552,6 +1436,7 @@ class="math inline">\(I(\hat\theta)^{-1}\)</span>
 </blockquote>
 <hr />
 <h2 id="常见误区汇总">11. 常见误区汇总</h2>
+<div class="table-scroll" tabindex="0">
 <table>
 <colgroup>
 <col style="width: 50%" />
@@ -1623,9 +1508,11 @@ class="math inline">\(1/I\)</span> 小 ⟹ 越准</td>
 </tr>
 </tbody>
 </table>
+</div>
 <hr />
 <h2 id="公式速查表">12. 公式速查表</h2>
 <h3 id="基础">基础</h3>
+<div class="table-scroll" tabindex="0">
 <table>
 <colgroup>
 <col style="width: 50%" />
@@ -1656,7 +1543,9 @@ class="math inline">\(\mathrm{var}(\hat\theta)=\mathrm{var}(\hat\theta_1)/n\)</s
 </tr>
 </tbody>
 </table>
+</div>
 <h3 id="crlb-核心">CRLB 核心</h3>
+<div class="table-scroll" tabindex="0">
 <table>
 <colgroup>
 <col style="width: 50%" />
@@ -1725,7 +1614,9 @@ p}{\partial\theta_i\partial\theta_j}\right]\)</span></td>
 </tr>
 </tbody>
 </table>
+</div>
 <h3 id="常用数学工具">常用数学工具</h3>
+<div class="table-scroll" tabindex="0">
 <table>
 <colgroup>
 <col style="width: 50%" />
@@ -1787,9 +1678,10 @@ p=-\frac{N}{2}\ln(2\pi\sigma^2)-\frac{1}{2\sigma^2}\sum_n(x[n]-s[n;\theta])^2\)<
 </tr>
 </tbody>
 </table>
+</div>
 <hr />
 <h2 id="解题流程拿到新问题按此走">13. 解题流程（拿到新问题按此走）</h2>
-<pre><code>1. 写出 p(x;θ) → 取对数 → 求一阶导 ∂ln p/∂θ
+<pre tabindex="0"><code>1. 写出 p(x;θ) → 取对数 → 求一阶导 ∂ln p/∂θ
         ↓
 2. 【先试】能否配成 I(θ)·(g(x) − θ) ？
         ├─ 能 ──→ 同时读出：
@@ -1812,6 +1704,7 @@ p=-\frac{N}{2}\ln(2\pi\sigma^2)-\frac{1}{2\sigma^2}\sum_n(x[n]-s[n;\theta])^2\)<
    ⚠️ 非线性时注意无偏/有效性会丢失</code></pre>
 <hr />
 <h2 id="与后续章节的连接">14. 与后续章节的连接</h2>
+<div class="table-scroll" tabindex="0">
 <table>
 <colgroup>
 <col style="width: 33%" />
@@ -1866,6 +1759,7 @@ p=-\frac{N}{2}\ln(2\pi\sigma^2)-\frac{1}{2\sigma^2}\sum_n(x[n]-s[n;\theta])^2\)<
 </tr>
 </tbody>
 </table>
+</div>
 <hr />
 <h2 id="附一页速记">附：一页速记</h2>
 <blockquote>

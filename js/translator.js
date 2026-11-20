@@ -108,12 +108,12 @@ const Translator = (function () {
     for (const n of nodes) {
       try { n.textContent = await fetchZh(n.textContent); } catch (_) {}
       done++;
-      btn.textContent = `TRANSLATING... ${done}/${nodes.length}`;
+      btn.textContent = `Translating… ${done}/${nodes.length}`;
     }
 
     active = true;
     btn.classList.add('active');
-    btn.textContent = '[ZH → EN]';
+    btn.textContent = 'Show original';
     btn.disabled = false;
   }
 
@@ -121,15 +121,15 @@ const Translator = (function () {
     backups.forEach(({ node, original }) => { node.textContent = original; });
     active = false;
     btn.classList.remove('active');
-    btn.textContent = '[EN → ZH]';
+    btn.textContent = 'Read in Chinese';
   }
 
   function init() {
-    if (!document.querySelector('.post-body')) return;
+    if (!document.querySelector('.post-body') || !/^en(?:-|$)/i.test(document.documentElement.lang)) return;
 
     const btn = document.createElement('button');
     btn.id = 'translate-btn';
-    btn.textContent = '[EN → ZH]';
+    btn.textContent = 'Read in Chinese';
     btn.addEventListener('click', () => (active ? restore : run)(btn));
 
     const backLink = document.querySelector('.back-link');

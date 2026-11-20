@@ -249,22 +249,22 @@
     return quote;
   }
 
-  function renderQuote(q) {
+  function renderQuote(q, animate) {
     var elNum = document.getElementById('tractatus-num');
     var elDe  = document.getElementById('tractatus-de');
     var elZh  = document.getElementById('tractatus-zh');
     if (!elNum || !elDe || !elZh) return;
 
-    /* Remove then re-add fade class to restart animation */
-    [elNum, elDe, elZh].forEach(function (el) {
-      el.classList.remove('tractatus-fade');
-      void el.offsetWidth; /* force reflow */
-      el.classList.add('tractatus-fade');
-    });
-
     elNum.textContent = q.num;
     elDe.textContent  = q.de;
     elZh.textContent  = q.zh;
+
+    if (animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var lines = [elNum, elDe, elZh];
+      lines.forEach(function (el) { el.classList.remove('tractatus-fade'); });
+      void elDe.offsetWidth;
+      lines.forEach(function (el) { el.classList.add('tractatus-fade'); });
+    }
   }
 
   function init() {
@@ -279,7 +279,7 @@
       quoteTarget.hidden = false;
       quoteTarget.addEventListener('click', function (event) {
         if (quoteTarget.tagName !== 'BUTTON' && event.target.closest && event.target.closest('a, button')) return;
-        renderQuote(pickQuote());
+        renderQuote(pickQuote(), true);
       });
     }
   }

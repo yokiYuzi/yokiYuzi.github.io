@@ -623,8 +623,11 @@ function ribbonGeometry(curve, seg, closed) {
   return g;
 }
 
-export function mountJadeVeil({ canvas, sections = [], onProgress = () => {}, quality = 1, night = false } = {}) {
-  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+export function mountJadeVeil({
+  canvas, sections = [], onProgress = () => {}, onFirstFrame = () => {},
+  onContextLost = () => {}, quality = 1, night = false,
+} = {}) {
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const SMALL = matchMedia('(max-width: 700px)').matches;
   THREE.ColorManagement.enabled = false;               // colours below are authored in sRGB
   let renderer;
@@ -770,7 +773,7 @@ export function mountJadeVeil({ canvas, sections = [], onProgress = () => {}, qu
     const mat = new THREE.ShaderMaterial({
       uniforms: {
         ...pick(U, 'uTime uFlow uWind uFog uFogNear uFogFar uLight uGold uGoldHi uBronze uMilk uGlow uMoon uNight ' + BREEZE_U),
-        uFogAmt: { value: o.fog ?? 0.7 }, uOpen: { value: 0 }, uDrop: { value: RM ? 1 : 0 }, uSide: { value: o.side },
+        uFogAmt: { value: o.fog ?? 0.7 }, uOpen: { value: 0 }, uDrop: { value: 1 }, uSide: { value: o.side },
         uW: { value: w }, uH: { value: h }, uSeed: { value: o.seed }, uVeins: { value: o.veins ?? 1 }, uLeaf: { value: o.leaf ?? 1 },
         uFoldFreq: { value: o.freq ?? 4.0 }, uFoldAmp: { value: o.amp ?? 0.24 },
         uPale: C(o.pale), uMid: C(o.mid), uDeep: C(o.deep),
@@ -912,8 +915,10 @@ export function mountJadeVeil({ canvas, sections = [], onProgress = () => {}, qu
     dust.material.uniforms.uPx.value = 3 * dpr; U.uDpr.value = dpr;
     measure();
   }
-  addEventListener('resize', fit, { passive: true });
-  new ResizeObserver(measure).observe(document.body);
+  const listeners = new AbortController();
+  const observer = new ResizeObserver(measure);
+  addEventListener('resize', fit, { passive: true, signal: listeners.signal });
+  observer.observe(document.body);
   fit();
 
   /* ---------- pointer parallax ---------- */
@@ -922,8 +927,8 @@ export function mountJadeVeil({ canvas, sections = [], onProgress = () => {}, qu
     ptr.x = e.clientX / innerWidth * 2 - 1; ptr.y = e.clientY / innerHeight * 2 - 1;
     ptr.px = e.clientX; ptr.py = e.clientY;
     if (!ptr.on) { ptr.on = true; ptr.fresh = true; }
-  }, { passive: true });
-  document.documentElement.addEventListener('pointerleave', () => { ptr.on = false; });
+  }, { passive: true, signal: listeners.signal });
+  document.documentElement.addEventListener('pointerleave', () => { ptr.on = false; }, { signal: listeners.signal });
 
   /* ---------- breeze state ---------- */
   const ndc = new THREE.Vector3(), rayO = new THREE.Vector3(), rayD = new THREE.Vector3(), wakeTgt = new THREE.Vector3();
@@ -938,27 +943,44 @@ export function mountJadeVeil({ canvas, sections = [], onProgress = () => {}, qu
   }
 
   /* ---------- loop ---------- */
-  let cur = scrollToU(scrollY), prevCur = cur, vel = 0, wind = 0, intro = RM ? 1 : 0, last = performance.now(), visible = true, raf = 0;
+  let cur = scrollToU(scrollY), prevCur = cur, vel = 0, wind = 0, intro = 1, last = performance.now(), raf = 0;
+  let hasFrame = false, contextLost = false;
   let frozen = null, introHeld = false, fixedDt = 0; // debug hooks
   const eye = new THREE.Vector3(), tgt = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), side = new THREE.Vector3();
   const frameTimes = []; let qualityStep = 0;
 
-  document.addEventListener('visibilitychange', () => {
-    visible = !document.hidden;
+  function sync() {
     cancelAnimationFrame(raf);
-    if (visible) { last = performance.now(); loop(); }
-  });
+    if (!document.hidden && !contextLost) {
+      last = performance.now();
+      loop();
+    }
+  }
+  document.addEventListener('visibilitychange', sync, { signal: listeners.signal });
+  canvas.addEventListener('webglcontextlost', () => {
+    contextLost = true;
+    hasFrame = false;
+    cancelAnimationFrame(raf);
+    onContextLost();
+  }, { signal: listeners.signal });
+  canvas.addEventListener('webglcontextrestored', () => {
+    contextLost = false;
+    sync();
+  }, { signal: listeners.signal });
 
   function loop() {
-    if (!visible) return;
+    if (document.hidden || contextLost) return;
     raf = requestAnimationFrame(loop);
+    const RM = motion.matches;
     const now = performance.now();
     const idle = Math.abs(vel) < 0.002 && wind < 0.02 && intro >= 1 && hover < 0.01 && U.uWake.value < 0.01 && swirl < 0.02
       && Math.abs(nightTarget - U.uNight.value) < 0.001 && !U.uImpS.value.some((x, i) => x > 0 && U.uImpT.value[i] < 3);
-    if (idle && !fixedDt && now - last < 30) return;        // at rest the veins still flow, at half the frame rate
-    let dt = fixedDt || Math.min(0.05, (now - last) / 1000); last = now;
+    if (hasFrame && idle && !fixedDt && now - last < 30) return;        // at rest the veins still flow, at half the frame rate
+    const dt = hasFrame ? (fixedDt || Math.min(0.05, (now - last) / 1000)) : 0;
+    last = now;
 
     const target = frozen ?? scrollToU(scrollY);
+    if (!hasFrame) cur = target;
     const k = RM ? 1 : 1 - Math.exp(-dt * 4.2);            // inertia: the scene follows the wheel, never jumps
     prevCur = cur; cur += (target - cur) * k;
     if (frozen != null && Math.abs(target - cur) < 1e-4) cur = target;
@@ -1037,6 +1059,10 @@ export function mountJadeVeil({ canvas, sections = [], onProgress = () => {}, qu
     U.uPx.value = 2 * Math.tan(fov * Math.PI / 360) / vh;
 
     renderer.render(scene, camera);
+    if (!hasFrame && !renderer.getContext().isContextLost()) {
+      hasFrame = true;
+      onFirstFrame();
+    }
     onProgress(cur / NS, cur);
 
     // adaptive quality: if frames run long, render fewer pixels rather than drop frames
@@ -1047,7 +1073,7 @@ export function mountJadeVeil({ canvas, sections = [], onProgress = () => {}, qu
       if (avg > 1 / 42 && dpr > 0.8 && qualityStep < 4) { dpr = Math.max(0.8, dpr * 0.82); qualityStep++; renderer.setPixelRatio(dpr); renderer.setSize(innerWidth, innerHeight, false); }
     }
   }
-  loop();
+  sync();
 
   return {
     measure,
@@ -1062,11 +1088,16 @@ export function mountJadeVeil({ canvas, sections = [], onProgress = () => {}, qu
     },
     /* a press at a point on the screen: rings run through silk and lines, gold leaf whirls round it */
     pulse(cx, cy, s = 1.6) {
-      if (RM) return;
+      if (motion.matches) return;
       rayAt(cx, cy, rayO, rayD); addImpulse(rayO, rayD, s);
       U.uWakeP.value.copy(rayO).addScaledVector(rayD, 7); wakeBoost = 1;
     },
-    destroy() { cancelAnimationFrame(raf); renderer.dispose(); },
+    destroy() {
+      cancelAnimationFrame(raf);
+      listeners.abort();
+      observer.disconnect();
+      renderer.dispose();
+    },
   };
 }
 

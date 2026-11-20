@@ -22,116 +22,10 @@
       ]
     });"></script>
 
-  <style>
-    .post-header { margin-bottom: 2.2rem; }
-    .post-header h1 {
-      font-size: clamp(1.05rem, 2.4vw, 1.6rem);
-      color: var(--accent);
-      letter-spacing: 0.03em;
-      line-height: 1.4;
-      margin-bottom: 0.45rem;
-    }
-    .post-header .meta { font-size: 0.76rem; }
-
-    .post-body { line-height: 1.88; }
-
-    .post-body h2 {
-      color: var(--accent);
-      font-size: 0.84rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      margin: 2rem 0 0.75rem;
-      padding-bottom: 0.35rem;
-      border-bottom: 1px solid var(--line);
-    }
-    .post-body h3 {
-      color: var(--text);
-      font-size: 0.9rem;
-      margin: 1.3rem 0 0.4rem;
-      letter-spacing: 0.06em;
-    }
-    .post-body p  { margin-bottom: 0.9rem; }
-    .post-body ul,
-    .post-body ol { padding-left: 1.5rem; margin-bottom: 0.9rem; }
-    .post-body li { margin: 0.4rem 0; }
-
-    /* KaTeX display blocks */
-    .katex-display {
-      overflow-x: auto;
-      margin: 1.4rem 0;
-      padding: 1rem 1.3rem;
-      background: var(--surface-alt);
-      border-left: 3px solid var(--accent);
-    }
-
-    /* Figures */
-    .post-figure {
-      margin: 1.8rem 0;
-      text-align: center;
-    }
-    .post-figure img {
-      max-width: 100%;
-      height: auto;
-      border: 1px solid var(--line);
-      box-shadow: 0 4px 20px var(--glow);
-      transition: box-shadow 0.25s;
-    }
-    .post-figure img:hover { box-shadow: 0 6px 28px var(--glow-strong); }
-    .post-figure figcaption {
-      margin-top: 0.55rem;
-      font-size: 0.76rem;
-      color: var(--muted);
-      letter-spacing: 0.07em;
-    }
-
-    /* Problem label badge */
-    .problem-badge {
-      display: inline-block;
-      background: var(--accent);
-      color: #fff;
-      font-size: 0.7rem;
-      letter-spacing: 0.14em;
-      padding: 0.15rem 0.6rem;
-      margin-bottom: 0.6rem;
-    }
-
-    /* Code / monospace hints */
-    .post-body code {
-      background: var(--surface-alt);
-      border: 1px solid var(--line);
-      padding: 0.1rem 0.4rem;
-      font-size: 0.88em;
-      color: var(--accent);
-    }
-    .post-body pre {
-      background: var(--surface-alt);
-      border: 1px solid var(--line);
-      border-left: 3px solid var(--accent2);
-      padding: 0.9rem 1.1rem;
-      overflow-x: auto;
-      margin: 1rem 0;
-      font-size: 0.85rem;
-      line-height: 1.6;
-    }
-
-    .back-link {
-      display: inline-block;
-      margin-bottom: 1.4rem;
-      font-size: 0.78rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-    .back-link::before { content: "← "; }
-
-    .divider {
-      border: none;
-      border-top: 1px solid var(--line);
-      margin: 2.4rem 0;
-    }
-  </style>
   <link rel="stylesheet" href="/css/jade-pages.css">
+  <link rel="stylesheet" href="/css/blog-post.css">
 </head>
-<body class="jade-page page--blog jade-reading">
+<body class="jade-page page--blog blog-post">
   <header>
     <div class="container nav">
       <a class="brand" href="/"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 40"><ellipse cx="28" cy="20" rx="25" ry="10" transform="rotate(-26 28 20)" fill="none" stroke="#886537" stroke-width="1.4"/><ellipse cx="28" cy="20" rx="23.5" ry="10.5" transform="rotate(-26 28 20)" fill="none" stroke="#D6B674" stroke-width=".7"/><circle cx="47" cy="11" r="1.8" fill="#886537"/><circle cx="13" cy="26" r="1.2" fill="#D6B674"/></svg><span>Chang Wang</span></a>
@@ -139,7 +33,7 @@
         <a href="/">Home</a>
         <a href="/resume/">Resume</a>
         <a href="/archives/">Archives</a>
-        <a href="/blog/">Blog</a>
+        <a class="nav-active" href="/blog/" aria-current="location">Blog</a>
         <a href="/column/">Column</a>
         <a href="/visitors/">Visitors</a>
         <a href="/guestbook/">Guestbook</a>
@@ -148,9 +42,11 @@
   </header>
 
   <main class="container">
-    <a class="back-link" href="/blog/">Back to Blog</a>
+    <div class="post-tools">
+      <a class="back-link" href="/blog/">Back to Blog</a>
+    </div>
 
-    <article class="section post-body">
+    <article class="post-body">
       <div class="post-header">
         <h1>ECG 783 Adaptive Signal Processing with Neural Network EXAM</h1>
         <span class="meta">2026-04-20 &nbsp;·&nbsp; UNLV ECE &nbsp;·&nbsp; Adaptive Filtering · Neural Networks</span>
@@ -162,7 +58,7 @@
 
       <figure class="post-figure">
         <img src="/blog/images/adaptive-filter-hw.png"
-             alt="Problem 1: 10-weight adaptive linear combiner">
+             alt="Problem 1: 10-weight adaptive linear combiner" width="2042" height="2800" loading="lazy">
         <figcaption>Page 2 of 6 &nbsp;|&nbsp; Problem 1 — 10-weight adaptive linear combiner with LMS, SER, and RLS</figcaption>
       </figure>
 
@@ -217,7 +113,7 @@
 
       <figure class="post-figure">
         <img src="/blog/images/exam-p3.png"
-             alt="Problem 2: Adaptive inverse system block diagram">
+             alt="Problem 2: Adaptive inverse system block diagram" width="1280" height="1678" loading="lazy">
         <figcaption>Page 3 of 6 &nbsp;|&nbsp; Problem 2 — Adaptive inverse system with IIR LMS</figcaption>
       </figure>
 
@@ -251,13 +147,13 @@
 
       <figure class="post-figure">
         <img src="/blog/images/exam-p4.png"
-             alt="Problem 3 page 1: character pixel grids for E, C, U, S">
+             alt="Problem 3 page 1: character pixel grids for E, C, U, S" width="1280" height="1747" loading="lazy">
         <figcaption>Page 4 of 6 &nbsp;|&nbsp; Problem 3 — 5×4 binary character representations</figcaption>
       </figure>
 
       <figure class="post-figure">
         <img src="/blog/images/exam-p5.png"
-             alt="Problem 3 page 2: neural network training details and letter decoding">
+             alt="Problem 3 page 2: neural network training details and letter decoding" width="1280" height="1695" loading="lazy">
         <figcaption>Page 5 of 6 &nbsp;|&nbsp; Problem 3 — Training specification and noisy letter decoding</figcaption>
       </figure>
 
@@ -300,7 +196,7 @@
 
       <figure class="post-figure">
         <img src="/blog/images/exam-p6.png"
-             alt="Problem 4: FFNN for two-input single-output system">
+             alt="Problem 4: FFNN for two-input single-output system" width="1280" height="1641" loading="lazy">
         <figcaption>Page 6 of 6 &nbsp;|&nbsp; Problem 4 — FFNN modeling of a nonlinear two-input system</figcaption>
       </figure>
 
@@ -318,7 +214,7 @@
         Use <code>meshc</code> / <code>meshgrid</code> with step size 0.1 to plot $y(k)$
         as a function of $x_1(k)$ and $x_2(k)$.
       </p>
-      <pre>step = 0.1;
+      <pre tabindex="0">step = 0.1;
 x1 = -1:step:1;
 x2 = -1:step:1;
 [X1, X2] = meshgrid(x1, x2);
@@ -328,7 +224,7 @@ y = cos(pi*X1).*cos(pi*X2) + 0.25*X1.^2;</pre>
       <p>
         Construct a 6-element input vector using delayed samples:
       </p>
-      <pre>X = [x1(k-1); x1(k); x1(k+1); x2(k-1); x2(k); x2(k+1)]</pre>
+      <pre tabindex="0">X = [x1(k-1); x1(k); x1(k+1); x2(k-1); x2(k); x2(k+1)]</pre>
       <p>
         Train the two-layer FFNN until the maximum absolute approximation error is
         $\leq 0.15$. Plot the FFNN approximation surface and the approximation error

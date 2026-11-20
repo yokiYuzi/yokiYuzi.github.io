@@ -1,43 +1,17 @@
 /* Drop-in artwork and content layout. All selectors are scoped to the hero. */
 .cw-jade {
-  --cw-paper: #faf8f2;
   --cw-ink: #142c28;
   --cw-gold: #886537;
   position: relative;
-  isolation: isolate;
-  box-sizing: border-box;
   display: grid;
   align-items: center;
   width: 100%;
-  aspect-ratio: 1672 / 856;
-  min-block-size: 30rem;
-  padding: clamp(2.25rem, 4.5vw, 5rem) 5.4%;
+  min-block-size: max(30rem, calc(100svh - var(--header-height)));
+  padding: clamp(2.25rem, 4.5vw, 5rem) max(var(--gutter), (100% - var(--page-width)) / 2);
   color: var(--cw-ink);
-  background: var(--cw-paper);
-}
-.cw-jade__art {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  display: block;
-  pointer-events: none;
-  overflow: hidden;
-}
-.cw-jade__art img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  object-fit: cover;
-  object-position: right bottom;
-  opacity: 1;
-  filter: none;
-  mix-blend-mode: normal;
 }
 .cw-jade__copy {
-  position: relative;
-  z-index: 1;
-  width: min(100%, 45vw);
+  width: min(38rem, 44vw);
   font-family: Georgia, 'Times New Roman', serif;
   line-height: normal;
 }
@@ -91,33 +65,18 @@
 .cw-jade__links a span { color: var(--cw-gold); }
 .cw-jade__links a:focus-visible { outline: 2px solid var(--cw-ink); outline-offset: 4px; }
 .cw-jade__links a:hover { border-bottom-color: var(--cw-ink); }
-@media (max-width: 59.99em) {
+@media (max-width: 62.499em) {
   .cw-jade {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    min-height: 0;
-    aspect-ratio: auto;
-    padding: 0;
+    min-block-size: max(32rem, calc(100svh - var(--header-height)));
+    align-content: end;
+    padding-block: clamp(5rem, 17svh, 11rem) clamp(2.5rem, 9svh, 5rem);
   }
   .cw-jade__copy {
-    order: 0;
-    box-sizing: border-box;
-    width: 100%;
-    padding: clamp(2rem, 6vw, 3.5rem) clamp(1.25rem, 5.4vw, 3rem) 1.6rem;
+    width: min(100%, 38rem);
   }
   .cw-jade__title { font-size: clamp(2.45rem, 8.8vw, 4.5rem); }
-  .cw-jade__art {
-    order: 1;
-    position: relative;
-    inset: auto;
-    width: 100%;
-    height: clamp(16.75rem, 78vw, 27rem);
-  }
-  .cw-jade__art img { object-position: 50% 40%; }
 }
 @media print {
-  .cw-jade { min-block-size: 0; aspect-ratio: auto; padding-block: 1.25rem; }
+  .cw-jade { min-block-size: 0; padding-block: 1.25rem; }
   .cw-jade__copy { width: 100%; }
-  .cw-jade__art { display: none; }
 }

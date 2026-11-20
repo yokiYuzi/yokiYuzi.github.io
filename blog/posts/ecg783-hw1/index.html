@@ -22,131 +22,10 @@
       ]
     });"></script>
 
-  <style>
-    .post-header { margin-bottom: 2rem; }
-    .post-header h1 {
-      font-size: clamp(1.05rem, 2.4vw, 1.55rem);
-      color: var(--accent);
-      letter-spacing: 0.03em;
-      line-height: 1.45;
-      margin-bottom: 0.45rem;
-    }
-    .post-header .meta { font-size: 0.76rem; color: var(--muted); }
-
-    .post-body { line-height: 1.88; }
-    .post-body h2 {
-      color: var(--accent);
-      font-size: 0.84rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      margin: 2rem 0 0.75rem;
-      padding-bottom: 0.35rem;
-      border-bottom: 1px solid var(--line);
-    }
-    .post-body h3 {
-      color: var(--text);
-      font-size: 0.88rem;
-      margin: 1.3rem 0 0.4rem;
-      letter-spacing: 0.06em;
-    }
-    .post-body p  { margin-bottom: 0.9rem; }
-    .post-body ul { padding-left: 1.4rem; margin-bottom: 0.9rem; }
-    .post-body li { margin: 0.35rem 0; }
-
-    .katex-display {
-      overflow-x: auto;
-      margin: 1.3rem 0;
-      padding: 0.9rem 1.2rem;
-      background: var(--surface-alt);
-      border-left: 3px solid var(--accent);
-    }
-
-    /* Two-column figure grid */
-    .fig-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-      margin: 1.6rem 0;
-    }
-    .fig-grid.single { grid-template-columns: 1fr; }
-    @media (max-width: 640px) { .fig-grid { grid-template-columns: 1fr; } }
-
-    .post-figure {
-      text-align: center;
-    }
-    .post-figure img {
-      width: 100%;
-      height: auto;
-      border: 1px solid var(--line);
-      box-shadow: 0 3px 16px var(--glow);
-      transition: box-shadow 0.25s;
-      display: block;
-    }
-    .post-figure img:hover { box-shadow: 0 5px 24px var(--glow-strong); }
-    .post-figure figcaption {
-      margin-top: 0.45rem;
-      font-size: 0.74rem;
-      color: var(--muted);
-      letter-spacing: 0.06em;
-    }
-
-    .info-table {
-      border-collapse: collapse;
-      font-size: 0.88rem;
-      width: 100%;
-      max-width: 480px;
-      margin: 1rem 0 1.5rem;
-    }
-    .info-table td { border: 1px solid var(--line); padding: 0.4rem 0.8rem; }
-    .info-table td:first-child { color: var(--muted); width: 38%; }
-
-    .result-table {
-      border-collapse: collapse;
-      font-size: 0.82rem;
-      width: 100%;
-      overflow-x: auto;
-      display: block;
-      margin: 1rem 0;
-    }
-    .result-table th, .result-table td {
-      border: 1px solid var(--line);
-      padding: 0.35rem 0.7rem;
-      white-space: nowrap;
-    }
-    .result-table th { background: var(--surface-alt); color: var(--accent); }
-
-    .case-badge {
-      display: inline-block;
-      background: var(--accent);
-      color: #fff;
-      font-size: 0.7rem;
-      letter-spacing: 0.14em;
-      padding: 0.15rem 0.6rem;
-      margin-bottom: 0.6rem;
-    }
-
-    .highlight-box {
-      background: var(--surface-alt);
-      border-left: 3px solid var(--accent2);
-      padding: 0.7rem 1rem;
-      margin: 1rem 0;
-      font-size: 0.88rem;
-    }
-
-    .divider { border: none; border-top: 1px solid var(--line); margin: 2.5rem 0; }
-
-    .back-link {
-      display: inline-block;
-      margin-bottom: 1.4rem;
-      font-size: 0.78rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-    .back-link::before { content: "← "; }
-  </style>
   <link rel="stylesheet" href="/css/jade-pages.css">
+  <link rel="stylesheet" href="/css/blog-post.css">
 </head>
-<body class="jade-page page--blog jade-reading">
+<body class="jade-page page--blog blog-post">
   <header>
     <div class="container nav">
       <a class="brand" href="/"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 40"><ellipse cx="28" cy="20" rx="25" ry="10" transform="rotate(-26 28 20)" fill="none" stroke="#886537" stroke-width="1.4"/><ellipse cx="28" cy="20" rx="23.5" ry="10.5" transform="rotate(-26 28 20)" fill="none" stroke="#D6B674" stroke-width=".7"/><circle cx="47" cy="11" r="1.8" fill="#886537"/><circle cx="13" cy="26" r="1.2" fill="#D6B674"/></svg><span>Chang Wang</span></a>
@@ -154,7 +33,7 @@
         <a href="/">Home</a>
         <a href="/resume/">Resume</a>
         <a href="/archives/">Archives</a>
-        <a href="/blog/">Blog</a>
+        <a class="nav-active" href="/blog/" aria-current="location">Blog</a>
         <a href="/column/">Column</a>
         <a href="/visitors/">Visitors</a>
         <a href="/guestbook/">Guestbook</a>
@@ -163,9 +42,11 @@
   </header>
 
   <main class="container">
-    <a class="back-link" href="/blog/">Back to Blog</a>
+    <div class="post-tools">
+      <a class="back-link" href="/blog/">Back to Blog</a>
+    </div>
 
-    <article class="section post-body">
+    <article class="post-body">
 
       <div class="post-header">
         <h1>ECG 783 HW1 — Wiener Solution for the Adaptive Linear Combiner</h1>
@@ -219,7 +100,7 @@
       <div class="fig-grid single">
         <figure class="post-figure">
           <img src="/blog/images/hw1/c1_l2_R_heatmap.png"
-               alt="Case 1 L+1=2 autocorrelation matrix heatmap">
+               alt="Case 1 L+1=2 autocorrelation matrix heatmap" width="2179" height="1313" loading="lazy">
           <figcaption>Fig. 1 — $R$ heatmap, Case 1, $L+1=2$</figcaption>
         </figure>
       </div>
@@ -235,7 +116,7 @@
       <div class="fig-grid single">
         <figure class="post-figure">
           <img src="/blog/images/hw1/c1_l2_weights.png"
-               alt="Case 1 L+1=2 Wiener weight vector">
+               alt="Case 1 L+1=2 Wiener weight vector" width="2179" height="1313" loading="lazy">
           <figcaption>Fig. 2 — Wiener weight vector $W$, Case 1, $L+1=2$</figcaption>
         </figure>
       </div>
@@ -245,7 +126,7 @@
       <div class="fig-grid single">
         <figure class="post-figure">
           <img src="/blog/images/hw1/c1_l2_time_domain.png"
-               alt="Case 1 L+1=2 time-domain performance">
+               alt="Case 1 L+1=2 time-domain performance" width="2179" height="1313" loading="lazy">
           <figcaption>Fig. 3 — Time-domain: $d(k)$ vs $y(k)$, error $e(k)$, squared error $e^2(k)$. Case 1, $L+1=2$.</figcaption>
         </figure>
       </div>
@@ -259,7 +140,7 @@
       <div class="fig-grid single">
         <figure class="post-figure">
           <img src="/blog/images/hw1/c1_l2_freq_response.png"
-               alt="Case 1 L+1=2 frequency response">
+               alt="Case 1 L+1=2 frequency response" width="2179" height="1313" loading="lazy">
           <figcaption>Fig. 4 — Frequency response $|H(e^{j\omega})|$ and $\angle H(e^{j\omega})$. Case 1, $L+1=2$.</figcaption>
         </figure>
       </div>
@@ -271,7 +152,7 @@
       <div class="fig-grid single">
         <figure class="post-figure">
           <img src="/blog/images/hw1/c1_l10_R_heatmap.png"
-               alt="Case 1 L+1=10 autocorrelation matrix heatmap">
+               alt="Case 1 L+1=10 autocorrelation matrix heatmap" width="2179" height="1313" loading="lazy">
           <figcaption>Fig. 5 — $R$ heatmap ($10\times10$ Toeplitz), Case 1, $L+1=10$</figcaption>
         </figure>
       </div>
@@ -288,7 +169,7 @@
       <div class="fig-grid single">
         <figure class="post-figure">
           <img src="/blog/images/hw1/c1_l10_weights.png"
-               alt="Case 1 L+1=10 Wiener weight vector">
+               alt="Case 1 L+1=10 Wiener weight vector" width="2179" height="1313" loading="lazy">
           <figcaption>Fig. 6 — Weight vector $W$, Case 1, $L+1=10$. Only $w_0,w_1$ are significant.</figcaption>
         </figure>
       </div>
@@ -298,7 +179,7 @@
       <div class="fig-grid single">
         <figure class="post-figure">
           <img src="/blog/images/hw1/c1_l10_time_domain.png"
-               alt="Case 1 L+1=10 time-domain performance">
+               alt="Case 1 L+1=10 time-domain performance" width="2179" height="1313" loading="lazy">
           <figcaption>Fig. 7 — Time-domain performance, Case 1, $L+1=10$. Error comparable to $L+1=2$.</figcaption>
         </figure>
       </div>
@@ -307,7 +188,7 @@
       <div class="fig-grid single">
         <figure class="post-figure">
           <img src="/blog/images/hw1/c1_l10_freq_response.png"
-               alt="Case 1 L+1=10 frequency response">
+               alt="Case 1 L+1=10 frequency response" width="2179" height="1313" loading="lazy">
           <figcaption>Fig. 8 — Frequency response, Case 1, $L+1=10$. Virtually identical to $L+1=2$ at $\omega_0$.</figcaption>
         </figure>
       </div>
@@ -330,7 +211,7 @@
       <div class="fig-grid single">
         <figure class="post-figure">
           <img src="/blog/images/hw1/c2_l2_R_heatmap.png"
-               alt="Case 2 L+1=2 autocorrelation matrix heatmap">
+               alt="Case 2 L+1=2 autocorrelation matrix heatmap" width="2179" height="1313" loading="lazy">
           <figcaption>Fig. 9 — $R$ heatmap, Case 2, $L+1=2$</figcaption>
         </figure>
       </div>
@@ -343,7 +224,7 @@
       <div class="fig-grid single">
         <figure class="post-figure">
           <img src="/blog/images/hw1/c2_l2_weights.png"
-               alt="Case 2 L+1=2 Wiener weight vector">
+               alt="Case 2 L+1=2 Wiener weight vector" width="2179" height="1313" loading="lazy">
           <figcaption>Fig. 10 — Weight vector $W$, Case 2, $L+1=2$.</figcaption>
         </figure>
       </div>
@@ -357,7 +238,7 @@
       <div class="fig-grid single">
         <figure class="post-figure">
           <img src="/blog/images/hw1/c2_l2_time_domain.png"
-               alt="Case 2 L+1=2 time-domain performance">
+               alt="Case 2 L+1=2 time-domain performance" width="2179" height="1313" loading="lazy">
           <figcaption>Fig. 11 — Time-domain, Case 2, $L+1=2$. Large error due to discrete output levels.</figcaption>
         </figure>
       </div>
@@ -370,7 +251,7 @@
       <div class="fig-grid single">
         <figure class="post-figure">
           <img src="/blog/images/hw1/c2_l2_freq_response.png"
-               alt="Case 2 L+1=2 frequency response">
+               alt="Case 2 L+1=2 frequency response" width="2179" height="1313" loading="lazy">
           <figcaption>Fig. 12 — Frequency response, Case 2, $L+1=2$. Near-flat — harmonics not suppressed.</figcaption>
         </figure>
       </div>
@@ -382,7 +263,7 @@
       <div class="fig-grid single">
         <figure class="post-figure">
           <img src="/blog/images/hw1/c2_l10_R_heatmap.png"
-               alt="Case 2 L+1=10 autocorrelation matrix heatmap">
+               alt="Case 2 L+1=10 autocorrelation matrix heatmap" width="2179" height="1313" loading="lazy">
           <figcaption>Fig. 13 — $R$ heatmap ($10\times10$ Toeplitz), Case 2, $L+1=10$</figcaption>
         </figure>
       </div>
@@ -396,7 +277,7 @@
       <div class="fig-grid single">
         <figure class="post-figure">
           <img src="/blog/images/hw1/c2_l10_weights.png"
-               alt="Case 2 L+1=10 Wiener weight vector">
+               alt="Case 2 L+1=10 Wiener weight vector" width="2179" height="1313" loading="lazy">
           <figcaption>Fig. 14 — Weight vector $W$, Case 2, $L+1=10$. All taps contribute meaningfully.</figcaption>
         </figure>
       </div>
@@ -407,7 +288,7 @@
       <div class="fig-grid single">
         <figure class="post-figure">
           <img src="/blog/images/hw1/c2_l10_time_domain.png"
-               alt="Case 2 L+1=10 time-domain performance">
+               alt="Case 2 L+1=10 time-domain performance" width="2179" height="1313" loading="lazy">
           <figcaption>Fig. 15 — Time-domain, Case 2, $L+1=10$. $y(k)$ much closer to $d(k)$; MSE reduced ~84%.</figcaption>
         </figure>
       </div>
@@ -420,7 +301,7 @@
       <div class="fig-grid single">
         <figure class="post-figure">
           <img src="/blog/images/hw1/c2_l10_freq_response.png"
-               alt="Case 2 L+1=10 frequency response">
+               alt="Case 2 L+1=10 frequency response" width="2179" height="1313" loading="lazy">
           <figcaption>Fig. 16 — Frequency response, Case 2, $L+1=10$. Clear notch at $3\omega_0$ ($-22.6\,\text{dB}$).</figcaption>
         </figure>
       </div>
@@ -430,6 +311,7 @@
       <!-- ── 6. Comparison ── -->
       <h2>6. Comparison and Discussion</h2>
 
+      <div class="table-scroll" tabindex="0">
       <table class="result-table">
         <thead>
           <tr>
@@ -453,6 +335,7 @@
           </tr>
         </tbody>
       </table>
+      </div>
 
       <p>
         <strong>Case 1:</strong> Sinusoidal input — two taps achieve near-perfect modeling.

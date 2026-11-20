@@ -1,0 +1,208 @@
+/* Blog and archive use a centered catalog grid within the shared masthead. */
+.jade-page:is(.page--blog, .page--archives) {
+  --catalog-width: 68rem;
+  --catalog-inset: clamp(1rem, 3vw, 2.25rem);
+  --date-column: 7.5rem;
+  --date-gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.page--blog .jade-masthead__copy,
+.page--archives .jade-masthead__copy {
+  margin-inline-start: max(0px, (100% - var(--catalog-width)) / 2);
+}
+
+.catalog-shell {
+  width: min(100%, var(--catalog-width));
+  min-width: 0;
+  margin-inline: auto;
+}
+
+.catalog-count:has(.num:empty) { visibility: hidden; }
+.catalog-count { font-size: .875rem; }
+.catalog-count .num {
+  min-inline-size: 2ch;
+  font-variant-numeric: tabular-nums;
+}
+
+#category-list, #arc-container { scroll-margin-top: 1rem; }
+.catalog-status, .catalog-fallback {
+  padding: 1rem var(--catalog-inset);
+  color: var(--muted);
+  font-size: 1rem;
+}
+.catalog-fallback { border-block-start: 1px solid var(--line); }
+.catalog-fallback a, .archive-guide-link a { text-decoration: underline; }
+
+.category-block {
+  margin-block-end: clamp(1.375rem, 3vw, 2.5rem);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.category-block:last-child { margin-block-end: 0; }
+.cat-heading { font-weight: normal; }
+.cat-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 1.5rem;
+  align-items: center;
+  gap: .5rem clamp(.75rem, 2vw, 1.5rem);
+  min-block-size: 44px;
+  width: 100%;
+  padding: 1.25rem var(--catalog-inset);
+  border: 0;
+  background: var(--wash);
+  color: var(--text);
+  text-align: start;
+}
+button.cat-header:hover .cat-name { color: var(--accent2); }
+.cat-name {
+  overflow-wrap: anywhere;
+  font: normal clamp(1.375rem, 2.5vw, 1.75rem)/1.25 var(--serif);
+  letter-spacing: -.015em;
+}
+.cat-count, .arc-year-count {
+  color: var(--muted);
+  font: .875rem/1.5 var(--sans);
+}
+.cat-toggle-label {
+  color: var(--accent);
+  font: 1.5rem/1 var(--serif);
+  text-align: center;
+}
+
+.post-row, .arc-post-row {
+  display: grid;
+  grid-template-columns: var(--date-column) minmax(0, 1fr);
+  align-items: baseline;
+  gap: .375rem var(--date-gap);
+  padding: 1.5rem var(--catalog-inset);
+  overflow-wrap: anywhere;
+}
+.post-row { border-block-start: 1px solid var(--soft-line); }
+.post-row-date, .arc-post-date {
+  grid-column: 1;
+  grid-row: 1;
+  color: var(--muted);
+  font: .8125rem/1.5 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+.post-row-copy, .arc-post-title, .arc-post-cat { grid-column: 2; }
+.post-row-title, .arc-post-title {
+  color: var(--text);
+  font: normal clamp(1.25rem, 2vw, 1.5rem)/1.35 var(--serif);
+}
+.post-row-link { color: inherit; }
+.post-row-link:hover, .arc-post-row:hover .arc-post-title {
+  color: var(--accent2);
+  text-decoration: underline;
+}
+.post-row-summary {
+  max-inline-size: 68ch;
+  margin-block-start: .5rem;
+  color: var(--muted);
+  font: 1rem/1.7 var(--sans);
+}
+.badge-soon {
+  margin-block-end: .25rem;
+  color: var(--muted);
+  font: .875rem/1.5 var(--sans);
+}
+.cat-expand-footer {
+  padding: .25rem var(--catalog-inset);
+  border-block-start: 1px solid var(--soft-line);
+}
+.cat-expand-btn {
+  min-block-size: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--accent2);
+  font: 600 .875rem/1.5 var(--sans);
+}
+.cat-expand-btn:hover { text-decoration: underline; }
+
+.page--blog .knowledge-panel { padding: clamp(1.25rem, 4vw, 2.75rem); }
+.page--blog .knowledge-panel :is(li, p:not(.knowledge-kicker)) {
+  font-size: 1rem;
+  line-height: 1.7;
+}
+.page--blog .knowledge-panel > p:not(.knowledge-kicker) { max-inline-size: 74ch; }
+.page--blog .knowledge-panel .knowledge-kicker { font-size: .8125rem; }
+.page--blog .knowledge-panel .knowledge-topics { columns: 2 22rem; }
+.page--blog .knowledge-panel .knowledge-topics li { padding-inline-end: 0; }
+
+.archive-guide-link {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.5rem;
+  margin-block-end: 1.5rem;
+  font: .875rem/1.6 var(--sans);
+}
+.archive-guide-link a { display: flex; align-items: center; min-block-size: 44px; }
+.arc-year-block {
+  display: grid;
+  grid-template-columns: clamp(7rem, 14vw, 10rem) minmax(0, 1fr);
+  align-items: start;
+  margin-block-end: clamp(1.5rem, 4vw, 3rem);
+  border-block-start: 1px solid var(--line);
+}
+.arc-year-block:last-child { margin-block-end: 0; }
+.arc-year-header {
+  padding-block: 1.5rem;
+  padding-inline-end: .75rem;
+}
+.arc-year-label {
+  overflow-wrap: anywhere;
+  color: var(--text);
+  font: normal clamp(1.75rem, 3vw, 2.5rem)/1.15 var(--serif);
+}
+.arc-year-count { margin-block-start: .5rem; }
+.arc-posts, .archive-fallback { list-style: none; }
+.arc-post-row {
+  border-block-end: 1px solid var(--soft-line);
+  background: var(--surface);
+}
+.arc-post-row:hover { background: var(--wash); }
+.arc-post-cat {
+  color: var(--accent2);
+  font: .875rem/1.5 var(--sans);
+}
+.archive-fallback { border-block-start: 1px solid var(--line); }
+.archive-fallback a {
+  display: block;
+  padding: 1rem var(--catalog-inset);
+  border-block-end: 1px solid var(--soft-line);
+  color: var(--text);
+  font: 1.125rem/1.45 var(--serif);
+}
+.archive-fallback a:hover {
+  background: var(--wash);
+  color: var(--accent2);
+  text-decoration: underline;
+}
+
+@media (min-width: 761px) and (max-width: 980px) {
+  :is(.masthead--blog, .masthead--archives) .jade-masthead__art {
+    mask-image: linear-gradient(90deg, transparent 42%, #000 62%);
+  }
+}
+
+@media (max-width: 48rem) {
+  .post-row, .arc-post-row { grid-template-columns: minmax(0, 1fr); }
+  .post-row-copy, .arc-post-title, .arc-post-cat { grid-column: 1; }
+  .arc-year-block { grid-template-columns: minmax(0, 1fr); }
+  .arc-year-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+    padding: 1rem var(--catalog-inset);
+    border-block-end: 1px solid var(--soft-line);
+  }
+  .arc-year-count { margin-block-start: 0; }
+}
+
+@media (max-width: 36rem) {
+  .cat-header { grid-template-columns: minmax(0, 1fr) 1.5rem; }
+  .cat-count { grid-column: 1; }
+  .cat-toggle-label { grid-area: 1 / 2 / span 2; }
+}

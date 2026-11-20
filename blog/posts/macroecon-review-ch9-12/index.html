@@ -23,125 +23,6 @@
     });"></script>
 
   <style>
-    .post-header { margin-bottom: 2rem; }
-    .post-header h1 {
-      font-size: clamp(1.05rem, 2.4vw, 1.55rem);
-      color: var(--accent);
-      letter-spacing: 0.03em;
-      line-height: 1.45;
-      margin-bottom: 0.45rem;
-    }
-    .post-header .meta { font-size: 0.76rem; color: var(--muted); }
-    .pdf-download { margin-top: 0.8rem; }
-    .pdf-download a {
-      display: inline-block;
-      font-size: 0.78rem;
-      letter-spacing: 0.04em;
-      color: var(--accent);
-      border: 1px solid var(--accent);
-      padding: 0.4rem 0.9rem;
-      transition: background 0.18s, color 0.18s;
-    }
-    .pdf-download a:hover {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    .post-body { line-height: 1.88; }
-    .post-body h2 {
-      color: var(--accent);
-      font-size: 0.84rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      margin: 2.4rem 0 0.75rem;
-      padding-bottom: 0.35rem;
-      border-bottom: 1px solid var(--line);
-      scroll-margin-top: 1rem;
-    }
-    .post-body h3 {
-      color: var(--text);
-      font-size: 0.88rem;
-      margin: 1.3rem 0 0.4rem;
-      letter-spacing: 0.06em;
-    }
-    .post-body p  { margin-bottom: 0.9rem; }
-    .post-body ul, .post-body ol { padding-left: 1.4rem; margin-bottom: 0.9rem; }
-    .post-body li { margin: 0.35rem 0; }
-
-    .katex-display {
-      overflow-x: auto;
-      margin: 1.3rem 0;
-      padding: 0.9rem 1.2rem;
-      background: var(--surface-alt);
-      border-left: 3px solid var(--accent);
-    }
-
-    .info-table {
-      border-collapse: collapse;
-      font-size: 0.88rem;
-      width: 100%;
-      margin: 1rem 0 1.5rem;
-    }
-    .info-table td { border: 1px solid var(--line); padding: 0.4rem 0.8rem; }
-    .info-table td:first-child { color: var(--muted); width: 34%; }
-
-    .result-table {
-      border-collapse: collapse;
-      font-size: 0.82rem;
-      width: 100%;
-      overflow-x: auto;
-      display: block;
-      margin: 1rem 0;
-    }
-    .result-table th, .result-table td {
-      border: 1px solid var(--line);
-      padding: 0.4rem 0.75rem;
-      white-space: nowrap;
-    }
-    .result-table th { background: var(--surface-alt); color: var(--accent); }
-
-    .case-badge {
-      display: inline-block;
-      background: var(--accent);
-      color: #fff;
-      font-size: 0.7rem;
-      letter-spacing: 0.14em;
-      padding: 0.15rem 0.6rem;
-      margin-bottom: 0.6rem;
-    }
-    .problem-badge {
-      display: inline-block;
-      background: var(--accent2);
-      color: #fff;
-      font-size: 0.68rem;
-      letter-spacing: 0.1em;
-      padding: 0.12rem 0.55rem;
-      margin: 1.1rem 0 0.5rem;
-    }
-    .answer-box {
-      background: var(--surface-alt);
-      border-left: 3px solid var(--accent2);
-      padding: 0.8rem 1.1rem;
-      margin: 0.6rem 0 1.3rem;
-      font-size: 0.86rem;
-    }
-    .answer-box .ans-label {
-      display: block;
-      color: var(--accent2);
-      font-size: 0.68rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      margin-bottom: 0.4rem;
-    }
-
-    .highlight-box {
-      background: var(--surface-alt);
-      border-left: 3px solid var(--accent2);
-      padding: 0.7rem 1rem;
-      margin: 1rem 0;
-      font-size: 0.88rem;
-    }
-
     .note-flag {
       font-size: 0.78rem;
       color: var(--muted);
@@ -150,58 +31,11 @@
       padding-left: 0.9rem;
       border-left: 2px dashed var(--line);
     }
-
-    .toc-box {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      padding: 1rem 1.3rem;
-      margin: 1.4rem 0 2rem;
-      font-size: 0.85rem;
-    }
-    .toc-box .toc-title {
-      color: var(--accent);
-      font-size: 0.72rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      margin-bottom: 0.6rem;
-    }
-    .toc-box ol { margin: 0; padding-left: 1.3rem; }
-    .toc-box li { margin: 0.3rem 0; }
-    .toc-box a { color: var(--text); }
-    .toc-box a:hover { color: var(--accent); }
-
-    .fig-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; margin: 1.6rem 0; }
-    .fig-grid.two { grid-template-columns: 1fr 1fr; }
-    @media (max-width: 640px) { .fig-grid.two { grid-template-columns: 1fr; } }
-
-    .svg-figure {
-      border: 1px solid var(--line);
-      background: var(--surface);
-      padding: 0.8rem;
-      text-align: center;
-    }
-    .svg-figure svg { width: 100%; height: auto; max-width: 340px; }
-    .svg-figure figcaption {
-      margin-top: 0.5rem;
-      font-size: 0.74rem;
-      color: var(--muted);
-      letter-spacing: 0.04em;
-    }
-
-    .divider { border: none; border-top: 1px solid var(--line); margin: 2.5rem 0; }
-
-    .back-link {
-      display: inline-block;
-      margin-bottom: 1.4rem;
-      font-size: 0.78rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-    .back-link::before { content: "← "; }
   </style>
   <link rel="stylesheet" href="/css/jade-pages.css">
+  <link rel="stylesheet" href="/css/blog-post.css">
 </head>
-<body class="jade-page page--blog jade-reading">
+<body class="jade-page page--blog blog-post">
   <header>
     <div class="container nav">
       <a class="brand" href="/"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 40"><ellipse cx="28" cy="20" rx="25" ry="10" transform="rotate(-26 28 20)" fill="none" stroke="#886537" stroke-width="1.4"/><ellipse cx="28" cy="20" rx="23.5" ry="10.5" transform="rotate(-26 28 20)" fill="none" stroke="#D6B674" stroke-width=".7"/><circle cx="47" cy="11" r="1.8" fill="#886537"/><circle cx="13" cy="26" r="1.2" fill="#D6B674"/></svg><span>Chang Wang</span></a>
@@ -209,7 +43,7 @@
         <a href="/">Home</a>
         <a href="/resume/">Resume</a>
         <a href="/archives/">Archives</a>
-        <a href="/blog/">Blog</a>
+        <a class="nav-active" href="/blog/" aria-current="location">Blog</a>
         <a href="/column/">Column</a>
         <a href="/visitors/">Visitors</a>
         <a href="/guestbook/">Guestbook</a>
@@ -218,9 +52,11 @@
   </header>
 
   <main class="container">
-    <a class="back-link" href="/blog/">Back to Blog</a>
+    <div class="post-tools">
+      <a class="back-link" href="/blog/">返回博客</a>
+    </div>
 
-    <article class="section post-body">
+    <article class="post-body">
 
       <div class="post-header">
         <h1>宏观经济学复习：第九～十二章——基本指标、收入支出模型、IS-LM 与 AD-AS 模型</h1>
@@ -231,7 +67,7 @@
         </span>
         <div class="pdf-download">
           <a href="/blog/files/macroecon-review-ch9-12.pdf" download>
-            ⬇ 下载原始 PDF 复习笔记（含手写排版与公式截图，1.1&nbsp;MB）
+            下载原始 PDF 复习笔记（含手写排版与公式截图，1.1&nbsp;MB）
           </a>
         </div>
       </div>
@@ -363,6 +199,7 @@
       $$k = \frac{1}{1-\text{MPC}} = \frac{1}{\text{MPS}}$$
       <p>三部门经济中，总支出 $Y = C+I+G = \alpha + \beta(Y-T) + I + G$，解得均衡收入：</p>
       $$Y = \frac{\alpha + I + G - \beta T}{1-\beta}$$
+      <div class="table-scroll" tabindex="0">
       <table class="result-table">
         <thead><tr><th>乘数</th><th>定义</th><th>公式</th></tr></thead>
         <tbody>
@@ -371,6 +208,7 @@
           <tr><td>政府转移支付乘数</td><td>$K_{tr} = \Delta Y/\Delta Tr$</td><td>$\dfrac{\beta}{1-\beta}$</td></tr>
         </tbody>
       </table>
+      </div>
 
       <h3>6. 判断题与要点归纳</h3>
       <ul>
@@ -817,6 +655,7 @@
       <!-- ══════════════════════════════════════════ QUICK REFERENCE ══════════════════════════════════════════ -->
       <h2 id="quickref">速查表 · 核心公式汇总</h2>
 
+      <div class="table-scroll" tabindex="0">
       <table class="result-table">
         <thead><tr><th>概念</th><th>公式</th></tr></thead>
         <tbody>
@@ -839,6 +678,7 @@
           <tr><td>AS 曲线</td><td>劳动市场 + 生产函数 + 45° 转换（增函数）</td></tr>
         </tbody>
       </table>
+      </div>
 
       <div class="highlight-box">
         <strong>记忆锚点：</strong> IS 曲线是"产品市场"的均衡轨迹（$I=S$），LM 曲线是"货币市场"的均衡轨迹

@@ -5,6 +5,14 @@
   <script>document.documentElement.classList.add('js-nav');</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#FAF8F2">
+  <script>
+    try {
+      if (localStorage.getItem('veil-night') === '1') {
+        document.documentElement.classList.add('veil-night');
+        document.querySelector('meta[name="theme-color"]').content = '#071E1A';
+      }
+    } catch (_) { /* The default view works without storage. */ }
+  </script>
   <title>Chang Wang | Signals, Thoughts &amp; Other Orbits</title>
   <meta name="description" content="Chang Wang — PhD student in Electrical and Computer Engineering at UNLV. A personal collection of research, signal processing notes, and thoughts beyond the equations.">
   <link rel="canonical" href="https://yokiyuzi.github.io/">
@@ -13,13 +21,20 @@
   <link rel="stylesheet" href="/css/home-hero.css">
   <link rel="stylesheet" href="/assets/jade/jade.css">
   <link rel="stylesheet" href="/css/jade-veil.css">
+  <script defer blocking="render" src="/js/tractatus.js"></script>
   <script type="importmap">{"imports":{"three":"/js/vendor/three.module.min.js"}}</script>
 </head>
 <body class="home home-jade">
+  <div class="veil-stage" aria-hidden="true">
+    <div class="veil-poster"></div>
+    <canvas id="veil"></canvas>
+    <div class="veil-wash"></div>
+  </div>
   <header>
     <div class="container nav">
       <a class="brand" href="/"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 40"><ellipse cx="28" cy="20" rx="25" ry="10" transform="rotate(-26 28 20)" fill="none" stroke="#886537" stroke-width="1.4"/><ellipse cx="28" cy="20" rx="23.5" ry="10.5" transform="rotate(-26 28 20)" fill="none" stroke="#D6B674" stroke-width=".7"/><circle cx="47" cy="11" r="1.8" fill="#886537"/><circle cx="13" cy="26" r="1.2" fill="#D6B674"/></svg><span>Chang Wang</span></a>
-      <nav class="nav-links" aria-label="Main navigation">
+      <button type="button" class="menu-toggle" aria-controls="site-navigation" aria-expanded="false">Menu</button>
+      <nav class="nav-links" id="site-navigation" aria-label="Main navigation">
         <a class="nav-active" href="/" aria-current="page">Home</a>
         <a href="/resume/">Resume</a>
         <a href="/archives/">Archives</a>
@@ -28,11 +43,12 @@
         <a href="/visitors/">Visitors</a>
         <a href="/guestbook/">Guestbook</a>
       </nav>
+      <button type="button" class="veil-mode" aria-label="Night view" aria-pressed="false" title="Day / night"><span lang="zh-Hans">昼</span><i aria-hidden="true"></i><span lang="zh-Hans">夜</span></button>
     </div>
   </header>
 
   <main id="main-content">
-    <section class="cw-jade" aria-labelledby="cw-jade-title">
+    <section class="cw-jade" id="home" aria-labelledby="cw-jade-title">
       <div class="cw-jade__copy">
         <div aria-live="polite" aria-atomic="true">
           <h1 class="cw-jade__title" id="cw-jade-title" lang="de"><span id="tractatus-de"><span class="cw-jade__line">Die Welt zerfällt</span> <span class="cw-jade__line">in Tatsachen.</span></span></h1>
@@ -45,10 +61,6 @@
           <a href="/resume/">About &amp; CV <span aria-hidden="true">↗</span></a>
         </div>
       </div>
-      <picture class="cw-jade__art" aria-hidden="true">
-        <source media="(max-width: 59.99em)" srcset="/assets/jade/art/jade-detail.webp">
-        <img src="/assets/jade/art/jade-wide.webp" alt="" width="1672" height="856" fetchpriority="high">
-      </picture>
     </section>
 
     <section class="home-section" id="about" aria-labelledby="about-title">
@@ -64,20 +76,20 @@
       </div>
     </section>
 
-    <section class="home-section" aria-labelledby="notes-title">
+    <section class="home-section" id="notes" aria-labelledby="notes-title">
       <p class="section-label"><span>02 /</span> From the notebook</p>
       <div class="section-heading">
         <h2 id="notes-title">Recent notes &amp; derivations</h2>
         <a href="/blog/">All writing ↗</a>
       </div>
       <ul id="home-blog-list" class="home-posts">
-        <li class="home-post"><a href="/blog/posts/ecg762-hw7/"><time datetime="2026-10-18">2026.10.18</time><div><span class="post-category">Detection &amp; Estimation Theory</span><h3>Maximum Likelihood Estimation and the Limits of Asymptotic Variance Comparisons</h3><p>Gaussian and exponential MLEs, finite-sample variance comparisons, and Bernoulli boundary cases.</p></div><span class="post-arrow" aria-hidden="true">↗</span></a></li>
-        <li class="home-post"><a href="/blog/posts/ecg762-hw6/"><time datetime="2026-10-11">2026.10.11</time><div><span class="post-category">Detection &amp; Estimation Theory</span><h3>Best Linear Unbiased Estimation</h3><p>Exponential signals, Laplacian and Gaussian means, and estimation with a known offset.</p></div><span class="post-arrow" aria-hidden="true">↗</span></a></li>
-        <li class="home-post"><a href="/blog/posts/ecg762-hw5/"><time datetime="2026-10-04">2026.10.04</time><div><span class="post-category">Detection &amp; Estimation Theory</span><h3>Sufficient Statistics and MVU Estimation</h3><p>Factorization, completeness, variance estimation, and sinusoidal frequency.</p></div><span class="post-arrow" aria-hidden="true">↗</span></a></li>
+        <li class="home-post"><a href="/blog/posts/following-the-card/"><time datetime="2026-10-19">2026.10.19</time><div><span class="post-category">ECE · Federated Learning</span><h3>Following the Card: Auditing Performance Attribution in Federated Tool Workflows</h3><p>An attribution audit of FedWCD in ToolWorld-v2 and offline Airline ranking. An exact workflow-card rule reaches 1.0000 success versus 0.9875 for the best learned configuration; tie scoring explains two-thirds of a reported ranking gap. Includes key results and the full 9-page PDF.</p></div><span class="post-arrow" aria-hidden="true">↗</span></a></li>
+        <li class="home-post"><a href="/blog/posts/ecg762-hw7/"><time datetime="2026-10-18">2026.10.18</time><div><span class="post-category">ECE · Detection &amp; Estimation Theory</span><h3>ECG 762 HW7 — Maximum Likelihood Estimation and the Limits of Asymptotic Variance Comparisons</h3><p>Four worked problems (7.3, 7.4, 7.7, 7.8): Gaussian and exponential MLEs, finite-sample variance crossover at N=100 with the original comparison plot, exponential-family likelihood equations, and Bernoulli MLE boundary cases. Includes the original PDF.</p></div><span class="post-arrow" aria-hidden="true">↗</span></a></li>
+        <li class="home-post"><a href="/blog/posts/ecg762-hw6/"><time datetime="2026-10-11">2026.10.11</time><div><span class="post-category">ECE · Detection &amp; Estimation Theory</span><h3>ECG 762 HW6 — BLUE for Exponential Signals, Laplacian and Gaussian Means, and a Known Offset</h3><p>Three worked problems (6.1, 6.4, 6.6): BLUE for an exponential amplitude and its variance limit, the distinction between BLUE and MVU under Laplacian/Gaussian noise, and a Lagrange-multiplier proof of affine BLUE with a known offset. Includes the original PDF.</p></div><span class="post-arrow" aria-hidden="true">↗</span></a></li>
       </ul>
     </section>
 
-    <section class="home-section home-knowledge" aria-labelledby="knowledge-title">
+    <section class="home-section home-knowledge" id="knowledge" aria-labelledby="knowledge-title">
       <div>
         <p class="section-label"><span>03 /</span> Open knowledge</p>
         <h2 id="knowledge-title">Good questions deserve open notes.</h2>
@@ -93,7 +105,7 @@
       </div>
     </section>
 
-    <section class="home-section" aria-labelledby="elsewhere-title">
+    <section class="home-section" id="elsewhere" aria-labelledby="elsewhere-title">
       <p class="section-label" id="elsewhere-title"><span>04 /</span> Beyond the equations</p>
       <div class="section-heading"><h2>A few other orbits.</h2></div>
       <div class="home-index">
@@ -102,10 +114,10 @@
         <a href="/guestbook/"><div><h3>Leave a trace</h3><p>A thought, a question, or simply hello.</p></div><span aria-hidden="true">↗</span></a>
       </div>
       <p class="utility-link"><a href="/column/posts/exam-clock/">Exam Proctoring Clock ↗</a></p>
+      <div class="veil-seal-slot" aria-hidden="true"></div>
     </section>
   </main>
   <footer><div class="container">© 2026 Chang Wang</div></footer>
-  <script src="/js/tractatus.js"></script>
   <script src="/js/home.js"></script>
   <script src="/js/theme.js"></script>
   <script src="/js/visitor-tracker.js"></script>

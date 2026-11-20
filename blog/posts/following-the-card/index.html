@@ -11,31 +11,12 @@
   <link rel="icon" type="image/svg+xml" href="/assets/svg/jade-orbit.svg">
   <link rel="stylesheet" href="/css/style.css">
   <style>
-    .post-header { margin-bottom: 2rem; }
-    .post-header h1 { font-size: clamp(1.15rem, 2.6vw, 1.7rem); color: var(--accent); line-height: 1.45; margin-bottom: .75rem; }
-    .meta, .caption { font-size: .78rem; color: var(--muted); }
-    .post-header .authors { margin: .8rem 0 .2rem; }
-    .pdf-download { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.1rem; }
-    .pdf-download a { display: inline-block; border: 1px solid var(--accent); padding: .5rem .9rem; font-size: .8rem; }
-    .pdf-download a:hover, .pdf-download a:focus-visible { background: var(--accent); color: #fff; }
-    .post-body { line-height: 1.85; overflow-wrap: anywhere; }
-    .post-body h2 { color: var(--accent); font-size: 1rem; margin: 2rem 0 .8rem; padding-bottom: .4rem; border-bottom: 1px solid var(--line); }
-    .post-body p { margin-bottom: 1rem; }
-    .post-body ul, .post-body ol { padding-left: 1.4rem; margin-bottom: 1rem; }
-    .post-body li { margin: .5rem 0; }
-    .highlight-box { background: var(--surface-alt); border-left: 3px solid var(--accent2); padding: 1rem 1.2rem; margin: 1.5rem 0; }
-    .highlight-box p:last-child { margin-bottom: 0; }
-    .table-scroll { overflow-x: auto; margin: 1rem 0; }
-    .result-table { width: 100%; border-collapse: collapse; font-size: .8rem; }
-    .result-table caption { text-align: left; color: var(--muted); margin-bottom: .7rem; }
-    .result-table th, .result-table td { border: 1px solid var(--line); padding: .5rem .65rem; text-align: left; }
-    .result-table thead { background: var(--surface-alt); color: var(--accent); }
     .result-table td:not(:first-child) { white-space: nowrap; }
-    .back-link { display: inline-block; margin-bottom: 1.5rem; font-size: .8rem; }
   </style>
   <link rel="stylesheet" href="/css/jade-pages.css">
+  <link rel="stylesheet" href="/css/blog-post.css">
 </head>
-<body class="jade-page page--blog jade-reading">
+<body class="jade-page page--blog blog-post">
   <header>
     <div class="container nav">
       <a class="brand" href="/"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 40"><ellipse cx="28" cy="20" rx="25" ry="10" transform="rotate(-26 28 20)" fill="none" stroke="#886537" stroke-width="1.4"/><ellipse cx="28" cy="20" rx="23.5" ry="10.5" transform="rotate(-26 28 20)" fill="none" stroke="#D6B674" stroke-width=".7"/><circle cx="47" cy="11" r="1.8" fill="#886537"/><circle cx="13" cy="26" r="1.2" fill="#D6B674"/></svg><span>Chang Wang</span></a>
@@ -43,7 +24,7 @@
         <a href="/">Home</a>
         <a href="/resume/">Resume</a>
         <a href="/archives/">Archives</a>
-        <a href="/blog/">Blog</a>
+        <a class="nav-active" href="/blog/" aria-current="location">Blog</a>
         <a href="/column/">Column</a>
         <a href="/visitors/">Visitors</a>
         <a href="/guestbook/">Guestbook</a>
@@ -51,16 +32,18 @@
     </div>
   </header>
   <main class="container">
-    <a class="back-link" href="/blog/">← Back to Blog</a>
-    <article class="section post-body">
+    <div class="post-tools">
+      <a class="back-link" href="/blog/">Back to Blog</a>
+    </div>
+    <article class="post-body">
       <div class="post-header">
         <h1>Following the Card: Auditing Performance Attribution in Federated Tool Workflows</h1>
         <p class="meta">Posted <time datetime="2026-10-19">2026-10-19</time> &nbsp;·&nbsp; ECE · Federated Learning</p>
         <p class="authors">Chang Wang, Ming Zhu, and Shengjie Zhai</p>
         <p class="meta">Department of Electrical and Computer Engineering, University of Nevada, Las Vegas</p>
         <div class="pdf-download">
-          <a href="/blog/files/following-the-card.pdf" download>↓ Download full paper (PDF, 9 pages, 458 KB)</a>
-          <a href="/blog/files/following-the-card.pdf" target="_blank" rel="noopener">Read PDF in browser ↗</a>
+          <a href="/blog/files/following-the-card.pdf" download>Download full paper (PDF, 9 pages, 458 KB)</a>
+          <a href="/blog/files/following-the-card.pdf" target="_blank" rel="noopener">Read PDF in browser </a>
         </div>
       </div>
 

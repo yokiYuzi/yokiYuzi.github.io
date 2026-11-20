@@ -22,115 +22,10 @@
       ]
     });"></script>
 
-  <style>
-    .post-header { margin-bottom: 2rem; }
-    .post-header h1 {
-      font-size: clamp(1.05rem, 2.4vw, 1.55rem);
-      color: var(--accent);
-      letter-spacing: 0.03em;
-      line-height: 1.45;
-      margin-bottom: 0.45rem;
-    }
-    .post-header .meta { font-size: 0.76rem; color: var(--muted); }
-
-    .post-body { line-height: 1.88; }
-    .post-body h2 {
-      color: var(--accent);
-      font-size: 0.84rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      margin: 2rem 0 0.75rem;
-      padding-bottom: 0.35rem;
-      border-bottom: 1px solid var(--line);
-    }
-    .post-body h3 {
-      color: var(--text);
-      font-size: 0.88rem;
-      margin: 1.3rem 0 0.4rem;
-      letter-spacing: 0.06em;
-    }
-    .post-body p  { margin-bottom: 0.9rem; }
-    .post-body ul, .post-body ol { padding-left: 1.4rem; margin-bottom: 0.9rem; }
-    .post-body li { margin: 0.38rem 0; }
-
-    .katex-display {
-      overflow-x: auto;
-      margin: 1.3rem 0;
-      padding: 0.9rem 1.2rem;
-      background: var(--surface-alt);
-      border-left: 3px solid var(--accent);
-    }
-
-    .prob-badge {
-      display: inline-block;
-      background: var(--accent);
-      color: #fff;
-      font-size: 0.68rem;
-      letter-spacing: 0.16em;
-      padding: 0.15rem 0.65rem;
-      margin-bottom: 0.65rem;
-      text-transform: uppercase;
-    }
-
-    .divider { border: none; border-top: 1px solid var(--line); margin: 2.8rem 0; }
-
-    .back-link {
-      display: inline-block;
-      margin-bottom: 2rem;
-      font-size: 0.78rem;
-      color: var(--muted);
-      letter-spacing: 0.08em;
-      text-decoration: none;
-    }
-    .back-link:hover { color: var(--accent); }
-
-    .highlight-box {
-      background: var(--surface-alt);
-      border-left: 3px solid var(--accent2);
-      padding: 0.75rem 1rem;
-      margin: 1rem 0;
-      font-size: 0.88rem;
-    }
-    .highlight-box strong { color: var(--accent2); }
-
-    .result-table {
-      border-collapse: collapse;
-      font-size: 0.80rem;
-      width: 100%;
-      overflow-x: auto;
-      display: block;
-      margin: 1rem 0;
-    }
-    .result-table th, .result-table td {
-      border: 1px solid var(--line);
-      padding: 0.38rem 0.72rem;
-      white-space: nowrap;
-    }
-    .result-table th { background: var(--surface-alt); color: var(--accent); }
-    .result-table td:first-child { color: var(--accent2); font-weight: bold; }
-
-    .toc {
-      background: var(--surface-alt);
-      border: 1px solid var(--line);
-      padding: 1rem 1.4rem;
-      margin-bottom: 2rem;
-      font-size: 0.82rem;
-    }
-    .toc h4 {
-      font-size: 0.72rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin: 0 0 0.6rem;
-    }
-    .toc ol { margin: 0; padding-left: 1.2rem; }
-    .toc li { margin: 0.25rem 0; }
-    .toc a { color: var(--accent); text-decoration: none; }
-    .toc a:hover { text-decoration: underline; }
-  </style>
   <link rel="stylesheet" href="/css/jade-pages.css">
+  <link rel="stylesheet" href="/css/blog-post.css">
 </head>
-<body class="jade-page page--blog jade-reading">
+<body class="jade-page page--blog blog-post">
 
   <header>
     <div class="container nav">
@@ -139,7 +34,7 @@
         <a href="/">Home</a>
         <a href="/resume/">Resume</a>
         <a href="/archives/">Archives</a>
-        <a href="/blog/">Blog</a>
+        <a class="nav-active" href="/blog/" aria-current="location">Blog</a>
         <a href="/column/">Column</a>
         <a href="/visitors/">Visitors</a>
         <a href="/guestbook/">Guestbook</a>
@@ -148,7 +43,9 @@
   </header>
 
   <main class="container">
-    <a class="back-link" href="/blog/">← Back to Blog</a>
+    <div class="post-tools">
+      <a class="back-link" href="/blog/">Back to Blog</a>
+    </div>
 
     <article>
       <div class="post-header">
@@ -397,6 +294,7 @@
         <p><strong>Excess MSE (Newton):</strong></p>
         $$J_{\mathrm{excess,Newton}} \approx 0.08\times 0.2 = \boxed{0.016.}$$
 
+        <div class="table-scroll" tabindex="0">
         <table class="result-table">
           <thead><tr><th>Algorithm</th><th>$M$</th><th>$J_{\text{excess}}$</th><th>$\tau_{\text{slow}}$</th></tr></thead>
           <tbody>
@@ -404,6 +302,7 @@
             <tr><td>LMS/Newton ($\mu_N=0.02$)</td><td>0.08</td><td>0.016</td><td>12.5 samples</td></tr>
           </tbody>
         </table>
+        </div>
         <p>
           LMS/Newton achieves lower misadjustment and faster convergence because $R^{-1}$
           equalises the curvature across all weight-space directions.
@@ -483,6 +382,7 @@
         <p>Equivalently: $-1 < b_2 < 1 - |b_1|$.</p>
 
         <p>Checking the three parameter sets:</p>
+        <div class="table-scroll" tabindex="0">
         <table class="result-table">
           <thead><tr><th>$(b_1,\,b_2)$</th><th>$1-|b_1|$</th><th>$b_2 &lt; 1-|b_1|$?</th><th>$b_2 &gt; -1$?</th><th>Result</th></tr></thead>
           <tbody>
@@ -491,6 +391,7 @@
             <tr><td>$(0.3,\;0.9)$</td><td>$0.7$</td><td>$0.9 &lt; 0.7$? ✗</td><td>✓</td><td><strong>Unstable</strong></td></tr>
           </tbody>
         </table>
+        </div>
 
         <div class="highlight-box">
           <strong>Stability note for $(1.4,\,-0.5)$:</strong>
@@ -505,6 +406,7 @@
         <hr class="divider">
         <h2>Summary of Key Results</h2>
 
+        <div class="table-scroll" tabindex="0">
         <table class="result-table">
           <thead>
             <tr><th>Problem</th><th>Core Result</th></tr>
@@ -536,6 +438,7 @@
             </tr>
           </tbody>
         </table>
+        </div>
 
       </div><!-- .post-body -->
     </article>

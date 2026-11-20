@@ -22,116 +22,10 @@
       ]
     });"></script>
 
-  <style>
-    .post-header { margin-bottom: 2rem; }
-    .post-header h1 {
-      font-size: clamp(1.05rem, 2.4vw, 1.55rem);
-      color: var(--accent);
-      letter-spacing: 0.03em;
-      line-height: 1.45;
-      margin-bottom: 0.45rem;
-    }
-    .post-header .meta { font-size: 0.76rem; color: var(--muted); }
-
-    .post-body { line-height: 1.88; }
-    .post-body h2 {
-      color: var(--accent);
-      font-size: 0.84rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      margin: 2rem 0 0.75rem;
-      padding-bottom: 0.35rem;
-      border-bottom: 1px solid var(--line);
-    }
-    .post-body h3 {
-      color: var(--text);
-      font-size: 0.88rem;
-      margin: 1.3rem 0 0.4rem;
-      letter-spacing: 0.06em;
-    }
-    .post-body p  { margin-bottom: 0.9rem; }
-    .post-body ul, .post-body ol { padding-left: 1.4rem; margin-bottom: 0.9rem; }
-    .post-body li { margin: 0.38rem 0; }
-
-    .katex-display {
-      overflow-x: auto;
-      margin: 1.3rem 0;
-      padding: 0.9rem 1.2rem;
-      background: var(--surface-alt);
-      border-left: 3px solid var(--accent);
-    }
-
-    .post-figure {
-      margin: 1.6rem 0;
-      text-align: center;
-    }
-    .post-figure img {
-      width: 100%;
-      max-width: 760px;
-      height: auto;
-      border: 1px solid var(--line);
-      box-shadow: 0 3px 16px var(--glow);
-      transition: box-shadow 0.25s;
-    }
-    .post-figure img:hover { box-shadow: 0 5px 24px var(--glow-strong); }
-    .post-figure figcaption {
-      margin-top: 0.45rem;
-      font-size: 0.74rem;
-      color: var(--muted);
-      letter-spacing: 0.06em;
-    }
-
-    .result-table {
-      border-collapse: collapse;
-      font-size: 0.80rem;
-      width: 100%;
-      overflow-x: auto;
-      display: block;
-      margin: 1rem 0;
-    }
-    .result-table th, .result-table td {
-      border: 1px solid var(--line);
-      padding: 0.38rem 0.72rem;
-      white-space: nowrap;
-    }
-    .result-table th { background: var(--surface-alt); color: var(--accent); }
-    .result-table td:first-child { color: var(--accent2); font-weight: bold; }
-
-    .highlight-box {
-      background: var(--surface-alt);
-      border-left: 3px solid var(--accent2);
-      padding: 0.75rem 1rem;
-      margin: 1rem 0;
-      font-size: 0.88rem;
-    }
-    .highlight-box strong { color: var(--accent2); }
-
-    .prob-badge {
-      display: inline-block;
-      background: var(--accent);
-      color: #fff;
-      font-size: 0.68rem;
-      letter-spacing: 0.16em;
-      padding: 0.15rem 0.65rem;
-      margin-bottom: 0.65rem;
-      text-transform: uppercase;
-    }
-
-    .divider { border: none; border-top: 1px solid var(--line); margin: 2.8rem 0; }
-
-    .back-link {
-      display: inline-block;
-      margin-bottom: 2rem;
-      font-size: 0.78rem;
-      color: var(--muted);
-      letter-spacing: 0.08em;
-      text-decoration: none;
-    }
-    .back-link:hover { color: var(--accent); }
-  </style>
   <link rel="stylesheet" href="/css/jade-pages.css">
+  <link rel="stylesheet" href="/css/blog-post.css">
 </head>
-<body class="jade-page page--blog jade-reading">
+<body class="jade-page page--blog blog-post">
 
   <header>
     <div class="container nav">
@@ -140,7 +34,7 @@
         <a href="/">Home</a>
         <a href="/resume/">Resume</a>
         <a href="/archives/">Archives</a>
-        <a href="/blog/">Blog</a>
+        <a class="nav-active" href="/blog/" aria-current="location">Blog</a>
         <a href="/column/">Column</a>
         <a href="/visitors/">Visitors</a>
         <a href="/guestbook/">Guestbook</a>
@@ -149,7 +43,9 @@
   </header>
 
   <main class="container">
-    <a class="back-link" href="/blog/">← Back to Blog</a>
+    <div class="post-tools">
+      <a class="back-link" href="/blog/">Back to Blog</a>
+    </div>
 
     <article>
       <div class="post-header">
@@ -176,7 +72,7 @@
         <div class="post-figure">
           <figure>
             <img src="/blog/images/midterm1/p1-system-signal.png"
-                 alt="Figure 1a: 2-weight adaptive system; Figure 1b: periodic triangle signal f(n)">
+                 alt="Figure 1a: 2-weight adaptive system; Figure 1b: periodic triangle signal f(n)" width="931" height="723" loading="lazy">
             <figcaption>
               Fig. 1a (top) — 2-weight adaptive system with noise injection $r(n)$.
               Fig. 1b (bottom) — Periodic triangle wave $f(n)$ with period 8.
@@ -257,7 +153,7 @@
         <div class="post-figure">
           <figure>
             <img src="/blog/images/midterm1/p2-adaptive-system.png"
-                 alt="Figure 2: Adaptive system with ALC and Adaptive Algorithm feedback loop">
+                 alt="Figure 2: Adaptive system with ALC and Adaptive Algorithm feedback loop" width="618" height="282" loading="lazy">
             <figcaption>
               Fig. 2 — Adaptive system for Problem 2. The adaptive algorithm minimises
               the regularised cost $J(\mathbf{W}_n)$.
@@ -340,7 +236,7 @@
         <div class="post-figure">
           <figure>
             <img src="/blog/images/midterm1/p3-tanh-filter.png"
-                 alt="Figure 3: Adaptive filter with Linear Combiner followed by tanh nonlinearity">
+                 alt="Figure 3: Adaptive filter with Linear Combiner followed by tanh nonlinearity" width="1150" height="360" loading="lazy">
             <figcaption>
               Fig. 3 — Adaptive filter for Problem 3: Linear Combiner → $\tanh[\cdot]$ → $y(n)$.
               The adaptive algorithm back-propagates the error $\varepsilon(n)$ through the
@@ -388,6 +284,7 @@
              SUMMARY TABLE
         ════════════════════════════════════════════════════ -->
         <h2>Summary</h2>
+        <div class="table-scroll" tabindex="0">
         <table class="result-table">
           <thead>
             <tr>
@@ -429,6 +326,7 @@
             </tr>
           </tbody>
         </table>
+        </div>
 
       </div><!-- .post-body -->
     </article>
