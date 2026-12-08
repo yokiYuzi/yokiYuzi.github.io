@@ -13,18 +13,13 @@
   <link rel="icon" type="image/svg+xml" href="/assets/svg/one-line.svg">
   <link rel="preload" href="/assets/fonts/geist/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/base.css">
-  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/pages.css?v=ade7dcb39d">
 
   <!-- KaTeX -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
-    onload="renderMathInElement(document.body, {
-      delimiters: [
-        {left:'$$', right:'$$', display:true},
-        {left:'$',  right:'$',  display:false}
-      ]
-    });"></script>
+    onload="renderMathInElement(document.querySelector('.homework-report'));"></script>
 </head>
 <body class="page page--blog blog-post">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -105,7 +100,21 @@
 
       <div class="post-header">
         <h1>ECG 762 HW11 — Posterior Means, Modes, and Constant-Velocity State Estimates</h1>
-        <p class="meta">ECG 762 · Chang Wang · Instructor Ebrahim Saberinia<br>Report dated <time datetime="2026-12-05">2026-12-05</time> · Posted <time datetime="2026-12-07">2026-12-07</time></p>
+        <details class="report-cover">
+          <summary>Report details · Chang Wang · Instructor Ebrahim Saberinia<br>Report dated <time datetime="2026-12-05">2026-12-05</time> · Posted <time datetime="2026-12-07">2026-12-07</time></summary>
+          <div class="report-cover-content">
+            <p><strong>HW#11</strong> <em>Homework Report</em></p>
+            <table class="info-table" aria-label="HW11 report cover">
+              <tbody>
+                <tr><th scope="row">Course</th><td>ECG 762</td></tr>
+                <tr><th scope="row">Student Name</th><td>Chang Wang</td></tr>
+                <tr><th scope="row">Student ID</th><td></td></tr>
+                <tr><th scope="row">Instructor</th><td>Ebrahim Saberinia</td></tr>
+                <tr><th scope="row">Date</th><td>12-05-2026</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
         <div class="pdf-download">
           <a href="/blog/files/ecg762-hw11.pdf" target="_blank" rel="noopener">Read PDF (7 pages)</a>
           <a href="/blog/files/ecg762-hw11.pdf" download>Download PDF</a>
@@ -113,39 +122,182 @@
         </div>
       </div>
       <nav class="homework-nav" aria-label="ECG 762 homework"><a href="/blog/posts/ecg782-hw1/">HW1</a> <a href="/blog/posts/ecg762-hw2/">HW2</a> <a href="/blog/posts/ecg762-hw3/">HW3</a> <a href="/blog/posts/ecg762-hw4/">HW4</a> <a href="/blog/posts/ecg762-hw5/">HW5</a> <a href="/blog/posts/ecg762-hw6/">HW6</a> <a href="/blog/posts/ecg762-hw7/">HW7</a> <a href="/blog/posts/ecg762-hw10/">HW10</a> <span aria-current="page">HW11</span> <a href="/blog/posts/ecg762-hw12/">HW12</a></nav>
-      <p>Under squared-error loss, the minimum mean-square error (MMSE) estimate is the posterior mean. The maximum a posteriori (MAP) estimate is a posterior mode. The first two problems compute both estimates for the same data. The third follows the posterior mean of a moving vehicle.</p>
+      <div class="homework-report">
+        <h2 id="problem-11-1">Problem 01 11.1</h2>
+        <p>The data <span class="math inline">\(x[ n],n = 0,1,\ldots,N - 1\)</span> are observed having the PDF</p>
+        <div class="math display">\[p(x[ n] \mid \mu) = \frac{1}{\sqrt{2\pi\sigma^{2}}}\exp \left[ - \frac{1}{2\sigma^{2}}(x[ n] - \mu)^{2} \right].\]</div>
+        <p>The <span class="math inline">\(x[ n]\)</span> 's are independent when conditioned on <span class="math inline">\(\mu\)</span>. The mean <span class="math inline">\(\mu\)</span> has the prior PDF</p>
+        <div class="math display">\[\mu \sim \mathcal{N}\left( \mu_{0},\sigma_{0}^{2} \right).\]</div>
+        <p>Find the MMSE and MAP estimators of <span class="math inline">\(\mu\)</span>. What happens as <span class="math inline">\(\sigma_{0}^{2} \rightarrow 0\)</span> and <span class="math inline">\(\sigma_{0}^{2} \rightarrow\)</span> <span class="math inline">\(\infty?\)</span></p>
 
-      <h2 id="problem-11-1">Problem 11.1 — Estimating a Gaussian mean</h2>
-      <p>Given $\mu$, the $N$ observations are independent with distribution $\mathcal N(\mu,\sigma^2)$. The prior is $\mu\sim\mathcal N(\mu_0,\sigma_0^2)$. Write $\bar x$ for the sample mean. Since $\sum_n(x[n]-\mu)^2=\sum_n(x[n]-\bar x)^2+N(\bar x-\mu)^2$, the part of the log posterior that depends on $\mu$ is</p>
-      $$-\frac12\left[\frac{N}{\sigma^2}(\mu-\bar x)^2+
-        \frac{1}{\sigma_0^2}(\mu-\mu_0)^2\right].$$
-      <p>Completing the square gives $\mu\mid\mathbf{x}\sim\mathcal N(m,v)$, where</p>
-      $$v=\left(\frac{N}{\sigma^2}+\frac{1}{\sigma_0^2}\right)^{-1},
-        \qquad m=v\left(\frac{N\bar x}{\sigma^2}+\frac{\mu_0}{\sigma_0^2}\right).$$
-      <p>The Gaussian mean and mode coincide. Both estimates equal $m$, a weighted average of the sample mean and prior mean, with weights proportional to their precisions. As $\sigma_0^2\to0$, the estimate approaches $\mu_0$. As $\sigma_0^2\to\infty$, it approaches $\bar x$.</p>
+        <h3>Solution:</h3>
 
-      <h2 id="problem-11-3">Problem 11.3 — The mean and boundary mode of a shifted exponential</h2>
-      <p>For $\theta&gt;x$, the posterior density is $e^{-(\theta-x)}$. Thus $\theta-x$ has a unit-rate exponential distribution with mean one. Substitution into the posterior mean gives</p>
-      $$\widehat\theta_{\rm MMSE}
-        =\int_0^\infty(x+u)e^{-u}\,du=x+1.$$
-      <p>The density decreases as $\theta$ moves to the right of $x$. Assigning the density its right-hand limit at $x$ gives the boundary mode $\widehat\theta_{\rm MAP}=x$. On the open interval $\theta&gt;x$, the supremum is approached as $\theta\downarrow x$. The endpoint convention leaves the mean at $x+1$.</p>
+        <h4>Step 1. Obtain the posterior density</h4>
+        <p>Let <span class="math inline">\(\mathbf{x} = (x[ 0],\ldots,x[ N - 1])^{T}\)</span>, and denote the sample mean by</p>
+        <div class="math display">\[\bar{x} = \frac{1}{N}\sum_{n = 0}^{N - 1}\mkern2mu  x[ n].\]</div>
+        <p>By conditional independence, the joint likelihood is</p>
+        <div class="math display">\[\begin{aligned}
+        p(\mathbf{x} \mid \mu) &amp;= \prod_{n = 0}^{N - 1}\mkern4mu  p(x[ n] \mid \mu) \\
+         &amp;= \frac{1}{\left( 2\pi\sigma^{2} \right)^{N/2}}\exp \left[ - \frac{1}{2\sigma^{2}}\sum_{n = 0}^{N - 1}\mkern4mu (x[ n] - \mu)^{2} \right].
+        \end{aligned}\]</div>
+        <p>Multiplying the likelihood by the prior and applying Bayes' rule gives</p>
+        <div class="math display">\[p(\mu \mid \mathbf{x}) \propto \exp \left\{ - \frac{1}{2}\left[ \frac{1}{\sigma^{2}}\sum_{n = 0}^{N - 1}\mkern4mu (x[ n] - \mu)^{2} + \frac{\left( \mu - \mu_{0} \right)^{2}}{\sigma_{0}^{2}} \right] \right\}.\]</div>
+        <p>To identify the posterior distribution, expand the two squared terms. For the observations,</p>
+        <div class="math display">\[\begin{aligned}
+        \sum_{n = 0}^{N - 1}\mkern4mu (x[ n] - \mu)^{2} &amp;= \sum_{n = 0}^{N - 1}\mkern4mu  x[ n]^{2} - 2\mu\sum_{n = 0}^{N - 1}\mkern4mu  x[ n] + N\mu^{2} \\
+         &amp;= \sum_{n = 0}^{N - 1}\mkern4mu  x[ n]^{2} - 2N\bar{x}\mu + N\mu^{2}.
+        \end{aligned}\]</div>
+        <p>For the prior,</p>
+        <div class="math display">\[\left( \mu - \mu_{0} \right)^{2} = \mu^{2} - 2\mu_{0}\mu + \mu_{0}^{2}.\]</div>
+        <p>Collecting the terms that depend on <span class="math inline">\(\mu\)</span> yields</p>
+        <div class="math display">\[logp(\mu \mid \mathbf{x}) = C - \frac{1}{2}\left( a\mu^{2} - 2b\mu \right),\]</div>
+        <p>where <span class="math inline">\(C\)</span> is independent of <span class="math inline">\(\mu\)</span>, and</p>
+        <div class="math display">\[a = \frac{N}{\sigma^{2}} + \frac{1}{\sigma_{0}^{2}},\ b = \frac{N\bar{x}}{\sigma^{2}} + \frac{\mu_{0}}{\sigma_{0}^{2}}.\]</div>
+        <p>Completing the square gives</p>
+        <div class="math display">\[a\mu^{2} - 2b\mu = a\left( \mu - \frac{b}{a} \right)^{2} - \frac{b^{2}}{a}.\]</div>
+        <p>The last term is constant with respect to <span class="math inline">\(\mu\)</span>. Therefore, the posterior distribution is</p>
+        <div class="math display">\[\mu \mid \mathbf{x} \sim \mathcal{N}(m,v),\ m = \frac{b}{a},\ v = \frac{1}{a}.\]</div>
 
-      <h2 id="problem-11-9">Problem 11.9 — Propagating a constant-velocity state estimate</h2>
-      <p>Use the state order $\boldsymbol\theta[n]=(x[n],y[n],v_x,v_y)^T$. In each unit time step, the position increases by $(v_x,v_y)$ and the velocity stays constant. The one-step transition and its $n$th power are</p>
-      $$A=\begin{bmatrix}
-        1&amp;0&amp;1&amp;0\\0&amp;1&amp;0&amp;1\\0&amp;0&amp;1&amp;0\\0&amp;0&amp;0&amp;1
-        \end{bmatrix},\qquad
-        A^n=\begin{bmatrix}
-        1&amp;0&amp;n&amp;0\\0&amp;1&amp;0&amp;n\\0&amp;0&amp;1&amp;0\\0&amp;0&amp;0&amp;1
-        \end{bmatrix}.$$
-      <p>Let $\mathcal D$ denote the observations used to estimate the initial state. Since $\boldsymbol\theta[n]=A^n\boldsymbol\theta[0]$ and $A^n$ is deterministic, taking the conditional mean with respect to the same observations gives</p>
-      $$\widehat{\boldsymbol\theta}[n]
-        =E[A^n\boldsymbol\theta[0]\mid\mathcal D]
-        =A^n\widehat{\boldsymbol\theta}[0].$$
-      <p>For example, the horizontal position estimate at time $n$ is $\widehat x[0]+n\widehat v_x$. The vertical coordinate follows the same rule.</p>
+        <h4>Step 2. Find the MMSE estimator</h4>
+        <p>For an estimate <span class="math inline">\(d\)</span>, the conditional mean-square error is</p>
+        <div class="math display">\[E\left[ (\mu - d)^{2} \mid \mathbf{x} \right] = E\left[ \mu^{2} \mid \mathbf{x} \right] - 2dE[\mu \mid \mathbf{x}] + d^{2}.\]</div>
+        <p>Differentiating with respect to <span class="math inline">\(d\)</span> and setting the derivative equal to zero gives</p>
+        <div class="math display">\[- 2E[\mu \mid \mathbf{x}] + 2d = 0.\]</div>
+        <p>The second derivative is <span class="math inline">\(2 &gt; 0\)</span>, so the minimizing estimate is the posterior mean. Since the posterior is Gaussian with mean <span class="math inline">\(m\)</span>,</p>
+        <div class="math display">\[\begin{aligned}
+        {\widehat{\mu}}_{\mathrm{MMSE}} &amp;= E[\mu \mid \mathbf{x}] \\
+         &amp;= \frac{\frac{N\bar{x}}{\sigma^{2}} + \frac{\mu_{0}}{\sigma_{0}^{2}}}{\frac{N}{\sigma^{2}} + \frac{1}{\sigma_{0}^{2}}} \\
+         &amp;= \frac{N\sigma_{0}^{2}\bar{x} + \sigma^{2}\mu_{0}}{N\sigma_{0}^{2} + \sigma^{2}}.
+        \end{aligned}\]</div>
+
+        <h4>Step 3. Find the MAP estimator</h4>
+        <p>The MAP estimator maximizes the posterior density. Since the logarithm is strictly increasing, we can maximize the log-posterior derived in Step 1. Its first derivative is</p>
+        <div class="math display">\[\frac{d}{d\mu}logp(\mu \mid \mathbf{x}) = - a\mu + b\]</div>
+        <p>Setting this derivative equal to zero gives <span class="math inline">\(\mu = b/a\)</span>. The second derivative is</p>
+        <div class="math display">\[\frac{d^{2}}{d\mu^{2}}logp(\mu \mid \mathbf{x}) = - a = - \left( \frac{N}{\sigma^{2}} + \frac{1}{\sigma_{0}^{2}} \right) &lt; 0.\]</div>
+        <p>Thus, <span class="math inline">\(b/a\)</span> is the unique maximizer. The Gaussian posterior has the same mean and mode, so both estimators are</p>
+        <div class="math display">\[{\widehat{\mu}}_{\mathrm{MMSE}} = {\widehat{\mu}}_{\mathrm{MAP}} = \frac{N\sigma_{0}^{2}}{N\sigma_{0}^{2} + \sigma^{2}}\bar{x} + \frac{\sigma^{2}}{N\sigma_{0}^{2} + \sigma^{2}}\mu_{0}.\]</div>
+
+        <h4>Step 4. Evaluate the two limits</h4>
+        <p>As <span class="math inline">\(\sigma_{0}^{2} \rightarrow 0\)</span>, the prior becomes concentrated at <span class="math inline">\(\mu_{0}\)</span>. The weight on <span class="math inline">\(\mu_{0}\)</span> approaches one, giving</p>
+        <div class="math display">\[{\widehat{\mu}}_{\mathrm{MMSE}} = {\widehat{\mu}}_{\mathrm{MAP}} \longrightarrow \frac{\sigma^{2}\mu_{0}}{\sigma^{2}} = \mu_{0}.\]</div>
+        <p>As <span class="math inline">\(\sigma_{0}^{2} \rightarrow \infty\)</span>, divide the numerator and denominator by <span class="math inline">\(\sigma_{0}^{2}\)</span>. Then</p>
+        <div class="math display">\[{\widehat{\mu}}_{\mathrm{MMSE}} = {\widehat{\mu}}_{\mathrm{MAP}} = \frac{N\bar{x} + \left( \sigma^{2}/\sigma_{0}^{2} \right)\mu_{0}}{N + \sigma^{2}/\sigma_{0}^{2}} \longrightarrow \bar{x}.\]</div>
+        <p>In this limit, the weight on the prior mean approaches zero, and both estimators approach the sample mean.</p>
+
+        <h2 id="problem-11-3">Problem 02 11.3</h2>
+        <p>For the posterior PDF</p>
+        <div class="math display">\[p(\theta \mid x) = \begin{cases}
+        \exp [ - (\theta - x)] &amp; \theta &gt; x \\
+        0 &amp; \theta &lt; x
+        \end{cases}\]</div>
+        <p>find the MMSE and MAP estimators.</p>
+
+        <h3>Solution:</h3>
+
+        <h4>Step 1. Find the MMSE estimator</h4>
+        <p>The MMSE estimator is the posterior mean. Since the posterior density is zero for <span class="math inline">\(\theta &lt; x\)</span>, the integral begins at <span class="math inline">\(x\)</span>,</p>
+        <div class="math display">\[{\widehat{\theta}}_{\mathrm{MMSE}} = E[\theta \mid x] = \int_{x}^{\infty}\mkern2mu \theta e^{- (\theta - x)}d\theta\]</div>
+        <p>Let <span class="math inline">\(u = \theta - x\)</span>. Then <span class="math inline">\(\theta = x + u,d\theta = du\)</span>, and the lower limit changes from <span class="math inline">\(\theta = x\)</span> to <span class="math inline">\(u = 0\)</span>. Hence,</p>
+        <div class="math display">\[\begin{aligned}
+        {\widehat{\theta}}_{\mathrm{MMSE}} &amp;= \int_{0}^{\infty}\mkern4mu (x + u)e^{- u}du \\
+         &amp;= x\int_{0}^{\infty}\mkern4mu  e^{- u}du + \int_{0}^{\infty}\mkern4mu  ue^{- u}du
+        \end{aligned}\]</div>
+        <p>The first integral is</p>
+        <div class="math display">\[\int_{0}^{\infty}\mkern2mu  e^{- u}du = \lim_{R \rightarrow \infty}\mkern2mu \left( 1 - e^{- R} \right) = 1\]</div>
+        <p>For the second integral, integrate by parts on <span class="math inline">\([ 0,R]\)</span>, differentiating <span class="math inline">\(u\)</span> and integrating <span class="math inline">\(e^{- u}\)</span>,</p>
+        <div class="math display">\[\begin{aligned}
+        \int_{0}^{R}\mkern4mu  ue^{- u}du &amp;= \left[ - ue^{- u} \right]_{0}^{R} + \int_{0}^{R}\mkern4mu  e^{- u}du \\
+         &amp;= - Re^{- R} + 1 - e^{- R}
+        \end{aligned}\]</div>
+        <p>Since <span class="math inline">\(Re^{- R} \rightarrow 0\)</span> and <span class="math inline">\(e^{- R} \rightarrow 0\)</span> as <span class="math inline">\(R \rightarrow \infty\)</span>, the second integral also equals one. Therefore,</p>
+        <div class="math display">\[{\widehat{\theta}}_{\mathrm{MMSE}} = x \cdot 1 + 1 = x + 1.\]</div>
+
+        <h4>Step 2. Find the MAP estimator</h4>
+        <p>For <span class="math inline">\(\theta &gt; x\)</span>, differentiate the posterior density with respect to <span class="math inline">\(\theta\)</span>,</p>
+        <div class="math display">\[\frac{d}{d\theta}p(\theta \mid x) = - e^{- (\theta - x)} &lt; 0.\]</div>
+        <p>Thus, the density decreases strictly as <span class="math inline">\(\theta\)</span> increases. Its highest limiting value occurs at the left endpoint,</p>
+        <div class="math display">\[\lim_{\theta \downarrow x}\mkern2mu  p(\theta \mid x) = 1.\]</div>
+        <p>Under the usual convention of assigning the exponential density its right-hand limit at the endpoint, the boundary mode is</p>
+        <div class="math display">\[{\widehat{\theta}}_{\mathrm{MAP}} = x.\]</div>
+        <p>The problem leaves the density at <span class="math inline">\(\theta = x\)</span> unspecified. If maximization is restricted to the open interval <span class="math inline">\(\theta &gt;\)</span> <span class="math inline">\(x\)</span>, the supremum is 1 and is never attained there. The endpoint convention has no effect on the MMSE calculation because a single point does not change the integral.</p>
+
+        <h2 id="problem-11-9">Problem 01 11.9</h2>
+        <p>A vehicle starts at an unknown position <span class="math inline">\((x[ 0],y[ 0])\)</span> and moves at a constant velocity according to</p>
+        <div class="math display">\[\begin{aligned}
+         &amp; x[ n] = x[ 0] + v_{x}n \\
+         &amp; y[ n] = y[ 0] + v_{y}n
+        \end{aligned}\]</div>
+        <p>where <span class="math inline">\(v_{x},v_{y}\)</span> are the velocity components in the <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> directions, respectively, and are both unknown. It is desired to estimate the position of the vehicle for each time <span class="math inline">\(n\)</span>, as well as the velocity. Although the initial position <span class="math inline">\((x[ 0],y[ 0])\)</span> and velocity <span class="math inline">\(\left[ v_{x}\;v_{y} \right]^{T}\)</span> are unknown, they can be modeled by a random vector. Show hat <span class="math inline">\(\theta[ n] = \left[ x[ n]\;y[ n]\;v_{x}\;v_{y} \right]^{T}\)</span> can be estimated by the MMSE estimator</p>
+        <div class="math display">\[\widehat{\boldsymbol{\theta}}[ n] = \mathbf{A}^{n}\widehat{\boldsymbol{\theta}}[ 0]\]</div>
+        <p>where <span class="math inline">\(\widehat{\theta}[ 0]\)</span> is the MMSE estimator of <span class="math inline">\(\left[ x[ 0]\;y[ 0]\;v_{x}\;v_{y} \right]^{T}\)</span>. Also, determine A.</p>
+
+        <h3>Solution:</h3>
+
+        <h4>Step 1. Determine the one-step state-transition matrix</h4>
+        <p>Arrange the state variables in the order given in the problem,</p>
+        <div class="math display">\[\boldsymbol{\theta}[ n] = \begin{bmatrix}
+        x[ n] \\
+        y[ n] \\
+        v_{x} \\
+        v_{y}
+        \end{bmatrix}.\]</div>
+        <p>Over one time step, the position changes by one velocity increment in each direction,</p>
+        <div class="math display">\[\begin{aligned}
+         &amp; x[ n + 1] = x[ 0] + (n + 1)v_{x} = x[ n] + v_{x}, \\
+         &amp; y[ n + 1] = y[ 0] + (n + 1)v_{y} = y[ n] + v_{y}.
+        \end{aligned}\]</div>
+        <p>The velocity components remain constant. Writing these four relations in matrix form gives</p>
+        <div class="math display">\[\begin{bmatrix}
+        x[ n + 1] \\
+        y[ n + 1] \\
+        v_{x} \\
+        v_{y}
+        \end{bmatrix} = \underbrace{\begin{bmatrix}
+        1 &amp; 0 &amp; 1 &amp; 0 \\
+        0 &amp; 1 &amp; 0 &amp; 1 \\
+        0 &amp; 0 &amp; 1 &amp; 0 \\
+        0 &amp; 0 &amp; 0 &amp; 1
+        \end{bmatrix}}_{\mathbf{A}}\begin{bmatrix}
+        x[ n] \\
+        y[ n] \\
+        v_{x} \\
+        v_{y}
+        \end{bmatrix}.\]</div>
+
+        <h4>Step 2. Express the state at time <span class="math inline">\(n\)</span> in terms of the initial state</h4>
+        <p>Applying the transition repeatedly gives</p>
+        <div class="math display">\[\boldsymbol{\theta}[ 1] = \mathbf{A}\boldsymbol{\theta}[ 0],\ \boldsymbol{\theta}[ 2] = \mathbf{A}^{2}\boldsymbol{\theta}[ 0],\ \boldsymbol{\theta}[ n] = \mathbf{A}^{n}\boldsymbol{\theta}[ 0].\]</div>
+        <p>After <span class="math inline">\(n\)</span> steps, the accumulated displacements are <span class="math inline">\(nv_{x}\)</span> and <span class="math inline">\(nv_{y}\)</span>. Therefore,</p>
+        <div class="math display">\[\mathbf{A}^{n} = \begin{bmatrix}
+        1 &amp; 0 &amp; n &amp; 0 \\
+        0 &amp; 1 &amp; 0 &amp; n \\
+        0 &amp; 0 &amp; 1 &amp; 0 \\
+        0 &amp; 0 &amp; 0 &amp; 1
+        \end{bmatrix}.\]</div>
+
+        <h4>Step 3. Take the conditional expectation</h4>
+        <p>Let <span class="math inline">\(\mathcal{D}\)</span> denote the observations available for estimation. The MMSE estimator of the initial state based on these observations is</p>
+        <div class="math display">\[\widehat{\boldsymbol{\theta}}[ 0] = E[\boldsymbol{\theta}[ 0] \mid \mathcal{D}].\]</div>
+        <p>Using the same observations to estimate the state at time <span class="math inline">\(n\)</span> gives</p>
+        <div class="math display">\[\begin{aligned}
+        \widehat{\boldsymbol{\theta}}[ n] &amp;= E[\boldsymbol{\theta}[ n] \mid \mathcal{D}] \\
+         &amp;= E\left[ \mathbf{A}^{n}\boldsymbol{\theta}[ 0] \mid \mathcal{D} \right] \\
+         &amp;= \mathbf{A}^{n}E[\boldsymbol{\theta}[ 0] \mid \mathcal{D}] \\
+         &amp;= \mathbf{A}^{n}\widehat{\boldsymbol{\theta}}[ 0].
+        \end{aligned}\]</div>
+        <p>The third equality follows from the linearity of conditional expectation and the fact that <span class="math inline">\(\mathbf{A}^{n}\)</span> is deterministic. In component form, the result is</p>
+        <div class="math display">\[\widehat{\boldsymbol{\theta}}[ n] = \begin{bmatrix}
+        \widehat{x}[ 0] + n{\widehat{v}}_{x} \\
+        \widehat{y}[ 0] + n{\widehat{v}}_{y} \\
+        {\widehat{v}}_{x} \\
+        {\widehat{v}}_{y}
+        \end{bmatrix}.\]</div>
+        <p>Thus, the MMSE position estimate equals the estimated initial position plus n times the estimated velocity in each direction.</p>
+      </div>
 
       <hr class="divider">
-      <p>Full derivations appear in <a href="/blog/files/ecg762-hw11.pdf">Chang Wang’s HW11 report (PDF)</a>.</p>
+      <p><a href="/blog/files/ecg762-hw11.pdf" download>Download the HW11 report (PDF)</a></p>
       <nav class="homework-nav" aria-label="More ECG 762 homework"><a href="/blog/posts/ecg782-hw1/">HW1</a> <a href="/blog/posts/ecg762-hw2/">HW2</a> <a href="/blog/posts/ecg762-hw3/">HW3</a> <a href="/blog/posts/ecg762-hw4/">HW4</a> <a href="/blog/posts/ecg762-hw5/">HW5</a> <a href="/blog/posts/ecg762-hw6/">HW6</a> <a href="/blog/posts/ecg762-hw7/">HW7</a> <a href="/blog/posts/ecg762-hw10/">HW10</a> <span aria-current="page">HW11</span> <a href="/blog/posts/ecg762-hw12/">HW12</a></nav>
     </article>
   </main>

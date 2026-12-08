@@ -13,18 +13,13 @@
   <link rel="icon" type="image/svg+xml" href="/assets/svg/one-line.svg">
   <link rel="preload" href="/assets/fonts/geist/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/base.css">
-  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/pages.css?v=ade7dcb39d">
 
   <!-- KaTeX -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
-    onload="renderMathInElement(document.body, {
-      delimiters: [
-        {left:'$$', right:'$$', display:true},
-        {left:'$',  right:'$',  display:false}
-      ]
-    });"></script>
+    onload="renderMathInElement(document.querySelector('.homework-report'));"></script>
 </head>
 <body class="page page--blog blog-post">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -105,7 +100,21 @@
 
       <div class="post-header">
         <h1>ECG 762 HW12 — Neyman–Pearson Tests, MAP Decision Regions, and PAM Detection</h1>
-        <p class="meta">ECG 762 · Chang Wang · Instructor Ebrahim Saberinia<br>Report dated <time datetime="2026-12-05">2026-12-05</time> · Posted <time datetime="2026-12-07">2026-12-07</time></p>
+        <details class="report-cover">
+          <summary>Report details · Chang Wang · Instructor Ebrahim Saberinia<br>Report dated <time datetime="2026-12-05">2026-12-05</time> · Posted <time datetime="2026-12-07">2026-12-07</time></summary>
+          <div class="report-cover-content">
+            <p><strong>HW#12</strong> <em>Homework Report</em></p>
+            <table class="info-table" aria-label="HW12 report cover">
+              <tbody>
+                <tr><th scope="row">Course</th><td>ECG 762</td></tr>
+                <tr><th scope="row">Student Name</th><td>Chang Wang</td></tr>
+                <tr><th scope="row">Student ID</th><td></td></tr>
+                <tr><th scope="row">Instructor</th><td>Ebrahim Saberinia</td></tr>
+                <tr><th scope="row">Date</th><td>12-05-2026</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
         <div class="pdf-download">
           <a href="/blog/files/ecg762-hw12.pdf" target="_blank" rel="noopener">Read PDF (9 pages)</a>
           <a href="/blog/files/ecg762-hw12.pdf" download>Download PDF</a>
@@ -113,50 +122,281 @@
         </div>
       </div>
       <nav class="homework-nav" aria-label="ECG 762 homework"><a href="/blog/posts/ecg782-hw1/">HW1</a> <a href="/blog/posts/ecg762-hw2/">HW2</a> <a href="/blog/posts/ecg762-hw3/">HW3</a> <a href="/blog/posts/ecg762-hw4/">HW4</a> <a href="/blog/posts/ecg762-hw5/">HW5</a> <a href="/blog/posts/ecg762-hw6/">HW6</a> <a href="/blog/posts/ecg762-hw7/">HW7</a> <a href="/blog/posts/ecg762-hw10/">HW10</a> <a href="/blog/posts/ecg762-hw11/">HW11</a> <span aria-current="page">HW12</span></nav>
-      <p>A Rayleigh scale change can be detected from the total sample energy. For correlated Gaussian observations, a weighted difference isolates the change in mean. The last two problems show how prior odds and signal spacing determine decision boundaries.</p>
+      <div class="homework-report">
+        <h2 id="problem-3-7">Problem 01 3.7</h2>
+        <p>We observe the IID samples <span class="math inline">\(x[ n]\)</span> for <span class="math inline">\(n = 0,1,\ldots,N - 1\)</span> from the Rayleigh PDF</p>
+        <div class="math display">\[p(x[ n]) = \frac{x[ n]}{\sigma^{2}}\exp \left( - \frac{1}{2}\frac{x^{2}[ n]}{\sigma^{2}} \right).\]</div>
+        <p>Derive the NP test for the hypothesis testing problem</p>
+        <div class="math display">\[\begin{aligned}
+         &amp; \mathcal{H}_{0}:\sigma^{2} = \sigma_{0}^{2} \\
+         &amp; \mathcal{H}_{1}:\sigma^{2} = \sigma_{1}^{2} &gt; \sigma_{0}^{2}.
+        \end{aligned}\]</div>
 
-      <h2 id="problem-3-7">Problem 3.7 — A Neyman–Pearson test for Rayleigh scale</h2>
-      <p>Under hypothesis $\mathcal H_i$, the $N$ independent observations have Rayleigh scale $\sigma_i$, with $\sigma_1^2&gt;\sigma_0^2$. The factors $\prod_n x[n]$ cancel from the likelihood ratio. Writing $T=\sum_{n=0}^{N-1}x[n]^2$ gives</p>
-      $$\log\Lambda(\mathbf{x})
-        =N\log\frac{\sigma_0^2}{\sigma_1^2}
-        +\frac12\left(\frac1{\sigma_0^2}-\frac1{\sigma_1^2}\right)T.$$
-      <p>The coefficient of $T$ is positive, so larger energies favor $\mathcal H_1$. Under $\mathcal H_0$, a single squared sample has survival probability $P(x[n]^2/\sigma_0^2&gt;u)=e^{-u/2}$ for $u\ge0$. Each scaled square therefore has a chi-square distribution with two degrees of freedom. Independence gives $T/\sigma_0^2\sim\chi^2_{2N}$.</p>
-      <p>For false-alarm probability $\alpha$, let $\chi^2_{2N,1-\alpha}$ denote the $(1-\alpha)$ quantile. The Neyman–Pearson test selects $\mathcal H_1$ when</p>
-      $$T&gt;\sigma_0^2\,\chi^2_{2N,1-\alpha}.$$
+        <h3>Solution:</h3>
+        <p>We observe <span class="math inline">\(N\)</span> independent Rayleigh samples and wish to distinguish between</p>
+        <div class="math display">\[\mathcal{H}_{0}:\sigma^{2} = \sigma_{0}^{2},\ \mathcal{H}_{1}:\sigma^{2} = \sigma_{1}^{2},\ \sigma_{1}^{2} &gt; \sigma_{0}^{2}.\]</div>
 
-      <h2 id="problem-3-14">Problem 3.14 — Using correlation to detect a mean shift</h2>
-      <p>The mean of $(x[0],x[1])^T$ changes from $\boldsymbol\mu_0=(0,1)^T$ to $\boldsymbol\mu_1=(1,1)^T$. Both hypotheses have unit marginal variances and correlation $\rho$, with $|\rho|&lt;1$. Because they share the same covariance $C$, the quadratic terms cancel in the log-likelihood ratio.</p>
-      $$\log\Lambda(\mathbf{x})
-        =(\boldsymbol\mu_1-\boldsymbol\mu_0)^T C^{-1}
-          \left(\mathbf{x}-\frac{\boldsymbol\mu_0+\boldsymbol\mu_1}{2}\right)
-        =\frac{x[0]-\rho(x[1]-1)-1/2}{1-\rho^2}.$$
-      <p>The test compares $x[0]-\rho(x[1]-1)$ with a threshold. The second observation measures a fluctuation about its common mean of one. Subtracting its correlated contribution from $x[0]$ helps isolate the mean shift. At $\rho=0$ the two observations are independent and the test uses $x[0]$ alone.</p>
+        <h4>Step 1. Form the likelihood ratio</h4>
+        <p>Under <span class="math inline">\(\mathcal{H}_{i}\)</span>, the joint density is the product of the individual sample densities:</p>
+        <div class="math display">\[\begin{aligned}
+        p\left( \mathbf{x} \mid \mathcal{H}_{i} \right) &amp;= \prod_{n = 0}^{N - 1}\mkern4mu \frac{x[ n]}{\sigma_{i}^{2}}\exp \left( - \frac{x^{2}[ n]}{2\sigma_{i}^{2}} \right) \\
+         &amp;= \frac{\prod_{n = 0}^{N - 1}\mkern4mu  x[ n]}{\left( \sigma_{i}^{2} \right)^{N}}\exp \left( - \frac{1}{2\sigma_{i}^{2}}\sum_{n = 0}^{N - 1}\mkern4mu  x^{2}[ n] \right),\ i = 0,1.
+        \end{aligned}\]</div>
+        <p>Taking the ratio cancels the common factor <span class="math inline">\(\prod_{n = 0}^{N - 1}\mkern2mu  x[ n]\)</span>. Subtracting the exponent in the denominator from the exponent in the numerator gives</p>
+        <div class="math display">\[\begin{aligned}
+        \Lambda(\mathbf{x}) &amp;= \frac{p\left( \mathbf{x} \mid \mathcal{H}_{1} \right)}{p\left( \mathbf{x} \mid \mathcal{H}_{0} \right)} \\
+         &amp;= \left( \frac{\sigma_{0}^{2}}{\sigma_{1}^{2}} \right)^{N}\exp \left[ - \frac{1}{2\sigma_{1}^{2}}\sum_{n = 0}^{N - 1}\mkern4mu  x^{2}[ n] + \frac{1}{2\sigma_{0}^{2}}\sum_{n = 0}^{N - 1}\mkern4mu  x^{2}[ n] \right] \\
+         &amp;= \left( \frac{\sigma_{0}^{2}}{\sigma_{1}^{2}} \right)^{N}\exp \left[ \frac{1}{2}\left( \frac{1}{\sigma_{0}^{2}} - \frac{1}{\sigma_{1}^{2}} \right)\sum_{n = 0}^{N - 1}\mkern4mu  x^{2}[ n] \right].
+        \end{aligned}\]</div>
 
-      <h2 id="problem-3-18">Problem 3.18 — How prior odds move a MAP boundary</h2>
-      <p>A single observation has distribution $\mathcal N(0,1)$ under $\mathcal H_0$ and $\mathcal N(0,2)$ under $\mathcal H_1$. The likelihood ratio is $e^{x^2/4}/\sqrt{2}$. The MAP rule selects $\mathcal H_1$ when this ratio exceeds the prior odds $P(\mathcal H_0)/P(\mathcal H_1)$. This puts $\mathcal H_1$ in the two tails $|x|&gt;t$, and $\mathcal H_0$ in the central interval $[-t,t]$.</p>
-      <div class="table-scroll" role="region" aria-label="MAP decision thresholds" tabindex="0">
-        <table class="result-table">
-          <thead><tr><th scope="col">Prior $P(\mathcal H_0)$</th><th scope="col">Boundary $t$</th><th scope="col">Decision at $x=2$</th></tr></thead>
-          <tbody>
-            <tr><td>$1/2$</td><td>$\sqrt{2\ln 2}\approx1.177$</td><td>$\mathcal H_1$</td></tr>
-            <tr><td>$3/4$</td><td>$\sqrt{2\ln 18}\approx2.404$</td><td>$\mathcal H_0$</td></tr>
-          </tbody>
-        </table>
+        <h4>Step 2. Identify the NP test statistic</h4>
+        <p>Since <span class="math inline">\(\sigma_{1}^{2} &gt; \sigma_{0}^{2}\)</span>, the coefficient</p>
+        <div class="math display">\[\frac{1}{2}\left( \frac{1}{\sigma_{0}^{2}} - \frac{1}{\sigma_{1}^{2}} \right)\]</div>
+        <p>is positive. The likelihood ratio therefore increases with the total sample energy</p>
+        <div class="math display">\[T(\mathbf{x}) = \sum_{n = 0}^{N - 1}\mkern2mu  x^{2}[ n].\]</div>
+        <p>By the Neyman-Pearson lemma, the most powerful test at a prescribed false-alarm probability selects <span class="math inline">\(\mathcal{H}_{1}\)</span> when <span class="math inline">\(T(\mathbf{x}) &gt; \gamma\)</span>.</p>
+
+        <h4>Step 3. Derive the distribution needed to set the threshold</h4>
+        <p>First consider a single sample <span class="math inline">\(X = x[ n]\)</span> under <span class="math inline">\(\mathcal{H}_{0}\)</span>. To find the distribution of <span class="math inline">\(X^{2}/\sigma_{0}^{2}\)</span>, take any <span class="math inline">\(u \geq 0\)</span> and calculate the probability that this quantity exceeds <span class="math inline">\(u\)</span>. Since a Rayleigh sample is nonnegative,</p>
+        <div class="math display">\[\frac{X^{2}}{\sigma_{0}^{2}} &gt; u\  \Longleftrightarrow \ X^{2} &gt; \sigma_{0}^{2}u\  \Longleftrightarrow \ X &gt; \sigma_{0}\sqrt{u}.\]</div>
+        <p>This last inequality determines the lower limit of integration. Using <span class="math inline">\(t\)</span> as the integration variable gives</p>
+        <div class="math display">\[\begin{aligned}
+        P\left( \left. \ \frac{X^{2}}{\sigma_{0}^{2}} &gt; u \right|\ \mathcal{H}_{0} \right) &amp;= P\left( X &gt; \sigma_{0}\sqrt{u} \mid \mathcal{H}_{0} \right) \\
+         &amp;= \int_{\sigma_{0}\sqrt{u}}^{\infty}\mkern4mu \frac{t}{\sigma_{0}^{2}}\exp \left( - \frac{t^{2}}{2\sigma_{0}^{2}} \right)dt.
+        \end{aligned}\]</div>
+        <p>To evaluate the integral, let</p>
+        <div class="math display">\[z = \frac{t^{2}}{2\sigma_{0}^{2}},\ dz = \frac{t}{\sigma_{0}^{2}}dt\]</div>
+        <p>At the lower limit,</p>
+        <div class="math display">\[t = \sigma_{0}\sqrt{u}\  \Longrightarrow \ z = \frac{\left( \sigma_{0}\sqrt{u} \right)^{2}}{2\sigma_{0}^{2}} = \frac{u}{2}.\]</div>
+        <p>At the upper limit, <span class="math inline">\(t \rightarrow \infty\)</span> gives <span class="math inline">\(z \rightarrow \infty\)</span>. Thus,</p>
+        <div class="math display">\[\begin{aligned}
+        P\left( \left. \ \frac{X^{2}}{\sigma_{0}^{2}} &gt; u \right|\ \mathcal{H}_{0} \right) &amp;= \int_{u/2}^{\infty}\mkern4mu  e^{- z}dz \\
+         &amp;= \lim_{b \rightarrow \infty}\mkern2mu \left[ - e^{- z} \right]_{u/2}^{b} \\
+         &amp;= \lim_{b \rightarrow \infty}\mkern2mu \left( - e^{- b} + e^{- u/2} \right) \\
+         &amp;= e^{- u/2}.
+        \end{aligned}\]</div>
+        <p>This is the survival function of a chi-square random variable with two degrees of freedom. The statistic <span class="math inline">\(T\)</span> contains <span class="math inline">\(N\)</span> independent squared samples, so under <span class="math inline">\(\mathcal{H}_{0}\)</span>,</p>
+        <div class="math display">\[\frac{T(\mathbf{x})}{\sigma_{0}^{2}} = \sum_{n = 0}^{N - 1}\mkern2mu \frac{x^{2}[ n]}{\sigma_{0}^{2}} \sim \chi_{2N}^{2}.\]</div>
+
+        <h4>Step 4. State the decision rule</h4>
+        <p>Let <span class="math inline">\(\alpha\)</span> be the prescribed false-alarm probability. The threshold must satisfy</p>
+        <div class="math display">\[P\left( T &gt; \gamma \mid \mathcal{H}_{0} \right) = \alpha.\]</div>
+        <p>If <span class="math inline">\(\chi_{2N,1 - \alpha}^{2}\)</span> denotes the <span class="math inline">\((1 - \alpha)\)</span>-quantile of the chi-square distribution with <span class="math inline">\(2N\)</span> degrees of freedom, then</p>
+        <div class="math display">\[\gamma = \sigma_{0}^{2}\chi_{2N,1 - \alpha}^{2}.\]</div>
+        <p>The NP decision rule is therefore</p>
+        <div class="math display">\[\begin{cases}
+        \ \text{Decide}\ \mathcal{H}_{1}, &amp; \sum_{n = 0}^{N - 1}\mkern4mu  x^{2}[ n] &gt; \sigma_{0}^{2}\chi_{2N,1 - \alpha}^{2}, \\
+        \ \text{Decide}\ \mathcal{H}_{0}, &amp; \sum_{n = 0}^{N - 1}\mkern4mu  x^{2}[ n] \leq \sigma_{0}^{2}\chi_{2N,1 - \alpha}^{2}.
+        \end{cases}\]</div>
+
+        <h2 id="problem-3-14">Problem 02 3.14</h2>
+        <p>Consider the hypothesis testing problem</p>
+        <div class="math display">\[\mathbf{x} \sim \begin{cases}
+        \mathcal{N}\left( \begin{bmatrix}
+        0 \\
+        1
+        \end{bmatrix},\begin{bmatrix}
+        1 &amp; \rho \\
+        \rho &amp; 1
+        \end{bmatrix} \right) &amp; \ \text{under}\ \mathcal{H}_{0} \\
+        \mathcal{N}\left( \begin{bmatrix}
+        1 \\
+        1
+        \end{bmatrix},\begin{bmatrix}
+        1 &amp; \rho \\
+        \rho &amp; 1
+        \end{bmatrix} \right) &amp; \ \text{under}\ \mathcal{H}_{1}
+        \end{cases}\]</div>
+        <p>where <span class="math inline">\(\mathbf{x} = [ x[ 0]\;x[ 1]]^{T}\)</span> is observed. Find the NP test statistic (do not evaluate the threshold) and explain what happens if <span class="math inline">\(\rho = 0\)</span>.</p>
+
+        <h3>Solution:</h3>
+        <p>The two hypotheses have mean vectors</p>
+        <div class="math display">\[\boldsymbol{\mu}_{0} = \begin{bmatrix}
+        0 \\
+        1
+        \end{bmatrix},\ \boldsymbol{\mu}_{1} = \begin{bmatrix}
+        1 \\
+        1
+        \end{bmatrix}\]</div>
+        <p>and the same covariance matrix</p>
+        <div class="math display">\[\mathbf{C} = \begin{bmatrix}
+        1 &amp; \rho \\
+        \rho &amp; 1
+        \end{bmatrix}.\]</div>
+
+        <h4>Step 1. Expand the Gaussian quadratic forms</h4>
+        <p>Assume <span class="math inline">\(|\rho| &lt; 1\)</span> and let <span class="math inline">\(A = \mathbf{C}^{- 1}\)</span>. Since the covariance matrix is the same under both hypotheses, the normalization factors cancel in the likelihood ratio. Taking the logarithm gives</p>
+        <div class="math display">\[\log \Lambda(\mathbf{x}) = - \frac{1}{2}\left( \mathbf{x} - \boldsymbol{\mu}_{1} \right)^{T}A\left( \mathbf{x} - \boldsymbol{\mu}_{1} \right) + \frac{1}{2}\left( \mathbf{x} - \boldsymbol{\mu}_{0} \right)^{T}A\left( \mathbf{x} - \boldsymbol{\mu}_{0} \right).\]</div>
+        <p>First, expand one quadratic form using a general mean vector <span class="math inline">\(\boldsymbol{\mu}\)</span>. Keeping the order of the matrix factors gives</p>
+        <div class="math display">\[\begin{aligned}
+        (\mathbf{x} - \boldsymbol{\mu})^{T}A(\mathbf{x} - \boldsymbol{\mu}) &amp;= \left( \mathbf{x}^{T} - \boldsymbol{\mu}^{T} \right)(A\mathbf{x} - A\boldsymbol{\mu}) \\
+         &amp;= \mathbf{x}^{T}(A\mathbf{x} - A\boldsymbol{\mu}) - \boldsymbol{\mu}^{T}(A\mathbf{x} - A\boldsymbol{\mu}) \\
+         &amp;= \mathbf{x}^{T}A\mathbf{x} - \mathbf{x}^{T}A\boldsymbol{\mu} - \boldsymbol{\mu}^{T}A\mathbf{x} + \boldsymbol{\mu}^{T}A\boldsymbol{\mu}.
+        \end{aligned}\]</div>
+        <p>The two middle terms are equal. To see why, observe that <span class="math inline">\(\mathbf{x}^{T}A\boldsymbol{\mu}\)</span> has dimensions <span class="math inline">\((1 \times 2)(2 \times 2)(2 \times 1)\)</span>, so it is a scalar and equals its transpose. Since <span class="math inline">\(A\)</span> is symmetric,</p>
+        <div class="math display">\[\mathbf{x}^{T}A\boldsymbol{\mu} = \left( \mathbf{x}^{T}A\boldsymbol{\mu} \right)^{T} = \boldsymbol{\mu}^{T}A^{T}\mathbf{x} = \boldsymbol{\mu}^{T}A\mathbf{x}.\]</div>
+        <p>Therefore,</p>
+        <div class="math display">\[(\mathbf{x} - \boldsymbol{\mu})^{T}A(\mathbf{x} - \boldsymbol{\mu}) = \mathbf{x}^{T}A\mathbf{x} - 2\boldsymbol{\mu}^{T}A\mathbf{x} + \boldsymbol{\mu}^{T}A\boldsymbol{\mu}.\]</div>
+
+        <h4>Step 2. Combine the terms from the two hypotheses</h4>
+        <p>Apply the factor -1/2 to the expansion for <span class="math inline">\(\boldsymbol{\mu}_{1}\)</span> and +1/2 to the expansion for <span class="math inline">\(\boldsymbol{\mu}_{0}\)</span>:</p>
+        <div class="math display">\[\begin{aligned}
+        \log \Lambda(\mathbf{x}) = &amp; \  - \frac{1}{2}\mathbf{x}^{T}A\mathbf{x} + \boldsymbol{\mu}_{1}^{T}A\mathbf{x} - \frac{1}{2}\boldsymbol{\mu}_{1}^{T}A\boldsymbol{\mu}_{1} \\
+         &amp; \  + \frac{1}{2}\mathbf{x}^{T}A\mathbf{x} - \boldsymbol{\mu}_{0}^{T}A\mathbf{x} + \frac{1}{2}\boldsymbol{\mu}_{0}^{T}A\boldsymbol{\mu}_{0}.
+        \end{aligned}\]</div>
+        <p>The two <span class="math inline">\(\mathbf{x}^{T}A\mathbf{x}\)</span> terms cancel. Collecting the remaining terms yields</p>
+        <div class="math display">\[\log \Lambda(\mathbf{x}) = \left( \boldsymbol{\mu}_{1} - \boldsymbol{\mu}_{0} \right)^{T}A\mathbf{x} - \frac{1}{2}\left( \boldsymbol{\mu}_{1}^{T}A\boldsymbol{\mu}_{1} - \boldsymbol{\mu}_{0}^{T}A\boldsymbol{\mu}_{0} \right).\]</div>
+        <p>To see how the average of the two means enters the result, expand the following product:</p>
+        <div class="math display">\[\begin{aligned}
+        \left( \boldsymbol{\mu}_{1} - \boldsymbol{\mu}_{0} \right)^{T}A\left( \boldsymbol{\mu}_{1} + \boldsymbol{\mu}_{0} \right) = &amp; \boldsymbol{\mu}_{1}^{T}A\boldsymbol{\mu}_{1} + \boldsymbol{\mu}_{1}^{T}A\boldsymbol{\mu}_{0} \\
+         &amp; \  - \boldsymbol{\mu}_{0}^{T}A\boldsymbol{\mu}_{1} - \boldsymbol{\mu}_{0}^{T}A\boldsymbol{\mu}_{0}.
+        \end{aligned}\]</div>
+        <p>The two cross terms cancel because <span class="math inline">\(A\)</span> is symmetric. Substituting this identity into the log-likelihood ratio and factoring out <span class="math inline">\(\left( \boldsymbol{\mu}_{1} - \boldsymbol{\mu}_{0} \right)^{T}A\)</span> gives</p>
+        <div class="math display">\[\log \Lambda(\mathbf{x}) = \left( \boldsymbol{\mu}_{1} - \boldsymbol{\mu}_{0} \right)^{T}A\left( \mathbf{x} - \frac{\boldsymbol{\mu}_{1} + \boldsymbol{\mu}_{0}}{2} \right).\]</div>
+
+        <h4>Step 3. Carry out the matrix multiplications</h4>
+        <p>First calculate the difference and average of the mean vectors:</p>
+        <div class="math display">\[\boldsymbol{\mu}_{1} - \boldsymbol{\mu}_{0} = \begin{bmatrix}
+        1 - 0 \\
+        1 - 1
+        \end{bmatrix} = \begin{bmatrix}
+        1 \\
+        0
+        \end{bmatrix},\ \frac{\boldsymbol{\mu}_{1} + \boldsymbol{\mu}_{0}}{2} = \frac{1}{2}\begin{bmatrix}
+        1 + 0 \\
+        1 + 1
+        \end{bmatrix} = \begin{bmatrix}
+        1/2 \\
+        1
+        \end{bmatrix}.\]</div>
+        <p>The determinant of <span class="math inline">\(\mathbf{C}\)</span> is <span class="math inline">\(1 \cdot 1 - \rho \cdot \rho = 1 - \rho^{2}\)</span>, so</p>
+        <div class="math display">\[A = \mathbf{C}^{- 1} = \frac{1}{1 - \rho^{2}}\begin{bmatrix}
+        1 &amp; - \rho \\
+         - \rho &amp; 1
+        \end{bmatrix}.\]</div>
+        <p>Substituting these expressions gives</p>
+        <div class="math display">\[\log \Lambda(\mathbf{x}) = \frac{1}{1 - \rho^{2}}\begin{bmatrix}
+        1 &amp; 0
+        \end{bmatrix}\begin{bmatrix}
+        1 &amp; - \rho \\
+         - \rho &amp; 1
+        \end{bmatrix}\begin{bmatrix}
+        x[ 0] - 1/2 \\
+        x[ 1] - 1
+        \end{bmatrix}.\]</div>
+        <p>First multiply the row vector by the matrix. Each entry of the result is the dot product of the row vector with one column:</p>
+        <div class="math display">\[\begin{aligned}
+        \begin{bmatrix}
+        1 &amp; 0
+        \end{bmatrix}\begin{bmatrix}
+        1 &amp; - \rho \\
+         - \rho &amp; 1
+        \end{bmatrix} &amp;= \begin{bmatrix}
+        1(1) + 0( - \rho) &amp; 1( - \rho) + 0(1)
+        \end{bmatrix} \\
+         &amp;= \begin{bmatrix}
+        1 &amp; - \rho
+        \end{bmatrix}.
+        \end{aligned}\]</div>
+        <p>Next multiply this row vector by the remaining column vector:</p>
+        <div class="math display">\[\begin{aligned}
+        \begin{bmatrix}
+        1 &amp; - \rho
+        \end{bmatrix}\begin{bmatrix}
+        x[ 0] - 1/2 \\
+        x[ 1] - 1
+        \end{bmatrix} &amp;= 1\left( x[ 0] - \frac{1}{2} \right) + ( - \rho)(x[ 1] - 1) \\
+         &amp;= x[ 0] - \frac{1}{2} - \rho(x[ 1] - 1).
+        \end{aligned}\]</div>
+        <p>Thus,</p>
+        <div class="math display">\[\log \Lambda(\mathbf{x}) = \frac{x[ 0] - \rho(x[ 1] - 1) - 1/2}{1 - \rho^{2}}.\]</div>
+
+        <h4>Step 4. State the test statistic and interpret <span class="math inline">\(\rho = 0\)</span></h4>
+        <p>Since <span class="math inline">\(1 - \rho^{2} &gt; 0\)</span>, the log-likelihood ratio increases with</p>
+        <div class="math display">\[T(\mathbf{x}) = x[ 0] - \rho(x[ 1] - 1).\]</div>
+        <p>The NP test decides <span class="math inline">\(\mathcal{H}_{1}\)</span> when <span class="math inline">\(T(\mathbf{x}) &gt; \gamma\)</span> and decides <span class="math inline">\(\mathcal{H}_{0}\)</span> otherwise. The constant term and the positive scale factor are absorbed into the threshold.</p>
+        <p>When <span class="math inline">\(\rho = 0\)</span>, the statistic reduces to <span class="math inline">\(T(\mathbf{x}) = x[ 0]\)</span>. In this case, the two Gaussian components are independent, and <span class="math inline">\(x[ 1]\)</span> has the same <span class="math inline">\(\mathcal{N}(1,1)\)</span> distribution under both hypotheses. Its density therefore cancels from the likelihood ratio. When <span class="math inline">\(\rho \neq 0\)</span>, the deviation <span class="math inline">\(x[ 1] - 1\)</span> helps the detector account for the correlated variation in <span class="math inline">\(x[ 0]\)</span>.</p>
+
+        <h2 id="problem-3-18">Problem 03 3.18</h2>
+        <p>Find the MAP decision rule for</p>
+        <div class="math display">\[\begin{aligned}
+         &amp; \mathcal{H}_{0}:x[ 0] \sim \mathcal{N}(0,1) \\
+         &amp; \mathcal{H}_{1}:x[ 0] \sim \mathcal{N}(0,2)
+        \end{aligned}\]</div>
+        <p>if <span class="math inline">\(P\left( \mathcal{H}_{0} \right) = 1/2\)</span> and also if <span class="math inline">\(P\left( \mathcal{H}_{0} \right) = 3/4\)</span>. Display the decision regions in each case and explain.</p>
+
+        <h3>Solution:</h3>
+        <p>Let <span class="math inline">\(x = x[ 0]\)</span>. The MAP rule selects the hypothesis with the larger posterior probability. By Bayes' rule, it selects <span class="math inline">\(\mathcal{H}_{1}\)</span> when</p>
+        <div class="math display">\[\frac{p\left( x \mid \mathcal{H}_{1} \right)}{p\left( x \mid \mathcal{H}_{0} \right)} &gt; \frac{P\left( \mathcal{H}_{0} \right)}{P\left( \mathcal{H}_{1} \right)}.\]</div>
+        <p>The two conditional densities are</p>
+        <div class="math display">\[p\left( x \mid \mathcal{H}_{0} \right) = \frac{1}{\sqrt{2\pi}}e^{- x^{2}/2},\ p\left( x \mid \mathcal{H}_{1} \right) = \frac{1}{\sqrt{4\pi}}e^{- x^{2}/4}.\]</div>
+        <p>Their ratio is therefore</p>
+        <div class="math display">\[\Lambda(x) = \frac{1}{\sqrt{2}}\exp \left( - \frac{x^{2}}{4} + \frac{x^{2}}{2} \right) = \frac{1}{\sqrt{2}}e^{x^{2}/4}.\]</div>
+        <p>The likelihood ratio increases with <span class="math inline">\(|x|\)</span>, so observations in either tail favor <span class="math inline">\(\mathcal{H}_{1}\)</span>.<br>
+        Case 1. <span class="math inline">\(P\left( \mathcal{H}_{0} \right) = 1/2\)</span>. The prior probabilities are equal, so the threshold on the likelihood ratio is 1. Select <span class="math inline">\(\mathcal{H}_{1}\)</span> when</p>
+        <div class="math display">\[\frac{1}{\sqrt{2}}e^{x^{2}/4} &gt; 1 \Longleftrightarrow x^{2} &gt; 2\ln 2 \Longleftrightarrow |x| &gt; \sqrt{2\ln 2}.\]</div>
+        <p>Case 2. <span class="math inline">\(P\left( \mathcal{H}_{0} \right) = 3/4\)</span>. Here <span class="math inline">\(P\left( \mathcal{H}_{1} \right) = 1/4\)</span>, so the prior odds in favor of <span class="math inline">\(\mathcal{H}_{0}\)</span> are 3. Select <span class="math inline">\(\mathcal{H}_{1}\)</span> when</p>
+        <div class="math display">\[\frac{1}{\sqrt{2}}e^{x^{2}/4} &gt; 3\  \Longleftrightarrow \ x^{2} &gt; 4\ln (3\sqrt{2}) = 2\ln 18\  \Longleftrightarrow \ |x| &gt; \sqrt{2\ln 18}.\]</div>
+        <p>The decision regions are shown below. Ties are assigned to <span class="math inline">\(\mathcal{H}_{0}\)</span>. Since <span class="math inline">\(x\)</span> is continuous, this choice does not affect the probability of error.</p>
+        <div class="table-scroll" role="region" aria-label="MAP decision regions" tabindex="0">
+          <table class="result-table">
+            <thead>
+              <tr><th scope="col"><span class="math inline">\(P\left( \mathcal{H}_{0} \right)\)</span></th><th scope="col">Threshold <span class="math inline">\(t\)</span></th><th scope="col">Decide <span class="math inline">\(\mathcal{H}_{0}\)</span></th><th scope="col">Decide <span class="math inline">\(\mathcal{H}_{1}\)</span></th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1/2</td><td><span class="math inline">\(\sqrt{2\ln 2} \approx 1.177\)</span></td><td><span class="math inline">\(- t \leq x \leq t\)</span></td><td><span class="math inline">\(x &lt; - t\)</span> or <span class="math inline">\(x &gt; t\)</span></td></tr>
+              <tr><td>3/4</td><td><span class="math inline">\(\sqrt{2\ln 18} \approx 2.404\)</span></td><td><span class="math inline">\(- t \leq x \leq t\)</span></td><td><span class="math inline">\(x &lt; - t\)</span> or <span class="math inline">\(x &gt; t\)</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Both distributions are centered at zero, but <span class="math inline">\(\mathcal{H}_{1}\)</span> has the larger variance. Increasing <span class="math inline">\(P\left( \mathcal{H}_{0} \right)\)</span> therefore expands the central decision region. For example, the same observation <span class="math inline">\(x = 2\)</span> leads to <span class="math inline">\(\mathcal{H}_{1}\)</span> under equal priors and to <span class="math inline">\(\mathcal{H}_{0}\)</span> when <span class="math inline">\(P\left( \mathcal{H}_{0} \right) = 3/4\)</span>.</p>
+
+        <h2 id="problem-3-20">Problem 04 3.20</h2>
+        <p>A general <span class="math inline">\(M\)</span>-ary PAM communication system transmits one of <span class="math inline">\(MDC\)</span> levels. Let the levels be <span class="math inline">\(\{ 0, \pm A, \pm 2A,\ldots, \pm (M - 1)A/2\}\)</span> for <span class="math inline">\(M\)</span> odd. The received data <span class="math inline">\(x[ n]\)</span> for <span class="math inline">\(n = 0,1,\ldots,N - 1\)</span> will be one of the DC levels embedded in WGN with variance <span class="math inline">\(\sigma^{2}\)</span>. Using the concept of sufficient statistics from Problem 3.19 find the ML detector. Then, show that the minimum <span class="math inline">\(P_{e}\)</span> is</p>
+        <div class="math display">\[P_{e} = \frac{2M - 2}{M}Q\left( \sqrt{\frac{NA^{2}}{4\sigma^{2}}} \right)\]</div>
+        <p>for equal prior probabilities.</p>
+
+        <h3>Solution:</h3>
+        <p>Let <span class="math inline">\(K = (M - 1)/2\)</span> and write the possible transmitted levels as <span class="math inline">\(a_{k} = kA\)</span>, where <span class="math inline">\(k = - K,\ldots,K\)</span>. If level <span class="math inline">\(a_{k}\)</span> is transmitted, then</p>
+        <div class="math display">\[x[ n] = a_{k} + w[ n],\ w[ n]\overset{\mathrm{iid}}{\sim}\mathcal{N}\left( 0,\sigma^{2} \right).\]</div>
+
+        <h4>Step 1. Identify the sufficient statistic.</h4>
+        <p>The likelihood of <span class="math inline">\(a_{k}\)</span> is</p>
+        <div class="math display">\[p\left( \mathbf{x} \mid a_{k} \right) = \left( 2\pi\sigma^{2} \right)^{- N/2}\exp \left[ - \frac{1}{2\sigma^{2}}\sum_{n = 0}^{N - 1}\mkern4mu \left( x[ n] - a_{k} \right)^{2} \right].\]</div>
+        <p>Let <span class="math inline">\(\bar{x} = N^{- 1}\sum_{n = 0}^{N - 1}\mkern2mu  x[ n]\)</span>. Since <span class="math inline">\(\sum_{n}^{}\mkern2mu (x[ n] - \bar{x}) = 0\)</span>, expanding the squared terms gives</p>
+        <div class="math display">\[\sum_{n = 0}^{N - 1}\mkern2mu \left( x[ n] - a_{k} \right)^{2} = \sum_{n = 0}^{N - 1}\mkern2mu (x[ n] - \bar{x})^{2} + N\left( \bar{x} - a_{k} \right)^{2}.\]</div>
+        <p>The first term is identical for every candidate level. The second depends on the observations only through <span class="math inline">\(\bar{x}\)</span>. Thus, the sample mean is a sufficient statistic for the transmitted level.</p>
+
+        <h4>Step 2. Derive the ML detector.</h4>
+        <p>Maximizing the likelihood is equivalent to minimizing <span class="math inline">\(\left( \bar{x} - a_{k} \right)^{2}\)</span>. The ML detector selects the allowed level closest to the sample mean,</p>
+        <div class="math display">\[{\widehat{a}}_{\mathrm{ML}} = \operatorname*{arg\,min}_{a_{k}}\left( \bar{x} - a_{k} \right)^{2}.\]</div>
+        <p>Adjacent levels are separated by <span class="math inline">\(A\)</span>, so their decision boundary lies halfway between them. For an interior level <span class="math inline">\(a_{k}\)</span>, the correct decision region extends from <span class="math inline">\(a_{k} - A/2\)</span> to <span class="math inline">\(a_{k} + A/2\)</span>.</p>
+
+        <h4>Step 3. Find the conditional error probabilities.</h4>
+        <p>Given that <span class="math inline">\(a_{k}\)</span> was sent,</p>
+        <div class="math display">\[\bar{x} = a_{k} + \bar{w},\ \bar{w} \sim \mathcal{N}\left( 0,\frac{\sigma^{2}}{N} \right).\]</div>
+        <p>The distance to an adjacent boundary is <span class="math inline">\(A/2\)</span>. In units of the standard deviation of <span class="math inline">\(\bar{w}\)</span>, this distance is</p>
+        <div class="math display">\[u = \frac{A/2}{\sigma/\sqrt{N}} = \frac{A\sqrt{N}}{2\sigma}.\]</div>
+        <p>Let <span class="math inline">\(Q(u) = P(Z &gt; u)\)</span> for <span class="math inline">\(Z \sim \mathcal{N}(0,1)\)</span>.</p>
+        <ul>
+          <li>
+            <p>Interior levels. An error occurs if the sample mean crosses either boundary. By symmetry, the conditional error probability is</p>
+            <div class="math display">\[P\left( \ \text{error}\  \mid a_{k}\ \text{is an interior level}\  \right) = P(\bar{w} &lt; - A/2) + P(\bar{w} &gt; A/2) = 2Q(u).\]</div>
+          </li>
+          <li>Endpoint levels. Each endpoint has a boundary on only one side. For example, if the highest level <span class="math inline">\(KA\)</span> is sent, an error occurs only when <span class="math inline">\(\bar{x} &lt; KA - A/2\)</span>. Thus, each endpoint has conditional error probability <span class="math inline">\(Q(u)\)</span>.</li>
+        </ul>
+
+        <h4>Step 4. Average over all <span class="math inline">\(M\)</span> levels.</h4>
+        <p>With equal prior probabilities, ML and MAP detection coincide and minimize the average probability of error. There are two endpoints and <span class="math inline">\(M - 2\)</span> interior levels, so</p>
+        <div class="math display">\[\begin{aligned}
+        P_{e} &amp;= \frac{1}{M}[ 2Q(u) + (M - 2)2Q(u)] \\
+         &amp;= \frac{2(M - 1)}{M}Q(u) \\
+         &amp;= \frac{2M - 2}{M}Q\left( \sqrt{\frac{NA^{2}}{4\sigma^{2}}} \right).
+        \end{aligned}\]</div>
       </div>
-      <p>Increasing the prior probability of $\mathcal H_0$ expands the central interval. An observation of magnitude two then falls inside it.</p>
-
-      <h2 id="problem-3-20">Problem 3.20 — Detecting equally spaced PAM levels</h2>
-      <p>An odd number $M$ of pulse-amplitude modulation (PAM) levels are spaced $A$ apart and centered at zero. The receiver observes $N$ samples of one level $a_k$, each corrupted by independent Gaussian noise of variance $\sigma^2$. The identity</p>
-      $$\sum_n(x[n]-a_k)^2
-        =\sum_n(x[n]-\bar x)^2+N(\bar x-a_k)^2$$
-      <p>shows that the sample mean $\bar x$ is sufficient. The first sum is the same for every candidate, so the maximum likelihood detector chooses the level closest to $\bar x$. Adjacent decision regions meet halfway between their levels.</p>
-      <p>Given $a_k$, the sample mean has variance $\sigma^2/N$. A distance $A/2$ to a boundary is $u=A\sqrt N/(2\sigma)$ standard deviations. Write $Q(u)=P(Z&gt;u)$ for a standard normal variable $Z$. An endpoint level has one error tail with probability $Q(u)$. An interior level has two, giving $2Q(u)$.</p>
-      <p>For equally likely levels, the maximum likelihood rule also minimizes the symbol error probability. Averaging over two endpoints and $M-2$ interior levels yields</p>
-      $$P_e=\frac{2Q(u)+(M-2)\,2Q(u)}{M}
-        =\frac{2(M-1)}{M}\,Q\!\left(\frac{A\sqrt N}{2\sigma}\right).$$
 
       <hr class="divider">
-      <p>Full derivations appear in <a href="/blog/files/ecg762-hw12.pdf">Chang Wang’s HW12 report (PDF)</a>.</p>
+      <p><a href="/blog/files/ecg762-hw12.pdf" download>Download the HW12 report (PDF)</a></p>
       <nav class="homework-nav" aria-label="More ECG 762 homework"><a href="/blog/posts/ecg782-hw1/">HW1</a> <a href="/blog/posts/ecg762-hw2/">HW2</a> <a href="/blog/posts/ecg762-hw3/">HW3</a> <a href="/blog/posts/ecg762-hw4/">HW4</a> <a href="/blog/posts/ecg762-hw5/">HW5</a> <a href="/blog/posts/ecg762-hw6/">HW6</a> <a href="/blog/posts/ecg762-hw7/">HW7</a> <a href="/blog/posts/ecg762-hw10/">HW10</a> <a href="/blog/posts/ecg762-hw11/">HW11</a> <span aria-current="page">HW12</span></nav>
     </article>
   </main>

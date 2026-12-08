@@ -13,18 +13,13 @@
   <link rel="icon" type="image/svg+xml" href="/assets/svg/one-line.svg">
   <link rel="preload" href="/assets/fonts/geist/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/base.css">
-  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/pages.css?v=ade7dcb39d">
 
   <!-- KaTeX -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
-    onload="renderMathInElement(document.body, {
-      delimiters: [
-        {left:'$$', right:'$$', display:true},
-        {left:'$',  right:'$',  display:false}
-      ]
-    });"></script>
+    onload="renderMathInElement(document.querySelector('.homework-report'));"></script>
 </head>
 <body class="page page--blog blog-post">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -105,7 +100,21 @@
 
       <div class="post-header">
         <h1>ECG 762 HW10 — MMSE Estimation from Sample Minima and Maxima</h1>
-        <p class="meta">ECG 762 · Chang Wang · Instructor Ebrahim Saberinia<br>Report dated <time datetime="2026-11-22">2026-11-22</time> · Posted <time datetime="2026-12-07">2026-12-07</time></p>
+        <details class="report-cover">
+          <summary>Report details · Chang Wang · Instructor Ebrahim Saberinia<br>Report dated <time datetime="2026-11-22">2026-11-22</time> · Posted <time datetime="2026-12-07">2026-12-07</time></summary>
+          <div class="report-cover-content">
+            <p><strong>HW#10</strong> <em>Homework Report</em></p>
+            <table class="info-table" aria-label="HW10 report cover">
+              <tbody>
+                <tr><th scope="row">Course</th><td>ECG 762</td></tr>
+                <tr><th scope="row">Student Name</th><td>Chang Wang</td></tr>
+                <tr><th scope="row">Student ID</th><td></td></tr>
+                <tr><th scope="row">Instructor</th><td>Ebrahim Saberinia</td></tr>
+                <tr><th scope="row">Date</th><td>11-22-2026</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
         <div class="pdf-download">
           <a href="/blog/files/ecg762-hw10.pdf" target="_blank" rel="noopener">Read PDF (4 pages)</a>
           <a href="/blog/files/ecg762-hw10.pdf" download>Download PDF</a>
@@ -113,34 +122,69 @@
         </div>
       </div>
       <nav class="homework-nav" aria-label="ECG 762 homework"><a href="/blog/posts/ecg782-hw1/">HW1</a> <a href="/blog/posts/ecg762-hw2/">HW2</a> <a href="/blog/posts/ecg762-hw3/">HW3</a> <a href="/blog/posts/ecg762-hw4/">HW4</a> <a href="/blog/posts/ecg762-hw5/">HW5</a> <a href="/blog/posts/ecg762-hw6/">HW6</a> <a href="/blog/posts/ecg762-hw7/">HW7</a> <span aria-current="page">HW10</span> <a href="/blog/posts/ecg762-hw11/">HW11</a> <a href="/blog/posts/ecg762-hw12/">HW12</a></nav>
-      <p>The smallest sample sets an upper bound on the shift of an exponential distribution. The largest sample sets a lower bound on the width of a uniform distribution. In each model, that one observation determines the posterior mean.</p>
+      <div class="homework-report">
+        <h2 id="problem-10-3">Problem 01 10.3</h2>
+        <p>The data <span class="math inline">\(x[ n]\)</span> for <span class="math inline">\(n = 0,1,\ldots,N - 1\)</span> are observed, each sample having the conditional PDF</p>
+        <div class="math display">\[p(x[ n] \mid \theta) = \begin{cases}
+        \exp [ - (x[ n] - \theta)] &amp; x[ n] &gt; \theta \\
+        0 &amp; x[ n] &lt; \theta,
+        \end{cases}\]</div>
+        <p>and conditioned on <span class="math inline">\(\theta\)</span> the observations are independent. The prior PDF is</p>
+        <div class="math display">\[p(\theta) = \begin{cases}
+        \exp ( - \theta) &amp; \theta &gt; 0 \\
+        0 &amp; \theta &lt; 0.
+        \end{cases}\]</div>
+        <p>Find the MMSE estimator of <span class="math inline">\(\theta\)</span>. Note: See Problem 10.2 for the definition of conditional independence.</p>
 
-      <h2 id="problem-10-3">Problem 10.3 — A shifted exponential and the sample minimum</h2>
-      <p>Let $\theta$ have a unit-rate exponential prior. Given $\theta$, the $N$ observations are independent, each with density $e^{-(x[n]-\theta)}$ for $x[n]&gt;\theta$. With $m=\min_n x[n]$, the prior and all $N$ observations can hold together only for $0&lt;\theta&lt;m$. On that interval the likelihood is</p>
-      $$p(\mathbf{x}\mid\theta)=\exp\!\left(-\sum_{n=0}^{N-1}x[n]+N\theta\right).$$
-      <p>Multiplying by the prior $e^{-\theta}$ leaves a posterior proportional to $e^{(N-1)\theta}$. The minimum mean-square error (MMSE) estimate is the mean of this posterior. For $N&gt;1$, write $k=N-1$. Integration by parts gives</p>
-      $$\widehat\theta_{\rm MMSE}
-        =\frac{\int_0^m t e^{kt}\,dt}{\int_0^m e^{kt}\,dt}
-        =\frac{m}{1-e^{-km}}-\frac{1}{k}.$$
-      <p>With one observation, the likelihood and prior exponents cancel. The posterior is uniform between $0$ and $x[0]$, so the estimate is $x[0]/2$.</p>
+        <h3>Solution:</h3>
+        <p>Under squared-error loss, the MMSE estimator is the posterior mean,</p>
+        <div class="math display">\[{\widehat{\theta}}_{\mathrm{MMSE}} = E[\theta \mid \mathbf{x}],\ \mathbf{x} = (x[ 0],\ldots,x[ N - 1]).\]</div>
+        <p>Let <span class="math inline">\(m = \min_{0 \leq n &lt; N}\mkern2mu  x[ n]\)</span>. Each observation requires <span class="math inline">\(\theta &lt; x[ n]\)</span>, so all observations together require <span class="math inline">\(\theta &lt; m\)</span>. Since the prior also requires <span class="math inline">\(\theta &gt; 0\)</span>, the posterior is supported on <span class="math inline">\(0 &lt; \theta &lt; m\)</span>.</p>
+        <p>By conditional independence, the joint likelihood on this interval is</p>
+        <div class="math display">\[p(\mathbf{x} \mid \theta) = \prod_{n = 0}^{N - 1}\mkern2mu  \exp [ - (x[ n] - \theta)] = \exp \left( - \sum_{n = 0}^{N - 1}\mkern4mu  x[ n] + N\theta \right).\]</div>
+        <p>Multiplying by the prior <span class="math inline">\(p(\theta) = e^{- \theta}\)</span> and dropping factors that are constant in <span class="math inline">\(\theta\)</span> gives</p>
+        <div class="math display">\[p(\theta \mid \mathbf{x}) \propto e^{(N - 1)\theta},\ 0 &lt; \theta &lt; m.\]</div>
+        <p>For <span class="math inline">\(N &gt; 1\)</span>, let <span class="math inline">\(k = N - 1\)</span>. The posterior mean is</p>
+        <div class="math display">\[{\widehat{\theta}}_{\mathrm{MMSE}} = \frac{\int_{0}^{m}\mkern4mu  te^{kt}dt}{\int_{0}^{m}\mkern4mu  e^{kt}dt}\]</div>
+        <p>Integration by parts gives</p>
+        <div class="math display">\[\int_{0}^{m}\mkern2mu  te^{kt}dt = \frac{me^{km}}{k} - \frac{e^{km} - 1}{k^{2}},\ \int_{0}^{m}\mkern2mu  e^{kt}dt = \frac{e^{km} - 1}{k}.\]</div>
+        <p>Taking the ratio and substituting <span class="math inline">\(k = N - 1\)</span> yields</p>
+        <div class="math display">\[{\widehat{\theta}}_{\mathrm{MMSE}} = \frac{m}{1 - e^{- (N - 1)m}} - \frac{1}{N - 1},\ m = \min_{0 \leq n &lt; N}\mkern2mu  x[ n],\ N &gt; 1.\]</div>
+        <p>When <span class="math inline">\(N = 1\)</span>, the posterior density is constant on <span class="math inline">\((0,x[ 0])\)</span>. Its mean is therefore</p>
+        <div class="math display">\[{\widehat{\theta}}_{\mathrm{MMSE}} = \frac{x[ 0]}{2}.\]</div>
 
-      <h2 id="problem-10-4">Problem 10.4 — A uniform upper bound and the sample maximum</h2>
-      <p>Now let $x[n]\mid\theta$ be conditionally independent and uniform on $[0,\theta]$, with $\theta$ uniform on $[0,\beta]$. Write $M=\max_n x[n]$. Every candidate upper bound must include $M$, so the posterior is proportional to $\theta^{-N}$ on $[M,\beta]$. For $0&lt;M&lt;\beta$ its mean is</p>
-      $$\widehat\theta_{\rm MMSE}
-        =\frac{\int_M^\beta t^{1-N}\,dt}{\int_M^\beta t^{-N}\,dt}.$$
-      <p>For $N&gt;2$, set $r=M/\beta$. Evaluating the two power integrals gives</p>
-      $$\widehat\theta_{\rm MMSE}
-        =\frac{N-1}{N-2}\,M\,\frac{1-r^{N-2}}{1-r^{N-1}}.$$
-      <p>As $\beta$ grows with the observations fixed, $r$ approaches zero. The estimate approaches $M+M/(N-2)$. The excess above the largest observation shrinks relative to $M$ as the sample size grows.</p>
-      <p>With one or two observations, one of the integrals produces a logarithm. The finite-prior estimates are</p>
-      $$\begin{aligned}
-        N=1:\quad &amp;\widehat\theta_{\rm MMSE}=\frac{\beta-M}{\ln(\beta/M)},\\[4pt]
-        N=2:\quad &amp;\widehat\theta_{\rm MMSE}=\frac{M\beta}{\beta-M}\ln(\beta/M).
-      \end{aligned}$$
-      <p>Both grow without bound as $\beta\to\infty$. Three observations are enough for the posterior mean to have a finite limit.</p>
+        <h2 id="problem-10-4">Problem 01 10.4</h2>
+        <p>Repeat Problem 10.3 but with the conditional PDF</p>
+        <div class="math display">\[p(x[ n] \mid \theta) = \begin{cases}
+        \frac{1}{\theta} &amp; 0 \leq x[ n] \leq \theta \\
+        0 &amp; \text{otherwise}
+        \end{cases}\]</div>
+        <p>and the uniform prior PDF <span class="math inline">\(\theta \sim \mathcal{U}[ 0,\beta]\)</span>. What happens if <span class="math inline">\(\beta\)</span> is very large so that there is little prior knowledge?</p>
+
+        <h3>Solution:</h3>
+        <p>Let <span class="math inline">\(M = \max_{0 \leq n &lt; N}\mkern2mu  x[ n]\)</span>. Given <span class="math inline">\(\theta\)</span>, each observation is uniformly distributed on <span class="math inline">\([ 0,\theta]\)</span>, so <span class="math inline">\(\theta\)</span> must be at least as large as <span class="math inline">\(M\)</span>. The uniform prior on <span class="math inline">\([ 0,\beta]\)</span> supplies the upper bound <span class="math inline">\(\beta\)</span>. Thus, the posterior is supported on <span class="math inline">\(M \leq \theta \leq \beta\)</span>, where <span class="math inline">\(0 &lt; M &lt; \beta\)</span> with probability one.</p>
+        <p>By conditional independence, the joint likelihood on this interval is</p>
+        <div class="math display">\[p(\mathbf{x} \mid \theta) = \prod_{n = 0}^{N - 1}\mkern2mu \frac{1}{\theta} = \theta^{- N}.\]</div>
+        <p>The prior density <span class="math inline">\(1/\beta\)</span> is constant on the interval, so the posterior density is proportional to <span class="math inline">\(\theta^{- N}\)</span>. The MMSE estimator is therefore</p>
+        <div class="math display">\[{\widehat{\theta}}_{\mathrm{MMSE}} = \frac{\int_{M}^{\beta}\mkern4mu  t^{1 - N}dt}{\int_{M}^{\beta}\mkern4mu  t^{- N}dt}\]</div>
+        <p>For <span class="math inline">\(N &gt; 2\)</span>, evaluating the integrals gives</p>
+        <div class="math display">\[\begin{aligned}
+        {\widehat{\theta}}_{\mathrm{MMSE}} &amp;= \frac{\left( M^{2 - N} - \beta^{2 - N} \right)/(N - 2)}{\left( M^{1 - N} - \beta^{1 - N} \right)/(N - 1)} \\
+         &amp;= \frac{N - 1}{N - 2}M\frac{1 - (M/\beta)^{N - 2}}{1 - (M/\beta)^{N - 1}}.
+        \end{aligned}\]</div>
+        <p>When <span class="math inline">\(\beta\)</span> is very large, <span class="math inline">\(M/\beta\)</span> approaches zero for fixed observations. Hence, for <span class="math inline">\(N &gt; 2\)</span>,</p>
+        <div class="math display">\[\lim_{\beta \rightarrow \infty}\mkern2mu {\widehat{\theta}}_{\mathrm{MMSE}} = \frac{N - 1}{N - 2}M = M + \frac{M}{N - 2}.\]</div>
+        <p>The limiting estimate exceeds the largest observation by <span class="math inline">\(M/(N - 2)\)</span>, a correction that decreases relative to <span class="math inline">\(M\)</span> as the sample size grows.</p>
+        <p>For <span class="math inline">\(N = 1\)</span> and <span class="math inline">\(N = 2\)</span>, evaluating the same posterior mean gives</p>
+        <div class="math display">\[{\widehat{\theta}}_{\mathrm{MMSE}} = \begin{cases}
+        \frac{\beta - M}{\ln (\beta/M)}, &amp; N = 1, \\
+        \frac{M\beta}{\beta - M}\ln (\beta/M), &amp; N = 2.
+        \end{cases}\]</div>
+        <p>In both cases, the posterior mean diverges as <span class="math inline">\(\beta \rightarrow \infty\)</span> for fixed <span class="math inline">\(M &gt; 0\)</span>. A finite limit therefore requires at least three observations.</p>
+      </div>
 
       <hr class="divider">
-      <p>Full derivations appear in <a href="/blog/files/ecg762-hw10.pdf">Chang Wang’s HW10 report (PDF)</a>.</p>
+      <p><a href="/blog/files/ecg762-hw10.pdf" download>Download the HW10 report (PDF)</a></p>
       <nav class="homework-nav" aria-label="More ECG 762 homework"><a href="/blog/posts/ecg782-hw1/">HW1</a> <a href="/blog/posts/ecg762-hw2/">HW2</a> <a href="/blog/posts/ecg762-hw3/">HW3</a> <a href="/blog/posts/ecg762-hw4/">HW4</a> <a href="/blog/posts/ecg762-hw5/">HW5</a> <a href="/blog/posts/ecg762-hw6/">HW6</a> <a href="/blog/posts/ecg762-hw7/">HW7</a> <span aria-current="page">HW10</span> <a href="/blog/posts/ecg762-hw11/">HW11</a> <a href="/blog/posts/ecg762-hw12/">HW12</a></nav>
     </article>
   </main>
