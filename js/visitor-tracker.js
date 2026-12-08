@@ -9,6 +9,9 @@
   var FB_URL = 'https://private-cv-web-default-rtdb.firebaseio.com';
   var SESSION_KEY = 'vt_' + location.pathname;
 
+  /* Local previews and test runs are not visitors */
+  if (location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\]|0\.0\.0\.0)$/.test(location.hostname)) return;
+
   /* Avoid double-recording the same page in the same browser session */
   if (sessionStorage.getItem(SESSION_KEY)) return;
 

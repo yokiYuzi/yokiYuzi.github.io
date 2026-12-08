@@ -3,7 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+  <script src="/js/theme.js"></script>
   <title>Chang Wang | Signals, Thoughts &amp; Other Orbits</title>
   <meta name="description" content="Chang Wang — PhD student in Electrical and Computer Engineering at UNLV. A personal collection of research, signal processing notes, and thoughts beyond the equations.">
   <link rel="canonical" href="https://yokiyuzi.github.io/">
@@ -25,6 +28,8 @@
     <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M20.333 8.667L12 17L3.667 8.667" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.47 19.53a.75.75 0 1 0 1.06-1.06L13.06 12l6.47-6.47a.75.75 0 0 0-1.06-1.06L12 10.94L5.53 4.47a.75.75 0 0 0-1.06 1.06L10.94 12l-6.47 6.47a.75.75 0 1 0 1.06 1.06L12 13.06z"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.25 14.4A8.25 8.25 0 0 1 9.6 3.75a8.25 8.25 0 1 0 10.65 10.65z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.64 5.64l1.06 1.06M17.3 17.3l1.06 1.06M5.64 18.36l1.06-1.06M17.3 6.7l1.06-1.06"/></g></symbol>
     <symbol id="i-rotate-right" viewBox="0 0 24 24"><path d="M14.89 5.08c-.87-.26-1.83-.43-2.89-.43c-4.79 0-8.67 3.88-8.67 8.67C3.33 18.12 7.21 22 12 22s8.67-3.88 8.67-8.67c0-1.78-.54-3.44-1.46-4.82m-3.08-3.19L13.24 2m2.89 3.32l-3.37 2.46" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </svg>
 
@@ -56,10 +61,17 @@
           <li><a href="/guestbook/">Guestbook</a></li>
         </ul>
       </nav>
-      <button class="icon-button nav-toggle" type="button" aria-expanded="false" aria-controls="nav-sheet" data-nav-toggle>
-        <span class="visually-hidden" data-nav-toggle-label>Menu</span>
-        <svg class="icon" aria-hidden="true"><use href="#i-menu" data-nav-toggle-icon/></svg>
-      </button>
+      <div class="nav-tools">
+        <button class="icon-button theme-toggle" type="button" aria-pressed="false" data-theme-toggle>
+          <span class="visually-hidden">Dark mode</span>
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
+        <button class="icon-button nav-toggle" type="button" aria-expanded="false" aria-controls="nav-sheet" data-nav-toggle>
+          <span class="visually-hidden" data-nav-toggle-label>Menu</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-menu" data-nav-toggle-icon/></svg>
+        </button>
+      </div>
     </div>
   </header>
 

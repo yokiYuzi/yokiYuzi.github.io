@@ -33,6 +33,15 @@
 
 jade 首页与内页的全部旧文件：`css/style.css`、`css/jade-pages.css`、`css/jade-veil.css`、`css/home-hero.css`、`css/blog-index.css`、`css/blog-post.css`、`css/column.css`、`css/column-post.css`、`js/theme.js`、`js/theme-init.js`、`js/jade-*.js`、`js/orbital-field.js`、`js/vendor/`、`assets/jade/`、`assets/art/`、`assets/svg/jade-orbit.svg`、`README-jade-veil.md`，以及只服务旧插图的 `tools/build_home_art.mjs`、`tools/export_home_preview.py`。`design/homepage/` 和 `design/interior/` 作为历史设计稿保留。
 
+## 暗色模式
+
+- 默认跟随系统（`prefers-color-scheme`）。导航栏右侧的日/月按钮可以手动切换，选择存在 `localStorage`；切回与系统一致的那一侧时会清除选择，重新跟随系统。
+- `js/theme.js` 在 `<head>` 里同步加载，首屏不会先闪白再变黑。
+- 颜色全部是同名变量，在 `base.css`（以及 `pages.css` 的 `--hairline`、`--danger`、`--map-land`）里各写一份暗色值：底色 `#111111`，标题 `#EDEDED`（16.1:1），正文 `#A3A3A3`（7.5:1），填充 `#1C1C1C`，绿色提亮为 `#3FB36B`（7.1:1）。绿底按钮上的文字在暗色下是深色。
+- 访客地图、留言头像、文章里的方框图都改用变量，随主题变化；文章里的 MATLAB/Python 图保持白底，保证数据可读。
+- 打印总是浅色。favicon 内置暗色版本。
+- `visitor-tracker.js` 不再记录 localhost / 127.0.0.1 上的访问，本地预览和测试不会写入访客统计。
+
 ## 可调参数（`js/home-line.js` 顶部）
 
 - `EASE_RATE = 7`：曲线追上滚动位置的速度，越小惯性越大。

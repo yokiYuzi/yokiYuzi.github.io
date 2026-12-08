@@ -29,4 +29,4 @@
 .essay-downloads > p { color: var(--ink-2); }
 .download-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
 .download-links a { display: inline-flex; align-items: center; gap: 16px; height: 44px; padding: 0 16px; border-radius: var(--r-12); background: var(--fill); color: var(--ink); font: 500 14px/20px var(--font); text-decoration: none; transition: background-color .2s var(--ease); }
-.download-links a:hover { background: #ebebeb; }
+.download-links a:hover { background: var(--fill-2); }

@@ -4,6 +4,10 @@
   90% neutral (white, #181818, #6A6A6A, #F5F5F5); one accent, green, for the line,
   primary links and focus. Geist everywhere. Every space is a multiple of 4px.
   Radius 8–40px by size. Icons are Reicon: 24px transparent frame, 18px glyph, 1.5px line.
+
+  Dark mode follows the system unless the reader picks a theme with the toggle, which sets
+  data-theme on <html> (js/theme.js). The same token names carry both themes; --white is the
+  page surface, so in dark mode it is near-black.
 */
 
 @font-face {
@@ -21,6 +25,14 @@
   --fill: #f5f5f5;    /* hover and selection fill, the only tint */
   --accent: #227a44;  /* the one colour: 5.3:1 on white, 4.9:1 on #f5f5f5 */
   --scrim: rgba(24, 24, 24, .06);
+  --fill-2: #ebebeb;          /* the fill under the pointer when the resting state is already --fill */
+  --on-accent: #ffffff;       /* text on a green button */
+  --accent-hover: #1c6639;
+  --accent-soft: rgba(34, 122, 68, .16);
+  --accent-line: rgba(34, 122, 68, .4);
+  --nav-bg: rgba(255, 255, 255, .88);
+  --shadow: rgba(24, 24, 24, .12);
+  color-scheme: light;
 
   --font: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
   --title: 600 18px/28px var(--font);
@@ -47,6 +59,44 @@
 @media (min-width: 1280px) { :root { --gutter: 96px; } }
 @media (pointer: coarse) { :root { --btn: 44px; } }
 @media (prefers-contrast: more) { :root { --ink-2: #474747; } }
+
+/* Dark: #111 page; titles 16.1:1, body 7.5:1, green 7.1:1 (6.4:1 on the fill). */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --white: #111111;
+    --ink: #ededed;
+    --ink-2: #a3a3a3;
+    --fill: #1c1c1c;
+    --accent: #3fb36b;
+    --scrim: rgba(0, 0, 0, .45);
+    --fill-2: #262626;
+    --on-accent: #111111;
+    --accent-hover: #5cc485;
+    --accent-soft: rgba(63, 179, 107, .2);
+    --accent-line: rgba(63, 179, 107, .45);
+    --nav-bg: rgba(17, 17, 17, .82);
+    --shadow: rgba(0, 0, 0, .5);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --white: #111111;
+  --ink: #ededed;
+  --ink-2: #a3a3a3;
+  --fill: #1c1c1c;
+  --accent: #3fb36b;
+  --scrim: rgba(0, 0, 0, .45);
+  --fill-2: #262626;
+  --on-accent: #111111;
+  --accent-hover: #5cc485;
+  --accent-soft: rgba(63, 179, 107, .2);
+  --accent-line: rgba(63, 179, 107, .45);
+  --nav-bg: rgba(17, 17, 17, .82);
+  --shadow: rgba(0, 0, 0, .5);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) and (prefers-contrast: more) { :root:not([data-theme="light"]) { --ink-2: #c4c4c4; } }
+@media (prefers-contrast: more) { :root[data-theme="dark"] { --ink-2: #c4c4c4; } }
 
 *, *::before, *::after { box-sizing: border-box; }
 
@@ -193,7 +243,7 @@ svg { display: block; }
   inset: 0 0 auto;
   z-index: 40;
   height: var(--nav-h);
-  background: rgba(255, 255, 255, .88);
+  background: var(--nav-bg);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
   backdrop-filter: saturate(180%) blur(20px);
 }
@@ -258,7 +308,17 @@ svg { display: block; }
 .has-menu:focus-within .menu-disclosure { opacity: 1; pointer-events: auto; }
 .menu-disclosure[aria-expanded="true"] { transform: rotate(180deg); }
 
-.nav-toggle { margin-right: calc((24px - var(--btn)) / 2); }
+/* The theme and menu buttons share the right edge; the icon, not the button, lines up with the gutter. */
+.nav-tools { display: flex; align-items: center; gap: 4px; margin-right: calc((24px - var(--btn)) / 2); }
+.nav-links { margin-left: auto; }
+
+.theme-toggle .icon-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .icon-sun { display: block; }
+  :root:not([data-theme="light"]) .theme-toggle .icon-moon { display: none; }
+}
 
 @media (min-width: 1024px) {
   .nav-links { display: block; }
@@ -393,5 +453,10 @@ html.sheet-open { overflow: hidden; }
 }
 
 @media print {
+  /* Paper is always light. */
+  :root, :root[data-theme] {
+    --white: #ffffff; --ink: #181818; --ink-2: #6a6a6a; --fill: #f5f5f5; --fill-2: #ebebeb;
+    --accent: #227a44; --on-accent: #ffffff; color-scheme: light;
+  }
   .site-nav, .nav-sheet, .nav-scrim, .flyout, .skip-link { display: none !important; }
 }
