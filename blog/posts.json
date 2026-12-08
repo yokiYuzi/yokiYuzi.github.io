@@ -1,5 +1,26 @@
 [
   {
+    "title": "ECG 762 HW12 — Neyman–Pearson Tests, MAP Decision Regions, and PAM Detection",
+    "date": "2026-12-05",
+    "summary": "Problems 3.7, 3.14, 3.18, and 3.20 derive Rayleigh and correlated Gaussian tests, show how prior odds move a Gaussian decision boundary, and calculate the symbol error probability for M-ary PAM.",
+    "path": "/blog/posts/ecg762-hw12/",
+    "category": "ECE · Detection & Estimation Theory"
+  },
+  {
+    "title": "ECG 762 HW11 — Posterior Means, Modes, and Constant-Velocity State Estimates",
+    "date": "2026-12-05",
+    "summary": "Problems 11.1, 11.3, and 11.9 compare MMSE and MAP estimates for Gaussian and shifted exponential posteriors, then propagate an initial position and velocity estimate through a linear state model.",
+    "path": "/blog/posts/ecg762-hw11/",
+    "category": "ECE · Detection & Estimation Theory"
+  },
+  {
+    "title": "ECG 762 HW10 — MMSE Estimation from Sample Minima and Maxima",
+    "date": "2026-11-22",
+    "summary": "Problems 10.3 and 10.4 derive posterior means for a shifted exponential and a uniform upper bound. With a widening uniform prior, the upper-bound estimate has a finite limit only with at least three samples.",
+    "path": "/blog/posts/ecg762-hw10/",
+    "category": "ECE · Detection & Estimation Theory"
+  },
+  {
     "title": "ECG 762 HW7 — Maximum Likelihood Estimation and the Limits of Asymptotic Variance Comparisons",
     "date": "2026-10-18",
     "summary": "Four worked problems (7.3, 7.4, 7.7, 7.8): Gaussian and exponential MLEs, finite-sample variance crossover at N=100 with the original comparison plot, exponential-family likelihood equations, and Bernoulli MLE boundary cases. Includes the original PDF.",

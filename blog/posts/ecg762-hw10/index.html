@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+  <script src="/js/theme.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ECG 762 HW10 | Chang Wang</title>
+  <meta name="description" content="Problems 10.3 and 10.4 derive posterior means for a shifted exponential and a uniform upper bound. With a widening uniform prior, the upper-bound estimate has a finite limit only with at least three samples.">
+  <link rel="canonical" href="https://yokiyuzi.github.io/blog/posts/ecg762-hw10/">
+  <link rel="icon" type="image/svg+xml" href="/assets/svg/one-line.svg">
+  <link rel="preload" href="/assets/fonts/geist/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/pages.css">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left:'$$', right:'$$', display:true},
+        {left:'$',  right:'$',  display:false}
+      ]
+    });"></script>
+</head>
+<body class="page page--blog blog-post">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <!-- Reicon (MIT): chevron-right, chevron-down, chevron-left, menu4, x -->
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M8.667 3.667L17 12l-8.333 8.333" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15.333 3.667L7 12l8.333 8.333" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M20.333 8.667L12 17L3.667 8.667" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.47 19.53a.75.75 0 1 0 1.06-1.06L13.06 12l6.47-6.47a.75.75 0 0 0-1.06-1.06L12 10.94L5.53 4.47a.75.75 0 0 0-1.06 1.06L10.94 12l-6.47 6.47a.75.75 0 1 0 1.06 1.06L12 13.06z"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.25 14.4A8.25 8.25 0 0 1 9.6 3.75a8.25 8.25 0 1 0 10.65 10.65z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.64 5.64l1.06 1.06M17.3 17.3l1.06 1.06M5.64 18.36l1.06-1.06M17.3 6.7l1.06-1.06"/></g></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-nav" data-nav>
+    <div class="nav-inner wrap">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="12" rx="8.28" ry="2.98" transform="rotate(-26 12 12)" stroke="currentColor" stroke-width="1.5"/><circle class="bead" cx="19.44" cy="8.37" r="1.5"/></svg>
+        </span>
+        <span>Chang Wang</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/resume/">Resume</a></li>
+          <li><a href="/archives/">Archives</a></li>
+          <li class="has-menu">
+            <a href="/blog/" data-menu-trigger aria-current="location">Blog</a>
+            <button class="menu-disclosure" type="button" aria-expanded="false" aria-controls="blog-menu" data-menu-disclosure>
+              <span class="visually-hidden">Show the Blog menu</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            </button>
+            <div class="flyout" id="blog-menu" data-flyout role="region" aria-label="Blog"></div>
+          </li>
+          <li><a href="/column/">Column</a></li>
+          <li><a href="/visitors/">Visitors</a></li>
+          <li><a href="/guestbook/">Guestbook</a></li>
+        </ul>
+      </nav>
+      <div class="nav-tools">
+        <button class="icon-button theme-toggle" type="button" aria-pressed="false" data-theme-toggle>
+          <span class="visually-hidden">Dark mode</span>
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
+        <button class="icon-button nav-toggle" type="button" aria-expanded="false" aria-controls="nav-sheet" data-nav-toggle>
+          <span class="visually-hidden" data-nav-toggle-label>Menu</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-menu" data-nav-toggle-icon/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-scrim" data-scrim></div>
+
+  <div class="nav-sheet" id="nav-sheet" data-sheet>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/resume/">Resume</a></li>
+        <li><a href="/archives/">Archives</a></li>
+        <li><a href="/blog/" aria-current="location">Blog</a></li>
+        <li><a href="/column/">Column</a></li>
+        <li><a href="/visitors/">Visitors</a></li>
+        <li><a href="/guestbook/">Guestbook</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <main id="main-content" class="page-main" tabindex="-1">
+    <div class="post-tools">
+      <a class="back-link" href="/blog/">Back to Blog</a>
+    </div>
+
+    <article class="post-body">
+
+      <div class="post-header">
+        <h1>ECG 762 HW10 — MMSE Estimation from Sample Minima and Maxima</h1>
+        <p class="meta">ECG 762 · Chang Wang · Instructor Ebrahim Saberinia<br>Report dated <time datetime="2026-11-22">2026-11-22</time> · Posted <time datetime="2026-12-07">2026-12-07</time></p>
+        <div class="pdf-download">
+          <a href="/blog/files/ecg762-hw10.pdf" target="_blank" rel="noopener">Read PDF (4 pages)</a>
+          <a href="/blog/files/ecg762-hw10.pdf" download>Download PDF</a>
+          <a href="/blog/files/ecg762-hw10.docx" download>Download Word (.docx)</a>
+        </div>
+      </div>
+      <nav class="homework-nav" aria-label="ECG 762 homework"><a href="/blog/posts/ecg782-hw1/">HW1</a> <a href="/blog/posts/ecg762-hw2/">HW2</a> <a href="/blog/posts/ecg762-hw3/">HW3</a> <a href="/blog/posts/ecg762-hw4/">HW4</a> <a href="/blog/posts/ecg762-hw5/">HW5</a> <a href="/blog/posts/ecg762-hw6/">HW6</a> <a href="/blog/posts/ecg762-hw7/">HW7</a> <span aria-current="page">HW10</span> <a href="/blog/posts/ecg762-hw11/">HW11</a> <a href="/blog/posts/ecg762-hw12/">HW12</a></nav>
+      <p>The smallest sample sets an upper bound on the shift of an exponential distribution. The largest sample sets a lower bound on the width of a uniform distribution. In each model, that one observation determines the posterior mean.</p>
+
+      <h2 id="problem-10-3">Problem 10.3 — A shifted exponential and the sample minimum</h2>
+      <p>Let $\theta$ have a unit-rate exponential prior. Given $\theta$, the $N$ observations are independent, each with density $e^{-(x[n]-\theta)}$ for $x[n]&gt;\theta$. With $m=\min_n x[n]$, the prior and all $N$ observations can hold together only for $0&lt;\theta&lt;m$. On that interval the likelihood is</p>
+      $$p(\mathbf{x}\mid\theta)=\exp\!\left(-\sum_{n=0}^{N-1}x[n]+N\theta\right).$$
+      <p>Multiplying by the prior $e^{-\theta}$ leaves a posterior proportional to $e^{(N-1)\theta}$. The minimum mean-square error (MMSE) estimate is the mean of this posterior. For $N&gt;1$, write $k=N-1$. Integration by parts gives</p>
+      $$\widehat\theta_{\rm MMSE}
+        =\frac{\int_0^m t e^{kt}\,dt}{\int_0^m e^{kt}\,dt}
+        =\frac{m}{1-e^{-km}}-\frac{1}{k}.$$
+      <p>With one observation, the likelihood and prior exponents cancel. The posterior is uniform between $0$ and $x[0]$, so the estimate is $x[0]/2$.</p>
+
+      <h2 id="problem-10-4">Problem 10.4 — A uniform upper bound and the sample maximum</h2>
+      <p>Now let $x[n]\mid\theta$ be conditionally independent and uniform on $[0,\theta]$, with $\theta$ uniform on $[0,\beta]$. Write $M=\max_n x[n]$. Every candidate upper bound must include $M$, so the posterior is proportional to $\theta^{-N}$ on $[M,\beta]$. For $0&lt;M&lt;\beta$ its mean is</p>
+      $$\widehat\theta_{\rm MMSE}
+        =\frac{\int_M^\beta t^{1-N}\,dt}{\int_M^\beta t^{-N}\,dt}.$$
+      <p>For $N&gt;2$, set $r=M/\beta$. Evaluating the two power integrals gives</p>
+      $$\widehat\theta_{\rm MMSE}
+        =\frac{N-1}{N-2}\,M\,\frac{1-r^{N-2}}{1-r^{N-1}}.$$
+      <p>As $\beta$ grows with the observations fixed, $r$ approaches zero. The estimate approaches $M+M/(N-2)$. The excess above the largest observation shrinks relative to $M$ as the sample size grows.</p>
+      <p>With one or two observations, one of the integrals produces a logarithm. The finite-prior estimates are</p>
+      $$\begin{aligned}
+        N=1:\quad &amp;\widehat\theta_{\rm MMSE}=\frac{\beta-M}{\ln(\beta/M)},\\[4pt]
+        N=2:\quad &amp;\widehat\theta_{\rm MMSE}=\frac{M\beta}{\beta-M}\ln(\beta/M).
+      \end{aligned}$$
+      <p>Both grow without bound as $\beta\to\infty$. Three observations are enough for the posterior mean to have a finite limit.</p>
+
+      <hr class="divider">
+      <p>Full derivations appear in <a href="/blog/files/ecg762-hw10.pdf">Chang Wang’s HW10 report (PDF)</a>.</p>
+      <nav class="homework-nav" aria-label="More ECG 762 homework"><a href="/blog/posts/ecg782-hw1/">HW1</a> <a href="/blog/posts/ecg762-hw2/">HW2</a> <a href="/blog/posts/ecg762-hw3/">HW3</a> <a href="/blog/posts/ecg762-hw4/">HW4</a> <a href="/blog/posts/ecg762-hw5/">HW5</a> <a href="/blog/posts/ecg762-hw6/">HW6</a> <a href="/blog/posts/ecg762-hw7/">HW7</a> <span aria-current="page">HW10</span> <a href="/blog/posts/ecg762-hw11/">HW11</a> <a href="/blog/posts/ecg762-hw12/">HW12</a></nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner wrap">
+      <span>© 2026 Chang Wang</span>
+      <span class="footer-links">
+        <a href="https://github.com/yokiYuzi" rel="noopener">GitHub</a>
+        <a href="mailto:changw11@unlv.nevada.edu">Email</a>
+        <a href="/guestbook/">Guestbook</a>
+      </span>
+    </div>
+  </footer>
+  <script src="/js/nav.js"></script>
+  <script src="/js/visitor-tracker.js"></script>
+  <script src="/js/translator.js"></script>
+</body>
+</html>

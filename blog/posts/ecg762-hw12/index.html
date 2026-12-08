@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+  <script src="/js/theme.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ECG 762 HW12 | Chang Wang</title>
+  <meta name="description" content="Problems 3.7, 3.14, 3.18, and 3.20 derive Rayleigh and correlated Gaussian tests, show how prior odds move a Gaussian decision boundary, and calculate the symbol error probability for M-ary PAM.">
+  <link rel="canonical" href="https://yokiyuzi.github.io/blog/posts/ecg762-hw12/">
+  <link rel="icon" type="image/svg+xml" href="/assets/svg/one-line.svg">
+  <link rel="preload" href="/assets/fonts/geist/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/pages.css">
+
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left:'$$', right:'$$', display:true},
+        {left:'$',  right:'$',  display:false}
+      ]
+    });"></script>
+</head>
+<body class="page page--blog blog-post">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <!-- Reicon (MIT): chevron-right, chevron-down, chevron-left, menu4, x -->
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M8.667 3.667L17 12l-8.333 8.333" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15.333 3.667L7 12l8.333 8.333" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M20.333 8.667L12 17L3.667 8.667" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.47 19.53a.75.75 0 1 0 1.06-1.06L13.06 12l6.47-6.47a.75.75 0 0 0-1.06-1.06L12 10.94L5.53 4.47a.75.75 0 0 0-1.06 1.06L10.94 12l-6.47 6.47a.75.75 0 1 0 1.06 1.06L12 13.06z"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.25 14.4A8.25 8.25 0 0 1 9.6 3.75a8.25 8.25 0 1 0 10.65 10.65z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.64 5.64l1.06 1.06M17.3 17.3l1.06 1.06M5.64 18.36l1.06-1.06M17.3 6.7l1.06-1.06"/></g></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-nav" data-nav>
+    <div class="nav-inner wrap">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="12" rx="8.28" ry="2.98" transform="rotate(-26 12 12)" stroke="currentColor" stroke-width="1.5"/><circle class="bead" cx="19.44" cy="8.37" r="1.5"/></svg>
+        </span>
+        <span>Chang Wang</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/resume/">Resume</a></li>
+          <li><a href="/archives/">Archives</a></li>
+          <li class="has-menu">
+            <a href="/blog/" data-menu-trigger aria-current="location">Blog</a>
+            <button class="menu-disclosure" type="button" aria-expanded="false" aria-controls="blog-menu" data-menu-disclosure>
+              <span class="visually-hidden">Show the Blog menu</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            </button>
+            <div class="flyout" id="blog-menu" data-flyout role="region" aria-label="Blog"></div>
+          </li>
+          <li><a href="/column/">Column</a></li>
+          <li><a href="/visitors/">Visitors</a></li>
+          <li><a href="/guestbook/">Guestbook</a></li>
+        </ul>
+      </nav>
+      <div class="nav-tools">
+        <button class="icon-button theme-toggle" type="button" aria-pressed="false" data-theme-toggle>
+          <span class="visually-hidden">Dark mode</span>
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
+        <button class="icon-button nav-toggle" type="button" aria-expanded="false" aria-controls="nav-sheet" data-nav-toggle>
+          <span class="visually-hidden" data-nav-toggle-label>Menu</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-menu" data-nav-toggle-icon/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-scrim" data-scrim></div>
+
+  <div class="nav-sheet" id="nav-sheet" data-sheet>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/resume/">Resume</a></li>
+        <li><a href="/archives/">Archives</a></li>
+        <li><a href="/blog/" aria-current="location">Blog</a></li>
+        <li><a href="/column/">Column</a></li>
+        <li><a href="/visitors/">Visitors</a></li>
+        <li><a href="/guestbook/">Guestbook</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <main id="main-content" class="page-main" tabindex="-1">
+    <div class="post-tools">
+      <a class="back-link" href="/blog/">Back to Blog</a>
+    </div>
+
+    <article class="post-body">
+
+      <div class="post-header">
+        <h1>ECG 762 HW12 — Neyman–Pearson Tests, MAP Decision Regions, and PAM Detection</h1>
+        <p class="meta">ECG 762 · Chang Wang · Instructor Ebrahim Saberinia<br>Report dated <time datetime="2026-12-05">2026-12-05</time> · Posted <time datetime="2026-12-07">2026-12-07</time></p>
+        <div class="pdf-download">
+          <a href="/blog/files/ecg762-hw12.pdf" target="_blank" rel="noopener">Read PDF (9 pages)</a>
+          <a href="/blog/files/ecg762-hw12.pdf" download>Download PDF</a>
+          <a href="/blog/files/ecg762-hw12.docx" download>Download Word (.docx)</a>
+        </div>
+      </div>
+      <nav class="homework-nav" aria-label="ECG 762 homework"><a href="/blog/posts/ecg782-hw1/">HW1</a> <a href="/blog/posts/ecg762-hw2/">HW2</a> <a href="/blog/posts/ecg762-hw3/">HW3</a> <a href="/blog/posts/ecg762-hw4/">HW4</a> <a href="/blog/posts/ecg762-hw5/">HW5</a> <a href="/blog/posts/ecg762-hw6/">HW6</a> <a href="/blog/posts/ecg762-hw7/">HW7</a> <a href="/blog/posts/ecg762-hw10/">HW10</a> <a href="/blog/posts/ecg762-hw11/">HW11</a> <span aria-current="page">HW12</span></nav>
+      <p>A Rayleigh scale change can be detected from the total sample energy. For correlated Gaussian observations, a weighted difference isolates the change in mean. The last two problems show how prior odds and signal spacing determine decision boundaries.</p>
+
+      <h2 id="problem-3-7">Problem 3.7 — A Neyman–Pearson test for Rayleigh scale</h2>
+      <p>Under hypothesis $\mathcal H_i$, the $N$ independent observations have Rayleigh scale $\sigma_i$, with $\sigma_1^2&gt;\sigma_0^2$. The factors $\prod_n x[n]$ cancel from the likelihood ratio. Writing $T=\sum_{n=0}^{N-1}x[n]^2$ gives</p>
+      $$\log\Lambda(\mathbf{x})
+        =N\log\frac{\sigma_0^2}{\sigma_1^2}
+        +\frac12\left(\frac1{\sigma_0^2}-\frac1{\sigma_1^2}\right)T.$$
+      <p>The coefficient of $T$ is positive, so larger energies favor $\mathcal H_1$. Under $\mathcal H_0$, a single squared sample has survival probability $P(x[n]^2/\sigma_0^2&gt;u)=e^{-u/2}$ for $u\ge0$. Each scaled square therefore has a chi-square distribution with two degrees of freedom. Independence gives $T/\sigma_0^2\sim\chi^2_{2N}$.</p>
+      <p>For false-alarm probability $\alpha$, let $\chi^2_{2N,1-\alpha}$ denote the $(1-\alpha)$ quantile. The Neyman–Pearson test selects $\mathcal H_1$ when</p>
+      $$T&gt;\sigma_0^2\,\chi^2_{2N,1-\alpha}.$$
+
+      <h2 id="problem-3-14">Problem 3.14 — Using correlation to detect a mean shift</h2>
+      <p>The mean of $(x[0],x[1])^T$ changes from $\boldsymbol\mu_0=(0,1)^T$ to $\boldsymbol\mu_1=(1,1)^T$. Both hypotheses have unit marginal variances and correlation $\rho$, with $|\rho|&lt;1$. Because they share the same covariance $C$, the quadratic terms cancel in the log-likelihood ratio.</p>
+      $$\log\Lambda(\mathbf{x})
+        =(\boldsymbol\mu_1-\boldsymbol\mu_0)^T C^{-1}
+          \left(\mathbf{x}-\frac{\boldsymbol\mu_0+\boldsymbol\mu_1}{2}\right)
+        =\frac{x[0]-\rho(x[1]-1)-1/2}{1-\rho^2}.$$
+      <p>The test compares $x[0]-\rho(x[1]-1)$ with a threshold. The second observation measures a fluctuation about its common mean of one. Subtracting its correlated contribution from $x[0]$ helps isolate the mean shift. At $\rho=0$ the two observations are independent and the test uses $x[0]$ alone.</p>
+
+      <h2 id="problem-3-18">Problem 3.18 — How prior odds move a MAP boundary</h2>
+      <p>A single observation has distribution $\mathcal N(0,1)$ under $\mathcal H_0$ and $\mathcal N(0,2)$ under $\mathcal H_1$. The likelihood ratio is $e^{x^2/4}/\sqrt{2}$. The MAP rule selects $\mathcal H_1$ when this ratio exceeds the prior odds $P(\mathcal H_0)/P(\mathcal H_1)$. This puts $\mathcal H_1$ in the two tails $|x|&gt;t$, and $\mathcal H_0$ in the central interval $[-t,t]$.</p>
+      <div class="table-scroll" role="region" aria-label="MAP decision thresholds" tabindex="0">
+        <table class="result-table">
+          <thead><tr><th scope="col">Prior $P(\mathcal H_0)$</th><th scope="col">Boundary $t$</th><th scope="col">Decision at $x=2$</th></tr></thead>
+          <tbody>
+            <tr><td>$1/2$</td><td>$\sqrt{2\ln 2}\approx1.177$</td><td>$\mathcal H_1$</td></tr>
+            <tr><td>$3/4$</td><td>$\sqrt{2\ln 18}\approx2.404$</td><td>$\mathcal H_0$</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Increasing the prior probability of $\mathcal H_0$ expands the central interval. An observation of magnitude two then falls inside it.</p>
+
+      <h2 id="problem-3-20">Problem 3.20 — Detecting equally spaced PAM levels</h2>
+      <p>An odd number $M$ of pulse-amplitude modulation (PAM) levels are spaced $A$ apart and centered at zero. The receiver observes $N$ samples of one level $a_k$, each corrupted by independent Gaussian noise of variance $\sigma^2$. The identity</p>
+      $$\sum_n(x[n]-a_k)^2
+        =\sum_n(x[n]-\bar x)^2+N(\bar x-a_k)^2$$
+      <p>shows that the sample mean $\bar x$ is sufficient. The first sum is the same for every candidate, so the maximum likelihood detector chooses the level closest to $\bar x$. Adjacent decision regions meet halfway between their levels.</p>
+      <p>Given $a_k$, the sample mean has variance $\sigma^2/N$. A distance $A/2$ to a boundary is $u=A\sqrt N/(2\sigma)$ standard deviations. Write $Q(u)=P(Z&gt;u)$ for a standard normal variable $Z$. An endpoint level has one error tail with probability $Q(u)$. An interior level has two, giving $2Q(u)$.</p>
+      <p>For equally likely levels, the maximum likelihood rule also minimizes the symbol error probability. Averaging over two endpoints and $M-2$ interior levels yields</p>
+      $$P_e=\frac{2Q(u)+(M-2)\,2Q(u)}{M}
+        =\frac{2(M-1)}{M}\,Q\!\left(\frac{A\sqrt N}{2\sigma}\right).$$
+
+      <hr class="divider">
+      <p>Full derivations appear in <a href="/blog/files/ecg762-hw12.pdf">Chang Wang’s HW12 report (PDF)</a>.</p>
+      <nav class="homework-nav" aria-label="More ECG 762 homework"><a href="/blog/posts/ecg782-hw1/">HW1</a> <a href="/blog/posts/ecg762-hw2/">HW2</a> <a href="/blog/posts/ecg762-hw3/">HW3</a> <a href="/blog/posts/ecg762-hw4/">HW4</a> <a href="/blog/posts/ecg762-hw5/">HW5</a> <a href="/blog/posts/ecg762-hw6/">HW6</a> <a href="/blog/posts/ecg762-hw7/">HW7</a> <a href="/blog/posts/ecg762-hw10/">HW10</a> <a href="/blog/posts/ecg762-hw11/">HW11</a> <span aria-current="page">HW12</span></nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner wrap">
+      <span>© 2026 Chang Wang</span>
+      <span class="footer-links">
+        <a href="https://github.com/yokiYuzi" rel="noopener">GitHub</a>
+        <a href="mailto:changw11@unlv.nevada.edu">Email</a>
+        <a href="/guestbook/">Guestbook</a>
+      </span>
+    </div>
+  </footer>
+  <script src="/js/nav.js"></script>
+  <script src="/js/visitor-tracker.js"></script>
+  <script src="/js/translator.js"></script>
+</body>
+</html>
