@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <script src="/js/theme-init.js"></script>
-  <meta name="theme-color" content="#faf8f2">
+  <meta name="theme-color" content="#FFFFFF">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ECG 762 HW5 | Chang Wang</title>
   <meta name="description" content="Five worked problems (5.2, 5.3, 5.6, 5.7, 5.9): Neyman-Fisher factorization, known-mean Gaussian variance estimation, minimal sufficiency for sinusoidal frequency, and the Bernoulli MVU estimator. Includes the original PDF.">
   <link rel="canonical" href="https://yokiyuzi.github.io/blog/posts/ecg762-hw5/">
-  <link rel="icon" type="image/svg+xml" href="/assets/svg/jade-orbit.svg">
-  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" type="image/svg+xml" href="/assets/svg/one-line.svg">
+  <link rel="preload" href="/assets/fonts/geist/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/pages.css">
 
   <!-- KaTeX -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
@@ -21,27 +22,69 @@
         {left:'$',  right:'$',  display:false}
       ]
     });"></script>
-
-  <link rel="stylesheet" href="/css/jade-pages.css">
-  <link rel="stylesheet" href="/css/blog-post.css">
 </head>
-<body class="jade-page page--blog blog-post">
-  <header>
-    <div class="container nav">
-      <a class="brand" href="/"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 40"><ellipse cx="28" cy="20" rx="25" ry="10" transform="rotate(-26 28 20)" fill="none" stroke="#886537" stroke-width="1.4"/><ellipse cx="28" cy="20" rx="23.5" ry="10.5" transform="rotate(-26 28 20)" fill="none" stroke="#D6B674" stroke-width=".7"/><circle cx="47" cy="11" r="1.8" fill="#886537"/><circle cx="13" cy="26" r="1.2" fill="#D6B674"/></svg><span>Chang Wang</span></a>
-      <nav class="nav-links">
-        <a href="/">Home</a>
-        <a href="/resume/">Resume</a>
-        <a href="/archives/">Archives</a>
-        <a class="nav-active" href="/blog/" aria-current="location">Blog</a>
-        <a href="/column/">Column</a>
-        <a href="/visitors/">Visitors</a>
-        <a href="/guestbook/">Guestbook</a>
+<body class="page page--blog blog-post">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <!-- Reicon (MIT): chevron-right, chevron-down, chevron-left, menu4, x -->
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M8.667 3.667L17 12l-8.333 8.333" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15.333 3.667L7 12l8.333 8.333" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M20.333 8.667L12 17L3.667 8.667" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.47 19.53a.75.75 0 1 0 1.06-1.06L13.06 12l6.47-6.47a.75.75 0 0 0-1.06-1.06L12 10.94L5.53 4.47a.75.75 0 0 0-1.06 1.06L10.94 12l-6.47 6.47a.75.75 0 1 0 1.06 1.06L12 13.06z"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-nav" data-nav>
+    <div class="nav-inner wrap">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="12" rx="8.28" ry="2.98" transform="rotate(-26 12 12)" stroke="currentColor" stroke-width="1.5"/><circle class="bead" cx="19.44" cy="8.37" r="1.5"/></svg>
+        </span>
+        <span>Chang Wang</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/resume/">Resume</a></li>
+          <li><a href="/archives/">Archives</a></li>
+          <li class="has-menu">
+            <a href="/blog/" data-menu-trigger aria-current="location">Blog</a>
+            <button class="menu-disclosure" type="button" aria-expanded="false" aria-controls="blog-menu" data-menu-disclosure>
+              <span class="visually-hidden">Show the Blog menu</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            </button>
+            <div class="flyout" id="blog-menu" data-flyout role="region" aria-label="Blog"></div>
+          </li>
+          <li><a href="/column/">Column</a></li>
+          <li><a href="/visitors/">Visitors</a></li>
+          <li><a href="/guestbook/">Guestbook</a></li>
+        </ul>
       </nav>
+      <button class="icon-button nav-toggle" type="button" aria-expanded="false" aria-controls="nav-sheet" data-nav-toggle>
+        <span class="visually-hidden" data-nav-toggle-label>Menu</span>
+        <svg class="icon" aria-hidden="true"><use href="#i-menu" data-nav-toggle-icon/></svg>
+      </button>
     </div>
   </header>
 
-  <main class="container">
+  <div class="nav-scrim" data-scrim></div>
+
+  <div class="nav-sheet" id="nav-sheet" data-sheet>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/resume/">Resume</a></li>
+        <li><a href="/archives/">Archives</a></li>
+        <li><a href="/blog/" aria-current="location">Blog</a></li>
+        <li><a href="/column/">Column</a></li>
+        <li><a href="/visitors/">Visitors</a></li>
+        <li><a href="/guestbook/">Guestbook</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <main id="main-content" class="page-main" tabindex="-1">
     <div class="post-tools">
       <a class="back-link" href="/blog/">Back to Blog</a>
     </div>
@@ -105,10 +148,17 @@
     </article>
   </main>
 
-  <footer>
-    <div class="container">© 2026 Chang Wang</div>
+  <footer class="site-footer">
+    <div class="footer-inner wrap">
+      <span>© 2026 Chang Wang</span>
+      <span class="footer-links">
+        <a href="https://github.com/yokiYuzi" rel="noopener">GitHub</a>
+        <a href="mailto:changw11@unlv.nevada.edu">Email</a>
+        <a href="/guestbook/">Guestbook</a>
+      </span>
+    </div>
   </footer>
-  <script src="/js/theme.js"></script>
+  <script src="/js/nav.js"></script>
   <script src="/js/visitor-tracker.js"></script>
   <script src="/js/translator.js"></script>
 </body>

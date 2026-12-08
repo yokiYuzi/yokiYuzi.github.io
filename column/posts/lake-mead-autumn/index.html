@@ -1,9 +1,8 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <script src="/js/theme-init.js"></script>
-  <meta name="theme-color" content="#faf8f2">
+  <meta name="theme-color" content="#FFFFFF">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>记 Lake Mead 秋游 | Chang Wang</title>
   <meta name="description" content="与师兄秋游 Lake Mead，登 Hoover Dam，观湖岸旧痕。附风景照片、动态照片与秋游观鸟记录。">
@@ -13,42 +12,85 @@
   <meta property="og:description" content="山犹故山，而湖已远矣。Lake Mead 秋游随笔与观鸟记录。">
   <meta property="og:url" content="https://yokiyuzi.github.io/column/posts/lake-mead-autumn/">
   <meta property="og:image" content="https://yokiyuzi.github.io/assets/column/lake-mead-autumn/photo-06.jpg">
-  <link rel="icon" type="image/svg+xml" href="/assets/svg/jade-orbit.svg">
-  <link rel="stylesheet" href="/css/style.css">
-  <link rel="stylesheet" href="/css/column-post.css">
-  <link rel="stylesheet" href="/css/livephotos.css">
+  <link rel="icon" type="image/svg+xml" href="/assets/svg/one-line.svg">
+  <link rel="preload" href="/assets/fonts/geist/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/pages.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "记 Lake Mead 秋游", "datePublished": "2026-10-17", "author": {"@type": "Person", "name": "Chang Wang"}, "inLanguage": "zh-CN", "mainEntityOfPage": "https://yokiyuzi.github.io/column/posts/lake-mead-autumn/", "image": "https://yokiyuzi.github.io/assets/column/lake-mead-autumn/photo-06.jpg"}</script>
-  <link rel="stylesheet" href="/css/jade-pages.css">
 </head>
-<body class="jade-page page--column jade-essay">
-  <header>
-    <div class="container nav">
-      <a class="brand" href="/"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 40"><ellipse cx="28" cy="20" rx="25" ry="10" transform="rotate(-26 28 20)" fill="none" stroke="#886537" stroke-width="1.4"/><ellipse cx="28" cy="20" rx="23.5" ry="10.5" transform="rotate(-26 28 20)" fill="none" stroke="#D6B674" stroke-width=".7"/><circle cx="47" cy="11" r="1.8" fill="#886537"/><circle cx="13" cy="26" r="1.2" fill="#D6B674"/></svg><span>Chang Wang</span></a>
-      <nav class="nav-links">
-        <a href="/">Home</a>
-        <a href="/resume/">Resume</a>
-        <a href="/archives/">Archives</a>
-        <a href="/blog/">Blog</a>
-        <a href="/column/" aria-current="page">Column</a>
-        <a href="/visitors/">Visitors</a>
-        <a href="/guestbook/">Guestbook</a>
+<body class="page page--column essay">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <!-- Reicon (MIT): chevron-right, chevron-down, chevron-left, menu4, x -->
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M8.667 3.667L17 12l-8.333 8.333" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15.333 3.667L7 12l8.333 8.333" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M20.333 8.667L12 17L3.667 8.667" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.47 19.53a.75.75 0 1 0 1.06-1.06L13.06 12l6.47-6.47a.75.75 0 0 0-1.06-1.06L12 10.94L5.53 4.47a.75.75 0 0 0-1.06 1.06L10.94 12l-6.47 6.47a.75.75 0 1 0 1.06 1.06L12 13.06z"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-nav" data-nav>
+    <div class="nav-inner wrap">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="12" rx="8.28" ry="2.98" transform="rotate(-26 12 12)" stroke="currentColor" stroke-width="1.5"/><circle class="bead" cx="19.44" cy="8.37" r="1.5"/></svg>
+        </span>
+        <span>Chang Wang</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/resume/">Resume</a></li>
+          <li><a href="/archives/">Archives</a></li>
+          <li class="has-menu">
+            <a href="/blog/" data-menu-trigger>Blog</a>
+            <button class="menu-disclosure" type="button" aria-expanded="false" aria-controls="blog-menu" data-menu-disclosure>
+              <span class="visually-hidden">Show the Blog menu</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            </button>
+            <div class="flyout" id="blog-menu" data-flyout role="region" aria-label="Blog"></div>
+          </li>
+          <li><a href="/column/" aria-current="location">Column</a></li>
+          <li><a href="/visitors/">Visitors</a></li>
+          <li><a href="/guestbook/">Guestbook</a></li>
+        </ul>
       </nav>
+      <button class="icon-button nav-toggle" type="button" aria-expanded="false" aria-controls="nav-sheet" data-nav-toggle>
+        <span class="visually-hidden" data-nav-toggle-label>Menu</span>
+        <svg class="icon" aria-hidden="true"><use href="#i-menu" data-nav-toggle-icon/></svg>
+      </button>
     </div>
   </header>
 
+  <div class="nav-scrim" data-scrim></div>
 
-<main class="container essay-main">
+  <div class="nav-sheet" id="nav-sheet" data-sheet>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/resume/">Resume</a></li>
+        <li><a href="/archives/">Archives</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/column/" aria-current="location">Column</a></li>
+        <li><a href="/visitors/">Visitors</a></li>
+        <li><a href="/guestbook/">Guestbook</a></li>
+      </ul>
+    </nav>
+  </div>
+
+
+<main id="main-content" class="page-main essay-main" tabindex="-1">
   <article>
     <div class="essay-heading">
       <a class="essay-back" href="/column/">← 个人专栏 · Personal Column</a>
-      <p class="essay-kicker">随笔 01 / LAKE MEAD</p>
       <h1>记 Lake Mead 秋游</h1>
       <p class="essay-byline">Chang Wang <span>·</span> <time datetime="2026-10-17">2026 年 10 月 17 日</time></p>
       <nav class="essay-toc" aria-label="文章目录"><a href="#scenery">湖山留影</a><a href="#live-moments">动态瞬间</a><a href="#birdwatching">附录：秋游观鸟</a></nav>
     </div>
     <div class="essay-prose"><p>懂王二世二年十月十七日，与师兄游 Lake Mead。先登 Hoover Dam，临水而望；复驱车过坝，越 N、A 两州之界，入 National Park，相与步至湖北。水色空明，岸石尽白，旧痕高悬，皆昔日波涛所至也。较半岁前，水落近十米。山犹故山，而湖已远矣。</p><p>归途经 Lake Las Vegas，人工诸湖相属，高尔夫之场，草色如茵。方才惜水，此间水独不惜。所谓任其自然者，任湖之涸而已乎？水日贵，民用日艰，而朱门之内，池自满，草自青。</p><p>因念 Roosevelt 当国，尝损有余以补不足，工贾钱庄未得尽专天下之利，犹欲治水土，使人与山川俱安。今坝犹在，昔人之梦，已为浮沤。何处无水？何处无绿？但非人人得而共之耳。</p></div>
     <section class="essay-section" id="scenery" aria-labelledby="scenery-title">
-      <div class="essay-section-heading"><p class="essay-kicker">LAKE &amp; LAND</p><h2 id="scenery-title">湖山留影</h2><p>坝、湖、山石。点击照片可查看完整原图。</p></div>
+      <div class="essay-section-heading"><h2 id="scenery-title">湖山留影</h2><p>坝、湖、山石。点击照片可查看完整原图。</p></div>
       <div class="essay-gallery scenery-gallery"><figure class="essay-photo">
       <a href="/assets/column/lake-mead-autumn/original/photo-01.jpg" target="_blank" rel="noopener" aria-label="查看原图：Hoover Dam · 坝前湖面">
         <picture><source type="image/webp" srcset="/assets/column/lake-mead-autumn/photo-01-640.webp 640w, /assets/column/lake-mead-autumn/photo-01-1280.webp 1280w, /assets/column/lake-mead-autumn/photo-01-1920.webp 1920w" sizes="(max-width: 650px) 92vw, 460px">
@@ -136,7 +178,7 @@
       </section>
     </section>
     <section class="essay-section bird-appendix" id="birdwatching" aria-labelledby="birds-title">
-      <div class="essay-section-heading"><p class="essay-kicker">FIELD NOTES</p><h2 id="birds-title">附录：秋游观鸟</h2>
+      <div class="essay-section-heading"><h2 id="birds-title">附录：秋游观鸟</h2>
       <p>从湖面的水鸟，到岸边的飞羽。以下根据照片中的可见特征，比对 Cornell Lab of Ornithology 图鉴整理。</p></div>
       <p class="habitat-label">湖上的水鸟</p>
       <section class="bird-group" id="coot" aria-labelledby="coot-title">
@@ -259,8 +301,16 @@
     <a class="essay-back" href="/column/">← 返回个人专栏</a>
   </article>
 </main>
-<footer><div class="container">© 2026 Chang Wang</div></footer>
-<script src="/js/livephotos.js"></script><script src="/js/theme.js"></script>
-  <script src="/js/orbital-field.js"></script><script src="/js/visitor-tracker.js"></script>
+<footer class="site-footer">
+    <div class="footer-inner wrap">
+      <span>© 2026 Chang Wang</span>
+      <span class="footer-links">
+        <a href="https://github.com/yokiYuzi" rel="noopener">GitHub</a>
+        <a href="mailto:changw11@unlv.nevada.edu">Email</a>
+        <a href="/guestbook/">Guestbook</a>
+      </span>
+    </div>
+  </footer>
+<script src="/js/livephotos.js"></script><script src="/js/nav.js"></script><script src="/js/visitor-tracker.js"></script>
 </body>
 </html>

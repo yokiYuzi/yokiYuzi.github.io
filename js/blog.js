@@ -1,4 +1,4 @@
-/* Render the subject notebook and chronological archive from the same catalog. */
+/* Render the subject notebook and chronological archive from the same catalog, as One Line rows. */
 (function () {
   'use strict';
   const notebook = document.getElementById('category-list');
@@ -6,17 +6,13 @@
   const catalog = notebook || archive;
   if (!catalog) return;
 
+  const NS = 'http://www.w3.org/2000/svg';
+
   function element(tag, className, text) {
     const node = document.createElement(tag);
-    node.className = className;
+    if (className) node.className = className;
     if (text) node.textContent = text;
     return node;
-  }
-
-  function dateLabel(date, className) {
-    const time = element('time', className, date);
-    time.dateTime = date;
-    return time;
   }
 
   function noteCount(count) {
@@ -25,6 +21,12 @@
 
   function newestFirst(a, b) {
     return (b.date || '').localeCompare(a.date || '');
+  }
+
+  // Match the Blog menu: "ECE · Detection & Estimation Theory" reads as its subject.
+  function subjectName(post) {
+    const raw = post.category || 'Notes';
+    return raw.indexOf(' · ') > -1 ? raw.split(' · ').slice(1).join(' · ') : raw;
   }
 
   function groupPosts(posts, keyFor) {
@@ -37,87 +39,41 @@
     return groups;
   }
 
-  function subjectRow(post) {
-    const row = element('article', 'post-row');
-    if (post.date) row.append(dateLabel(post.date, 'post-row-date'));
-    const copy = element('div', 'post-row-copy');
-    const title = element('h3', 'post-row-title');
-    if (post.path && post.path !== '#') {
-      const link = element('a', 'post-row-link', post.title || 'Untitled');
-      link.href = post.path;
-      title.append(link);
-    } else {
-      copy.append(element('p', 'badge-soon', 'Coming soon'));
-      title.textContent = post.title || 'Untitled';
-    }
-    copy.append(title);
-    if (post.summary) copy.append(element('p', 'post-row-summary', post.summary));
-    row.append(copy);
-    return row;
+  function chevron() {
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'icon');
+    svg.setAttribute('aria-hidden', 'true');
+    const use = document.createElementNS(NS, 'use');
+    use.setAttribute('href', '#i-chevron-right');
+    svg.appendChild(use);
+    return svg;
   }
 
-  function subjectSection(name, posts, index) {
-    const section = element('section', 'category-block');
-    section.id = 'cat-' + index;
-    const heading = element('h2', 'cat-heading');
-    const expandable = posts.length > 1;
-    const header = element(expandable ? 'button' : 'span', 'cat-header');
-    header.append(element('span', 'cat-name', name), element('span', 'cat-count', noteCount(posts.length)));
-    heading.append(header);
-    const preview = element('div', 'cat-preview');
-    preview.append(subjectRow(posts[0]));
-    section.append(heading, preview);
-    if (!expandable) return section;
-
-    const mark = element('span', 'cat-toggle-label', '+');
-    mark.setAttribute('aria-hidden', 'true');
-    header.append(mark);
-    const extras = element('div', 'cat-extras');
-    extras.id = 'extras-' + index;
-    extras.hidden = true;
-    posts.slice(1).forEach(function (post) { extras.append(subjectRow(post)); });
-    const footer = element('div', 'cat-expand-footer');
-    const remaining = posts.length - 1;
-    const closedLabel = 'Show ' + remaining + (remaining === 1 ? ' more note' : ' more notes');
-    const toggle = element('button', 'cat-expand-btn', closedLabel);
-    footer.append(toggle);
-    section.append(extras, footer);
-
-    [header, toggle].forEach(function (button) {
-      button.type = 'button';
-      button.setAttribute('aria-controls', extras.id);
-      button.setAttribute('aria-expanded', 'false');
-      button.addEventListener('click', function () {
-        const opening = extras.hidden;
-        extras.hidden = !opening;
-        header.setAttribute('aria-expanded', String(opening));
-        toggle.setAttribute('aria-expanded', String(opening));
-        mark.textContent = opening ? '−' : '+';
-        toggle.textContent = opening ? 'Show fewer notes' : closedLabel;
-        if (!opening && button === toggle) header.focus();
-      });
-    });
-    return section;
+  function row(post) {
+    const item = document.createElement('li');
+    const live = post.path && post.path !== '#';
+    const link = element(live ? 'a' : 'div', 'row row--dated' + (live ? '' : ' row--soon'));
+    if (live) link.href = post.path;
+    const time = element('time', '', (post.date || (live ? '' : 'Coming soon')).replace(/-/g, '.'));
+    if (post.date) time.dateTime = post.date;
+    link.append(time, element('span', 'row-title', post.title || 'Untitled'));
+    if (live) link.append(chevron());
+    item.append(link);
+    return item;
   }
 
-  function archiveSection(year, posts) {
-    const section = element('section', 'arc-year-block');
-    const header = element('div', 'arc-year-header');
-    header.append(element('h2', 'arc-year-label', year), element('p', 'arc-year-count', noteCount(posts.length)));
-    const rows = element('ul', 'arc-posts');
-    posts.forEach(function (post) {
-      const item = document.createElement('li');
-      const link = element('a', 'arc-post-row');
-      link.href = post.path;
-      if (post.date) link.append(dateLabel(post.date, 'arc-post-date'));
-      const title = element('span', 'arc-post-title', post.title || 'Untitled');
-      link.append(title);
-      if (post.category) link.append(element('span', 'arc-post-cat', post.category));
-      item.append(link);
-      rows.append(item);
-    });
-    section.append(header, rows);
-    return section;
+  function section(id, title, posts) {
+    const block = element('section', 'page-section catalog-group');
+    block.id = id;
+    const head = element('div', 'section-head');
+    const heading = element('h2', '', title);
+    heading.id = id + '-title';
+    block.setAttribute('aria-labelledby', heading.id);
+    head.append(heading, element('span', 'page-meta', noteCount(posts.length)));
+    const rows = element('ul', 'rows');
+    posts.forEach(function (post) { rows.append(row(post)); });
+    block.append(head, rows);
+    return block;
   }
 
   const status = notebook && notebook.querySelector('[role="status"]');
@@ -135,23 +91,24 @@
       const entries = notebook ? posts : posts.filter(function (post) {
         return post.path && post.path !== '#';
       }).sort(newestFirst);
-      if (!entries.length) content.append(element('p', 'catalog-fallback', 'No notes have been published yet.'));
+      if (!entries.length) content.append(element('p', 'catalog-status', 'No notes have been published yet.'));
 
       if (notebook) {
         // Keep the order in the catalog while ordering each subject's notes by date.
-        const subjects = groupPosts(entries, function (post) { return post.category || 'General'; });
         let index = 0;
-        subjects.forEach(function (notes, name) {
-          content.append(subjectSection(name, notes.sort(newestFirst), index));
+        groupPosts(entries, subjectName).forEach(function (notes, name) {
+          content.append(section('cat-' + index, name, notes.sort(newestFirst)));
           index += 1;
         });
       } else {
-        const years = groupPosts(entries, function (post) { return (post.date || '').slice(0, 4) || 'Undated'; });
-        years.forEach(function (notes, year) { content.append(archiveSection(year, notes)); });
+        groupPosts(entries, function (post) { return (post.date || '').slice(0, 4) || 'Undated'; })
+          .forEach(function (notes, year) { content.append(section('year-' + year, year, notes)); });
       }
       catalog.replaceChildren(content);
       const counter = document.getElementById(notebook ? 'blog-count' : 'archive-count');
-      counter.querySelector('.num').textContent = String(entries.length);
+      // Count only published notes, so Blog and Archive agree.
+      const published = entries.filter(function (post) { return post.path && post.path !== '#'; });
+      if (counter) counter.querySelector('.num').textContent = String(published.length);
     })
     .catch(function () {
       if (status) status.textContent = 'The notebook could not be loaded.';

@@ -1,0 +1,53 @@
+# 一线 · One Line — 首页接入说明
+
+纯白页面上只有一条 1.5px 的绿色曲线。滚动时它依次变成信号、波、似然曲线、开环、轨道，对应首屏和四个章节。曲线用 SVG 绘制，不需要 WebGL 和 three.js。
+
+## 放进仓库（同名文件直接覆盖）
+
+| 文件 | 作用 |
+|---|---|
+| `index.html` | 新首页 |
+| `css/base.css` | 颜色、字体、导航、页脚。内页改版时可以直接复用 |
+| `css/home.css` | 首页版式和曲线舞台 |
+| `js/nav.js` | 导航：Blog 多级菜单（开启延时、关闭延时、安全三角区）、手机全屏菜单 |
+| `js/home.js` | 首页：读取最新三篇笔记，章节靠近时显示次要链接（替换旧的 `home.js`） |
+| `js/home-line.js` | 曲线引擎 |
+| `js/tractatus.js` | 只改了一行：首页识别加入 `.hero-quote`，长句仍然不上首屏 |
+| `js/visitor-tracker.js` | 原文件，未改，首页继续记录访客 |
+| `assets/fonts/geist/Geist-Variable.woff2`、`OFL.txt` | 自托管 Geist（SIL OFL 1.1），不请求外部字体，大陆访客也能正常加载 |
+| `assets/svg/one-line.svg` | 新的 favicon：黑色轨道加绿色小珠 |
+
+## 内页（已按同一套规范改版）
+
+| 文件 | 作用 |
+|---|---|
+| `css/pages.css` | 所有内页共用：页头、目录行、文章排版、简历、专栏、访客地图、留言板。只用 `base.css` 的颜色和字号；旧模板里的 `--text`、`--muted`、`--line` 等变量名在文件顶部映射到新色板，文章内联样式无需修改 |
+| `js/blog.js` | Blog 按主题、Archive 按年份，渲染成与首页相同的日期行，不再显示摘要和分类标签 |
+| `js/column.js` | 专栏目录同样渲染成日期行 |
+| `column/posts/gongben-lun/article.css` | 工本论的专用排版，改用新色板 |
+
+- 所有内页使用与首页相同的导航（含 Blog 两级菜单与手机全屏菜单）和页脚，标题统一 18px，去掉了玉色插图、章节编号和昼夜切换。
+- `base.css` 里线宽变量改名为 `--stroke`（原 `--line`），`--line` 留给内页的分隔线颜色；`.rows/.row` 移到 `base.css`，首页和内页共用。
+
+## 已删除
+
+jade 首页与内页的全部旧文件：`css/style.css`、`css/jade-pages.css`、`css/jade-veil.css`、`css/home-hero.css`、`css/blog-index.css`、`css/blog-post.css`、`css/column.css`、`css/column-post.css`、`js/theme.js`、`js/theme-init.js`、`js/jade-*.js`、`js/orbital-field.js`、`js/vendor/`、`assets/jade/`、`assets/art/`、`assets/svg/jade-orbit.svg`、`README-jade-veil.md`，以及只服务旧插图的 `tools/build_home_art.mjs`、`tools/export_home_preview.py`。`design/homepage/` 和 `design/interior/` 作为历史设计稿保留。
+
+## 可调参数（`js/home-line.js` 顶部）
+
+- `EASE_RATE = 7`：曲线追上滚动位置的速度，越小惯性越大。
+- `STAGGER = 0.45`：变形从左到右传过去的程度，0 表示整条线同时变。
+- `DRIFT = 0.1`：首屏信号的漂移速度。
+- `BEAD_SPEED = 1 / 36`：轨道上小珠的速度（圈/秒）。
+- `shape()` 里每种形状的幅度：信号 `0.56`、波 `0.24`、似然宽度 `0.11`、开环半径 `0.36`、轨道 `0.46 / 0.36`。
+
+## 菜单参数（`js/nav.js` 顶部）
+
+`OPEN_DELAY = 150`、`CLOSE_DELAY = 300`、`SWITCH_DELAY = 80`、`AIM_TIMEOUT = 400`（毫秒）。地址后加 `?triangle` 可以看到安全三角区。
+
+## 无障碍与性能
+
+- `prefers-reduced-motion`：不描线、不漂移、无惯性，形状在两章中点直接切换。
+- 没有 JavaScript 时，首屏显示一条静态信号，其余内容完整可读。
+- 只在滚动、描线或首屏漂移时绘制；只剩漂移时降到约 30fps，标签页隐藏时停止。
+- 打印时隐藏曲线和导航。

@@ -21,34 +21,38 @@
       });
       if (!published.length) return;
 
+      var NS = 'http://www.w3.org/2000/svg';
       var entries = document.createDocumentFragment();
       published.forEach(function (post) {
-        var article = document.createElement('article');
-        article.className = 'column-entry';
-        if (typeof post.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(post.date)) {
-          var date = document.createElement('time');
-          date.dateTime = post.date;
-          date.textContent = post.date;
-          article.appendChild(date);
-        }
-        var heading = document.createElement('h3');
+        var item = document.createElement('li');
+        item.lang = 'zh-CN';
         var link = document.createElement('a');
+        link.className = 'row row--dated';
         link.href = post.path;
-        link.textContent = post.title;
-        heading.appendChild(link);
-        article.appendChild(heading);
-        if (typeof post.summary === 'string' && post.summary.trim()) {
-          var summary = document.createElement('p');
-          summary.textContent = post.summary;
-          article.appendChild(summary);
+        var date = document.createElement('time');
+        if (typeof post.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(post.date)) {
+          date.dateTime = post.date;
+          date.textContent = post.date.replace(/-/g, '.');
         }
-        entries.appendChild(article);
+        var title = document.createElement('span');
+        title.className = 'row-title';
+        title.textContent = post.title;
+        var icon = document.createElementNS(NS, 'svg');
+        icon.setAttribute('class', 'icon');
+        icon.setAttribute('aria-hidden', 'true');
+        var use = document.createElementNS(NS, 'use');
+        use.setAttribute('href', '#i-chevron-right');
+        icon.appendChild(use);
+        link.append(date, title, icon);
+        item.appendChild(link);
+        entries.appendChild(item);
       });
       list.replaceChildren(entries);
       count.textContent = published.length + (published.length === 1 ? ' entry' : ' entries');
     })
     .catch(function () {
-      var message = document.createElement('p');
+      var message = document.createElement('li');
+      message.className = 'catalog-status';
       message.textContent = 'The entry list could not be loaded. Please refresh to try again.';
       list.replaceChildren(message);
       count.textContent = 'Unavailable';

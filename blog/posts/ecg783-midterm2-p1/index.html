@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <script src="/js/theme-init.js"></script>
-  <meta name="theme-color" content="#faf8f2">
+  <meta name="theme-color" content="#FFFFFF">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ECG 783 Midterm #2 — Problem 1 | Chang Wang</title>
   <meta name="description" content="ECG 783 Midterm #2 Problem 1 — adaptive signal processing solutions. UNLV ECE 783 course, covering LMS adaptive filters and convergence analysis.">
   <link rel="canonical" href="https://yokiyuzi.github.io/blog/posts/ecg783-midterm2-p1/">
-  <link rel="icon" type="image/svg+xml" href="/assets/svg/jade-orbit.svg">
-  <link rel="stylesheet" href="/css/style.css">
+  <link rel="icon" type="image/svg+xml" href="/assets/svg/one-line.svg">
+  <link rel="preload" href="/assets/fonts/geist/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/pages.css">
 
   <!-- KaTeX -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
@@ -23,51 +24,75 @@
     });"></script>
 
   <style>
-    .block-diagram {
-      border: 1px solid var(--line);
-      background: var(--surface);
-      padding: 1.1rem 1.4rem;
-      margin: 1.4rem 0;
-      font-size: 0.82rem;
-    }
-    .block-diagram .bd-row {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      flex-wrap: wrap;
-      margin: 0.3rem 0;
-    }
-    .block-diagram .bd-box {
-      border: 1px solid var(--accent);
-      padding: 0.2rem 0.6rem;
-      color: var(--accent);
-      font-size: 0.78rem;
-      min-width: 0;
-      max-width: 100%;
-    }
-    .block-diagram .bd-arrow { color: var(--muted); font-size: 0.9rem; }
-    .block-diagram .bd-label { color: var(--muted); font-size: 0.72rem; }
+    .block-diagram { margin: 24px 0; padding: 16px 24px; border-radius: var(--r-16); background: var(--fill); font: var(--meta); overflow-x: auto; }
+    .block-diagram .bd-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0; }
+    .block-diagram .bd-box { min-width: 0; max-width: 100%; padding: 4px 12px; border-radius: var(--r-8); background: var(--white); color: var(--ink); font: 500 14px/20px var(--font); }
+    .block-diagram .bd-arrow { color: var(--ink-2); }
+    .block-diagram .bd-label { color: var(--ink-2); font-size: 12px; }
   </style>
-  <link rel="stylesheet" href="/css/jade-pages.css">
-  <link rel="stylesheet" href="/css/blog-post.css">
 </head>
-<body class="jade-page page--blog blog-post">
-  <header>
-    <div class="container nav">
-      <a class="brand" href="/"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 40"><ellipse cx="28" cy="20" rx="25" ry="10" transform="rotate(-26 28 20)" fill="none" stroke="#886537" stroke-width="1.4"/><ellipse cx="28" cy="20" rx="23.5" ry="10.5" transform="rotate(-26 28 20)" fill="none" stroke="#D6B674" stroke-width=".7"/><circle cx="47" cy="11" r="1.8" fill="#886537"/><circle cx="13" cy="26" r="1.2" fill="#D6B674"/></svg><span>Chang Wang</span></a>
-      <nav class="nav-links">
-        <a href="/">Home</a>
-        <a href="/resume/">Resume</a>
-        <a href="/archives/">Archives</a>
-        <a class="nav-active" href="/blog/" aria-current="location">Blog</a>
-        <a href="/column/">Column</a>
-        <a href="/visitors/">Visitors</a>
-        <a href="/guestbook/">Guestbook</a>
+<body class="page page--blog blog-post">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <!-- Reicon (MIT): chevron-right, chevron-down, chevron-left, menu4, x -->
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M8.667 3.667L17 12l-8.333 8.333" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15.333 3.667L7 12l8.333 8.333" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M20.333 8.667L12 17L3.667 8.667" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.47 19.53a.75.75 0 1 0 1.06-1.06L13.06 12l6.47-6.47a.75.75 0 0 0-1.06-1.06L12 10.94L5.53 4.47a.75.75 0 0 0-1.06 1.06L10.94 12l-6.47 6.47a.75.75 0 1 0 1.06 1.06L12 13.06z"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-nav" data-nav>
+    <div class="nav-inner wrap">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="12" rx="8.28" ry="2.98" transform="rotate(-26 12 12)" stroke="currentColor" stroke-width="1.5"/><circle class="bead" cx="19.44" cy="8.37" r="1.5"/></svg>
+        </span>
+        <span>Chang Wang</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/resume/">Resume</a></li>
+          <li><a href="/archives/">Archives</a></li>
+          <li class="has-menu">
+            <a href="/blog/" data-menu-trigger aria-current="location">Blog</a>
+            <button class="menu-disclosure" type="button" aria-expanded="false" aria-controls="blog-menu" data-menu-disclosure>
+              <span class="visually-hidden">Show the Blog menu</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            </button>
+            <div class="flyout" id="blog-menu" data-flyout role="region" aria-label="Blog"></div>
+          </li>
+          <li><a href="/column/">Column</a></li>
+          <li><a href="/visitors/">Visitors</a></li>
+          <li><a href="/guestbook/">Guestbook</a></li>
+        </ul>
       </nav>
+      <button class="icon-button nav-toggle" type="button" aria-expanded="false" aria-controls="nav-sheet" data-nav-toggle>
+        <span class="visually-hidden" data-nav-toggle-label>Menu</span>
+        <svg class="icon" aria-hidden="true"><use href="#i-menu" data-nav-toggle-icon/></svg>
+      </button>
     </div>
   </header>
 
-  <main class="container">
+  <div class="nav-scrim" data-scrim></div>
+
+  <div class="nav-sheet" id="nav-sheet" data-sheet>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/resume/">Resume</a></li>
+        <li><a href="/archives/">Archives</a></li>
+        <li><a href="/blog/" aria-current="location">Blog</a></li>
+        <li><a href="/column/">Column</a></li>
+        <li><a href="/visitors/">Visitors</a></li>
+        <li><a href="/guestbook/">Guestbook</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <main id="main-content" class="page-main" tabindex="-1">
     <div class="post-tools">
       <a class="back-link" href="/blog/">Back to Blog</a>
     </div>
@@ -192,7 +217,7 @@
 
       <div class="highlight-box">
         <strong>Minimum MSE due to IIR tail truncation:</strong><br>
-        $J_\min = 1.585717 \times 10^{-5}$
+        $J_{\min} = 1.585717 \times 10^{-5}$
         (energy of the impulse-response tail beyond tap 9).
       </div>
 
@@ -331,7 +356,7 @@
         $T_\text{MSE,est} = 315.787$ iterations — differing from the theoretical
         312.5 by only $\approx 1.05\%$, confirming the convergence analysis.
         The steady-state MSE settles at $J_\text{ss} = 1.628 \times 10^{-5}$,
-        close to $J_\min = 1.586 \times 10^{-5}$.
+        close to $J_{\min} = 1.586 \times 10^{-5}$.
       </p>
       <div class="post-figure">
         <img src="/blog/images/midterm2-p1/lms-learning.png"
@@ -399,7 +424,7 @@
       <p>
         The estimated SER time constant is $T_\text{MSE,est} = 320.378$ iterations,
         differing from the theoretical 312.5 by $\approx 2.52\%$.
-        The steady-state MSE is $J_\text{ss} = 1.618 \times 10^{-5}$, close to $J_\min$.
+        The steady-state MSE is $J_\text{ss} = 1.618 \times 10^{-5}$, close to $J_{\min}$.
       </p>
       <div class="post-figure">
         <img src="/blog/images/midterm2-p1/ser-learning.png"
@@ -463,7 +488,7 @@
       $$T_\text{MSE,est} = 1.650 \text{ iterations.}$$
       <p>
         This indicates <em>extremely</em> fast convergence. The steady-state MSE is
-        $J_\text{ss} = 1.611 \times 10^{-5}$, the closest to $J_\min$ among all three algorithms.
+        $J_\text{ss} = 1.611 \times 10^{-5}$, the closest to $J_{\min}$ among all three algorithms.
       </p>
       <div class="post-figure">
         <img src="/blog/images/midterm2-p1/rls-learning.png"
@@ -550,7 +575,7 @@
             RLS converges in approximately <strong>1.65 iterations</strong> — roughly
             200× faster than LMS/SER — because it directly inverts the sample correlation matrix
             rather than following a noisy gradient. It also achieves the smallest coefficient
-            errors and the steady-state MSE closest to $J_\min$.
+            errors and the steady-state MSE closest to $J_{\min}$.
           </li>
           <li>
             The frequency-response plots for all three algorithms closely match the unknown IIR
@@ -563,10 +588,17 @@
     </article>
   </main>
 
-  <footer>
-    <div class="container">© 2026 Chang Wang</div>
+  <footer class="site-footer">
+    <div class="footer-inner wrap">
+      <span>© 2026 Chang Wang</span>
+      <span class="footer-links">
+        <a href="https://github.com/yokiYuzi" rel="noopener">GitHub</a>
+        <a href="mailto:changw11@unlv.nevada.edu">Email</a>
+        <a href="/guestbook/">Guestbook</a>
+      </span>
+    </div>
   </footer>
-  <script src="/js/theme.js"></script>
+  <script src="/js/nav.js"></script>
   <script src="/js/visitor-tracker.js"></script>
   <script src="/js/translator.js"></script>
 </body>

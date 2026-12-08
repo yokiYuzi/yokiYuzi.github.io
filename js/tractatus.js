@@ -225,7 +225,7 @@
       On the home hero, very long German propositions create tall, broken columns.
       Keep the archive pages complete, but keep the first impression compact.
     */
-    var isHomeHero = !!document.querySelector('.orbital-hero, .cw-jade');
+    var isHomeHero = !!document.querySelector('.orbital-hero, .cw-jade, .hero-quote');
     if (!isHomeHero) return QUOTES;
 
     var narrow = window.innerWidth < 640;

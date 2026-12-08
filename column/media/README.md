@@ -36,4 +36,4 @@ python -m http.server 8000 --directory _site
 
 ## Attach Live Photos to an essay
 
-Add `"article": "/column/posts/your-slug/"` to a photo's JSON sidecar to include it in that essay as well as the column gallery. The article must contain one `<!-- LIVE_PHOTOS_START -->` / `<!-- LIVE_PHOTOS_END -->` pair and load `/css/livephotos.css` and `/js/livephotos.js`.
+Add `"article": "/column/posts/your-slug/"` to a photo's JSON sidecar to include it in that essay as well as the column gallery. The article must contain one `<!-- LIVE_PHOTOS_START -->` / `<!-- LIVE_PHOTOS_END -->` pair and load `/css/pages.css` (which styles the gallery) and `/js/livephotos.js`.
