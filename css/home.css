@@ -132,8 +132,14 @@ main { position: relative; z-index: 1; }
 }
 
 @media (min-width: 1200px) {
-  .chapter { min-height: 100vh; min-height: 100svh; }
+  /* Each chapter fills a screen and centres its text under the bar, where the line's frame is
+     centred, so text and line meet on one horizontal axis — the last chapter included. */
+  .chapter { min-height: 100vh; min-height: 100svh; padding-top: calc(var(--section-y) + var(--nav-h)); }
   .chapter-copy { grid-column: 1 / span 5; }
+
+  /* The footer lies in the last screen's bottom margin instead of adding height below it. */
+  body.home { position: relative; }
+  .home .site-footer { position: absolute; inset: auto 0 0; }
 }
 
 .chapter-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; }
@@ -162,5 +168,6 @@ main { position: relative; z-index: 1; }
   .line-stage, .line-grid, .quote-refresh { display: none !important; }
   .line-live .line-static { visibility: visible; }
   .js .reveal { opacity: 1; }
+  [data-chapter-copy] { opacity: 1 !important; transform: none !important; }
   .hero, .chapter { min-height: 0; }
 }

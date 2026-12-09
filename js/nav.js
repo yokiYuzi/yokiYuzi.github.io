@@ -58,6 +58,13 @@
     return groups;
   }
 
+  // Inside a subject the course code is already known: "ECG 762 HW12 — Neyman–Pearson…" reads as
+  // "HW12 · Neyman–Pearson…", so the part that tells notes apart survives the ellipsis.
+  function shortTitle(title) {
+    var m = /^[A-Z]{2,5}\s?\d{3}[A-Z]?\s+(.+?)\s+[—–]\s+(.+)$/.exec(title);
+    return m ? m[1] + ' · ' + m[2] : title;
+  }
+
   /* ------------------------------------------------ desktop flyout */
   var trigger = nav.querySelector('[data-menu-trigger]');
   var item = trigger && trigger.closest('li');
@@ -109,7 +116,7 @@
         a.className = 'flyout-post';
         a.href = p.path;
         a.title = p.title || '';
-        a.textContent = p.title || 'Untitled';
+        a.textContent = shortTitle(p.title || 'Untitled');
         li.appendChild(a);
         ul.appendChild(li);
       });
@@ -329,4 +336,93 @@
     var onWide = function () { if (wideQuery.matches) setSheet(false, false); };
     if (wideQuery.addEventListener) wideQuery.addEventListener('change', onWide); else if (wideQuery.addListener) wideQuery.addListener(onWide);
   }
+
+  /* ------------------------------------------------ the line, carried into every page
+     The homepage line ends as the brand mark. Each section keeps the shape its chapter gave it:
+     Archives the signal, Resume the wave, Blog the likelihood, Visitors and Guestbook the open
+     loop, Column the orbit. Pointing at the brand turns the shape back into the orbit — home.
+     Same geometry as js/home-line.js, drawn into the 24px mark with a 3px inset. */
+  (function () {
+    var mark = nav.querySelector('.brand-mark');
+    var brand = nav.querySelector('.brand');
+    if (!mark || !brand || mark.hasAttribute('data-line-dock')) return;   // the homepage draws its own
+    var p = location.pathname;
+    var k = /^\/archives\//.test(p) ? 0 : /^\/resume\//.test(p) ? 1 : /^\/blog\//.test(p) ? 2
+      : /^\/(visitors|guestbook)\//.test(p) ? 3 : -1;
+    if (k < 0) return;                                                     // Column keeps the orbit
+
+    var TAU = Math.PI * 2, LOOP_START = 244.8 / 360 * TAU, LOOP_SWEEP = 0.86 * TAU, TILT = 26 / 360 * TAU;
+    var STAGGER = 0.45, MS = 420, N = 73, B = { x: 3, y: 3, w: 18, h: 18 };
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function signal(u) {
+      var x = u * TAU, burst = 0.55 + 0.45 * Math.sin(0.8 * x + 1.3);
+      return 0.5 * Math.sin(1.1 * x + 0.7) + 0.24 * Math.sin(2.7 * x + 2.1)
+        + burst * (0.12 * Math.sin(6.1 * x + 0.3) + 0.07 * Math.sin(13.3 * x + 4.2));
+    }
+    function shape(s, u) {
+      var cx = B.x + B.w / 2, cy = B.y + B.h / 2, th, r, rx, ry, ex, ey;
+      if (s === 0) return [B.x + u * B.w, cy - signal(u) * B.h * 0.56];
+      if (s === 1) return [B.x + u * B.w, cy - Math.sin(u * TAU * 2) * B.h * 0.24];
+      if (s === 2) return [B.x + u * B.w, cy + B.h * (0.24 - 0.52 * Math.exp(-0.5 * Math.pow((u - 0.5) / 0.11, 2)))];
+      if (s === 3) { r = B.h * 0.36; th = LOOP_START - u * LOOP_SWEEP; return [cx + r * Math.cos(th), cy - r * Math.sin(th)]; }
+      rx = B.w * 0.46; ry = rx * 0.36; th = LOOP_START - u * TAU;
+      ex = rx * Math.cos(th); ey = ry * Math.sin(th);
+      return [cx + ex * Math.cos(TILT) - ey * Math.sin(TILT), cy - (ex * Math.sin(TILT) + ey * Math.cos(TILT))];
+    }
+    function smooth(t) { t = t < 0 ? 0 : t > 1 ? 1 : t; return t * t * (3 - 2 * t); }
+
+    var from = [], to = [];
+    for (var i = 0; i < N; i++) { from.push(shape(k, i / (N - 1))); to.push(shape(4, i / (N - 1))); }
+    // The likelihood carries a dot at its maximum; the orbit its bead. Other shapes have none.
+    var dotFrom = k === 2 ? from[(N - 1) >> 1] : null, dotTo = shape(4, LOOP_START / TAU);   // the mark's bead, upper right
+
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    var path = document.createElementNS(NS, 'path');
+    path.setAttribute('stroke', 'currentColor');
+    path.setAttribute('stroke-width', '1.5');
+    path.setAttribute('stroke-linecap', 'round');
+    path.setAttribute('stroke-linejoin', 'round');
+    var dot = document.createElementNS(NS, 'circle');
+    dot.setAttribute('class', 'bead');
+    dot.setAttribute('r', '1.5');
+    svg.append(path, dot);
+    mark.replaceChildren(svg);
+
+    var t = 0, goal = 0, raf = 0, last = 0;
+    function draw() {
+      var d = '';
+      for (var i = 0; i < N; i++) {
+        var q = smooth(t * (1 + STAGGER) - STAGGER * i / (N - 1));
+        var x = from[i][0] + (to[i][0] - from[i][0]) * q, y = from[i][1] + (to[i][1] - from[i][1]) * q;
+        d += (i ? 'L' : 'M') + x.toFixed(2) + ' ' + y.toFixed(2);
+      }
+      path.setAttribute('d', d);
+      var e = smooth(t), a = dotFrom || dotTo;
+      dot.setAttribute('cx', (a[0] + (dotTo[0] - a[0]) * e).toFixed(2));
+      dot.setAttribute('cy', (a[1] + (dotTo[1] - a[1]) * e).toFixed(2));
+      dot.setAttribute('opacity', dotFrom ? '1' : smooth((t - 0.6) / 0.4).toFixed(3));
+    }
+    function step(ts) {
+      raf = 0;
+      var dt = last ? ts - last : 16;
+      last = ts;
+      t += (goal > t ? 1 : -1) * dt / MS;
+      if ((goal - t) * (goal ? 1 : -1) <= 0) t = goal;
+      draw();
+      if (t !== goal) raf = requestAnimationFrame(step); else last = 0;
+    }
+    function aim(g) {
+      goal = g;
+      if (reduced.matches) { t = g; draw(); return; }
+      if (!raf) raf = requestAnimationFrame(step);
+    }
+    brand.addEventListener('pointerenter', function () { aim(1); });
+    brand.addEventListener('pointerleave', function () { aim(0); });
+    brand.addEventListener('focus', function () { aim(1); });
+    brand.addEventListener('blur', function () { aim(0); });
+    draw();
+  })();
 })();

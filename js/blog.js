@@ -15,10 +15,6 @@
     return node;
   }
 
-  function noteCount(count) {
-    return count + (count === 1 ? ' note' : ' notes');
-  }
-
   function newestFirst(a, b) {
     return (b.date || '').localeCompare(a.date || '');
   }
@@ -69,7 +65,7 @@
     const heading = element('h2', '', title);
     heading.id = id + '-title';
     block.setAttribute('aria-labelledby', heading.id);
-    head.append(heading, element('span', 'page-meta', noteCount(posts.length)));
+    head.append(heading);
     const rows = element('ul', 'rows');
     posts.forEach(function (post) { rows.append(row(post)); });
     block.append(head, rows);

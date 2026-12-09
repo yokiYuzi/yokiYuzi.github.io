@@ -8,7 +8,8 @@
     3 open loop   knowledge   an open circle, gap facing down
     4 orbit       elsewhere   the brand mark's orbit, with its bead
 
-  Wide screens (≥1200px): the line leaves the hero and settles in a fixed frame right of the text.
+  Wide screens (≥1200px): the line leaves the hero and settles in a fixed frame right of the text;
+  each chapter's text fades in and rises with its shape.
   Narrow screens: it flies into the brand mark in the bar and keeps changing there.
   Scroll sets a target; the drawn line eases toward it, and each change travels along the line
   from left to right. Reduced motion: no easing, no drawing in, no drift; shapes switch at the
@@ -169,6 +170,18 @@
 
     // Narrow screens: the line becomes the brand mark, so the drawn mark steps aside.
     if (dockEl) dockEl.style.opacity = wide ? '' : String(1 - smooth((e - 0.8) / 0.2));
+
+    // Wide screens: each chapter's text arrives in the same stretch of scroll as its shape,
+    // fading in and rising 16px, so the two read as one movement. Chapter i is the change from
+    // shape i to shape i + 1.
+    var lead = wide && !reduce;
+    for (var c = 0; c < copies.length; c++) {
+      var st = copies[c].style;
+      if (!lead) { if (st.opacity) { st.opacity = ''; st.transform = ''; } continue; }
+      var a = smooth((now.f - c) * 1.4);
+      st.opacity = a.toFixed(3);
+      st.transform = a >= 1 ? '' : 'translateY(' + (16 * (1 - a)).toFixed(1) + 'px)';
+    }
 
     if (!live) { live = true; root.classList.add('line-live'); }
   }

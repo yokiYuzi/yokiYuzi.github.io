@@ -33,6 +33,14 @@
 
 jade 首页与内页的全部旧文件：`css/style.css`、`css/jade-pages.css`、`css/jade-veil.css`、`css/home-hero.css`、`css/blog-index.css`、`css/blog-post.css`、`css/column.css`、`css/column-post.css`、`js/theme.js`、`js/theme-init.js`、`js/jade-*.js`、`js/orbital-field.js`、`js/vendor/`、`assets/jade/`、`assets/art/`、`assets/svg/jade-orbit.svg`、`README-jade-veil.md`，以及只服务旧插图的 `tools/build_home_art.mjs`、`tools/export_home_preview.py`。`design/homepage/` 和 `design/interior/` 作为历史设计稿保留。
 
+## 内页打磨（2026-12）
+
+- 所有内页对齐首页 12 栏网格：左边缘与导航名字一致；列表页占 1–8 栏，文章正文占 1–8 栏且不超过 720px，留言板表单 1–4 栏、留言 6–12 栏。
+- `js/post.js`（所有文章页加载）：给比正文还宽的行内公式加 `is-wide`；可横向滚动的公式和表格在被截断的一侧渐隐；≥1280px 时三个及以上 h2 的长文在 10–12 栏显示目录，读到正文才出现，并高亮当前小节。
+- 导航标记把“一线”带进内页（`js/nav.js` 末尾）：Archives 信号、Resume 波、Blog 似然、Visitors/Guestbook 开环、Column 轨道；悬停变回轨道。
+- 首页 ≥1200px：每章文字随曲线变形淡入、上移 16px；页脚叠在最后一屏底部，最后一章与轨道同一水平中线。
+- ECG 762 作业的 HW 列表从标题下移到文末，前面加“上一篇 / 下一篇”。
+
 ## 暗色模式
 
 - 默认跟随系统（`prefers-color-scheme`）。导航栏右侧的日/月按钮可以手动切换，选择存在 `localStorage`；切回与系统一致的那一侧时会清除选择，重新跟随系统。

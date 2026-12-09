@@ -38,6 +38,7 @@
     <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.47 19.53a.75.75 0 1 0 1.06-1.06L13.06 12l6.47-6.47a.75.75 0 0 0-1.06-1.06L12 10.94L5.53 4.47a.75.75 0 0 0-1.06 1.06L10.94 12l-6.47 6.47a.75.75 0 1 0 1.06 1.06L12 13.06z"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.25 14.4A8.25 8.25 0 0 1 9.6 3.75a8.25 8.25 0 1 0 10.65 10.65z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.64 5.64l1.06 1.06M17.3 17.3l1.06 1.06M5.64 18.36l1.06-1.06M17.3 6.7l1.06-1.06"/></g></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10.27 4.5a2 2 0 0 1 3.46 0l7.2 12.5A2 2 0 0 1 19.2 20H4.8a2 2 0 0 1-1.73-3z"/><path d="M12 9.5v4M12 16.75v.01"/></g></symbol>
   </svg>
 
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -191,7 +192,7 @@ class="math inline">\(\mathrm{var}\big(\sum_i\hat\theta_i\big)=\sum_i\mathrm{var
 <p><span
 class="math display">\[\mathrm{var}(\hat\theta)=\frac{1}{n^2}\sum_{i=1}^{n}\mathrm{var}(\hat\theta_i)\]</span></p>
 <blockquote>
-<p>⚠️
+<p><svg class="icon icon--inline" role="img" aria-label="Note"><use href="#i-alert"/></svg>
 若各估计相关（例如来自同一批数据、共用同一噪声源），交叉项不为零，结论失效。极端情况：所有
 <span class="math inline">\(\hat\theta_i\)</span>
 完全相同时，平均后方差一点也没降。</p>
@@ -903,7 +904,7 @@ p}{\partial\theta^2}\right]=-\frac{1}{\sigma^2}\sum_{n=0}^{N-1}\big(s&#39;[n]\bi
 <p><span class="math display">\[\boxed{\mathrm{var}(\hat\theta)\ \ge\
 \frac{\sigma^2}{\displaystyle\sum_{n=0}^{N-1}\Big(\frac{\partial
 s[n;\theta]}{\partial\theta}\Big)^2}}\tag{3.14}\]</span></p>
-<h3 id="关键细节为什么-xn-sntheta-恰好是噪声">7.3 ⚠️ 关键细节：为什么
+<h3 id="关键细节为什么-xn-sntheta-恰好是噪声">7.3 关键细节：为什么
 <span class="math inline">\(x[n]-s[n;\theta]\)</span> 恰好是噪声</h3>
 <p>这依赖定理 3.1 里一句容易被略过的话：</p>
 <blockquote>
@@ -1126,7 +1127,7 @@ f_0n+2\phi=2\alpha_n\]</span></p>
 </table>
 </div>
 <blockquote>
-<p>⚠️ <strong>那个 2
+<p><svg class="icon icon--inline" role="img" aria-label="Note"><use href="#i-alert"/></svg> <strong>那个 2
 是后面所有系数对得上的关键</strong>，漏了就全错。</p>
 </blockquote>
 <h3 id="三角恒等式两条都是积化和差的特例">8.3
@@ -1279,7 +1280,7 @@ class="math inline">\(g&#39;=2A\)</span>：</p>
 class="math inline">\(A\)</span></strong>（"the CRLB is expressed in
 terms of θ"）。必然如此，因为 Fisher 信息本来就是关于 θ 定义的。</p>
 </blockquote>
-<h3 id="代价非线性变换毁掉有效性">9.4 代价：非线性变换毁掉有效性 ⚠️</h3>
+<h3 id="代价非线性变换毁掉有效性">9.4 代价：非线性变换毁掉有效性</h3>
 <p><span class="math inline">\(\bar x\)</span> 对 <span
 class="math inline">\(A\)</span> 是有效估计量。那么估 <span
 class="math inline">\(A^2\)</span> 时直接代入，用 <span
@@ -1756,7 +1757,7 @@ p=-\frac{N}{2}\ln(2\pi\sigma^2)-\frac{1}{2\sigma^2}\sum_n(x[n]-s[n;\theta])^2\)<
                         · 第 7 章 MLE（渐近有效，大样本首选）
         ↓
 6. 若关心的是 α = g(θ)：套 (3.16) 乘 (∂g/∂θ)²
-   ⚠️ 非线性时注意无偏/有效性会丢失</code></pre>
+   注意：非线性时无偏/有效性会丢失</code></pre>
 <hr />
 <h2 id="与后续章节的连接">14. 与后续章节的连接</h2>
 <div class="table-scroll" tabindex="0">
@@ -1859,6 +1860,7 @@ class="math inline">\((g&#39;)^2\)</span>，但最优性不跟着搬家</strong>
     </div>
   </footer>
   <script src="/js/nav.js"></script>
+  <script src="/js/post.js"></script>
   <script src="/js/visitor-tracker.js"></script>
   <script src="/js/translator.js"></script>
 </body>
