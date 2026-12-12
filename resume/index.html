@@ -8,7 +8,7 @@
   <script src="/js/theme.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Resume | Chang Wang</title>
-  <meta name="description" content="Academic CV and resume of Chang Wang, PhD student in Electrical and Computer Engineering at UNLV.">
+  <meta name="description" content="Academic CV of Chang Wang, a PhD student in Electrical and Computer Engineering at UNLV researching EEG foundation models and fetal ECG.">
   <link rel="icon" type="image/svg+xml" href="/assets/svg/one-line.svg">
   <link rel="preload" href="/assets/fonts/geist/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/base.css">
@@ -87,14 +87,19 @@
   <main id="main-content" class="page-main" tabindex="-1">
     <div class="page-head">
       <h1 id="page-title">About &amp; CV</h1>
-      <p class="page-meta">PhD student &middot; UNLV ECE</p>
-      <p class="page-actions"><button class="link link-button" type="button" onclick="window.print()">Print or save as PDF</button></p>
+      <p class="page-meta">Chang Wang &middot; PhD student in Electrical and Computer Engineering, UNLV</p>
+      <p class="page-actions">
+        <a class="link" href="/resume/chang-wang-cv.pdf" download>Download CV (PDF)</a>
+        <button class="link link-button" type="button" onclick="window.print()">Print this page</button>
+      </p>
     </div>
 
     <section class="section resume-section">
 <h2>Contact</h2>
 <div class="resume-details">
-      <p>Phone: +1(725) 318 7360 | Email: changw11@unlv.nevada.edu</p>
+      <p><a href="tel:+17253187360">+1 (725) 318-7360</a></p>
+      <p><a href="mailto:changw11@unlv.nevada.edu">changw11@unlv.nevada.edu</a></p>
+      <p><a href="/">yokiyuzi.github.io</a></p>
     </div>
 </section>
 
@@ -125,11 +130,11 @@
 <h2>Project experience</h2>
 <div class="resume-details">
 
-      <h3>Self-Supervised Neural Signal Representation Learning <span class="meta">10/2025-Current</span></h3>
+      <h3>Large-Scale Pretraining for EEG Foundation Models <span class="meta">10/2025-Current</span></h3>
       <ul>
-        <li>Designed a hypergraph-guided self-supervised framework for motor-imagery EEG representation learning on BCICIV-2a using channel–frequency–time EEG tokens.</li>
-        <li>Developed semantic hyperedge masking and JEPA-style latent prediction to model interpretable spatial–spectral–temporal dependencies across sensorimotor regions, μ/β rhythms, and MI stages.</li>
-        <li>Built downstream MI classification and interpretability pipelines using edge-level probing, path contribution analysis, and counterfactual hyperedge ablation to validate learned EEG representations.</li>
+        <li>Built a preprocessing pipeline for approximately 3,000 hours of unlabeled EEG, resampling recordings to 250 Hz, detecting flat channels, and removing duplicates.</li>
+        <li>Designed FPR-JEPA, a six-expert Transformer combining masked latent prediction with fixed physiological targets, and pretrained it across multiple GPUs for 250 epochs.</li>
+        <li>Exceeded the balanced accuracy reported for NeurIPT by 4.94 percentage points on BCIC-IV-2a, 5.96 on Sleep-EDFx, and 3.73 on TUEV.</li>
       </ul>
 
       <h3>Fetal ECG Reconstruction &amp; Arrhythmia Detection <span class="meta">03/2025-09/2025</span></h3>
@@ -152,10 +157,10 @@
 <h2>Honors &amp; awards</h2>
 <div class="resume-details">
       <ul>
-        <li>Meritorious Winner Award of Mathematical Model Competition for American College Students (2024)</li>
+        <li>Graduate Differential Fees Scholarship, Howard R. Hughes College of Engineering (2026)</li>
         <li>ECE Differential Fees Travel Award (2025)</li>
         <li>Summer Research Scholarship (2025)</li>
-        <li>Graduate Differential Fees Scholarship, Howard R. Hughes College of Engineering (2026)</li>
+        <li>Meritorious Winner Award (1st place) of Mathematical Model Competition for American College Students (2024)</li>
       </ul>
     </div>
 </section>
@@ -163,17 +168,18 @@
     <section class="section resume-section">
 <h2>Publications</h2>
 <div class="resume-details">
-      <ul>
-        <li>[1] C. Wang, M. Zhu, and S. Zhai, “Graph-based spatiotemporal attention for clinically interpretable, high-fidelity fetal ECG reconstruction and arrhythmia detection,” <em>IEEE J. Biomed. Health Inform.</em>, submitted for publication.</li>
-        <li>[2] C. Wang, W. Zhang, B. Xu, A. Luo, J. Xu, S. Zhai, J. Wang, T. Peng, Z. Yu, R. Zhang, and Y. Zhang, “COGENT: Multiagent Large Language Models Communicate with Self-Coined Terms,” EMNLP 2026 May Submission, submitted for review.</li>
-        <li>[3] C. Wang, M. Zhu, S. Zhai, B. Dawn, and S. Latifi, “Graph-based spatio-temporal attention and multi-scale fusion for clinically interpretable, high-fidelity fetal ECG extraction,” in <em>Proc. 16th ACM Int. Conf. Bioinformatics, Computational Biology, and Health Informatics (BCB '25)</em>, Philadelphia, PA, USA, Oct. 11–15, 2025, pp. 45:1–45:6, doi: 10.1145/3765612.3767216.</li>
-        <li>[4] Y. Quan, C. Wang, S. Zhai, M. Fang, and Z. Liu, “Enhancing privacy in decentralized min-max optimization: A differentially private approach,” in <em>Proc. 26th Int. Symp. Theory, Algorithmic Foundations, and Protocol Design for Mobile Networks and Mobile Computing (MobiHoc '25)</em>, Houston, TX, USA, Oct. 27–30, 2025, pp. 371–380, doi: 10.1145/3704413.3764456.</li>
-        <li>[5] Y. Wang, Y. Chang, Q. Yang, C. Wang, and Y. Tian, “Comment on 'Enhanced radiation of nonlinear Thomson backscattering by a tightly focused Gaussian laser pulse and an external magnetic field' [EPL, 139 (2022) 14001],” <em>Europhys. Lett.</em>, vol. 141, no. 3, Art. no. 34001, 2023, doi: 10.1209/0295-5075/acb288.</li>
-        <li>[6] Y. Chang, Y. Wang, C. Wang, Y. Shen, and Y. Tian, “Influence of acceleration on relativistic nonlinear Thomson scattering in tightly focused linearly polarized laser pulses,” <em>Chin. Phys. B</em>, vol. 32, no. 6, Art. no. 063201, 2023, doi: 10.1088/1674-1056/ac89e6.</li>
-        <li>[7] Y. Chang, Z. Zeng, C. Wang, Z. Long, and Y. Tian, “Modulation of high-energy γ-rays by collision of an ultra-high-energy electron with a tightly focused circularly polarized laser pulse,” <em>Appl. Opt.</em>, vol. 61, no. 20, pp. 6038–6045, 2022, doi: 10.1364/AO.459665.</li>
-        <li>[8] Y. Chang, C. Wang, Y. Wang, Z. Long, Z. Zeng, and Y. Tian, “Collimation and monochromaticity of γ-rays generated by high-energy electron colliding with tightly focused circularly polarized laser with varied intensities,” <em>Laser Phys. Lett.</em>, vol. 19, no. 6, Art. no. 065301, 2022, doi: 10.1088/1612-202X/ac6614.</li>
-        <li>[9] Y. Chang, Y. Huang, C. Wang, and Y. Tian, “Comment on 'Even-order harmonic generation from nonlinear Thomson backscatter in a tightly focused Gaussian laser pulse' [Phys. Plasmas 29, 043102 (2022)],” <em>Phys. Plasmas</em>, vol. 29, no. 11, Art. no. 114703, 2022, doi: 10.1063/5.0118993.</li>
-      </ul>
+      <ol>
+        <li>C. Wang, B. Dawn, M. Zhu, and S. Zhai, “FHNet-SDE: Fixed-coordinate inter-lead relation dynamics for auditable fetal arrhythmia detection,” <em>IEEE BigData 2026, 9th Special Session on HealthCare Data</em>, accepted.</li>
+        <li>C. Wang, M. Zhu, and S. Zhai, “Graph-based spatiotemporal attention for clinically interpretable, high-fidelity fetal ECG reconstruction and arrhythmia detection,” <em>IEEE J. Biomed. Health Inform.</em>, submitted for publication.</li>
+        <li>C. Wang, W. Zhang, B. Xu, A. Luo, J. Xu, S. Zhai, J. Wang, T. Peng, Z. Yu, R. Zhang, and Y. Zhang, “COGENT: Multiagent Large Language Models Communicate with Self-Coined Terms,” <em>NAACL 2027</em>, October submission, under review.</li>
+        <li>C. Wang, M. Zhu, S. Zhai, B. Dawn, and S. Latifi, “Graph-based spatio-temporal attention and multi-scale fusion for clinically interpretable, high-fidelity fetal ECG extraction,” in <em>Proc. 16th ACM Int. Conf. Bioinformatics, Computational Biology, and Health Informatics (BCB '25)</em>, Philadelphia, PA, USA, Oct. 11–15, 2025, pp. 45:1–45:6, doi: <a href="https://doi.org/10.1145/3765612.3767216">10.1145/3765612.3767216</a>.</li>
+        <li>Y. Quan, C. Wang, S. Zhai, M. Fang, and Z. Liu, “Enhancing privacy in decentralized min-max optimization: A differentially private approach,” in <em>Proc. 26th Int. Symp. Theory, Algorithmic Foundations, and Protocol Design for Mobile Networks and Mobile Computing (MobiHoc '25)</em>, Houston, TX, USA, Oct. 27–30, 2025, pp. 371–380, doi: <a href="https://doi.org/10.1145/3704413.3764456">10.1145/3704413.3764456</a>.</li>
+        <li>Y. Wang, Y. Chang, Q. Yang, C. Wang, and Y. Tian, “Comment on 'Enhanced radiation of nonlinear Thomson backscattering by a tightly focused Gaussian laser pulse and an external magnetic field' [EPL, 139 (2022) 14001],” <em>Europhys. Lett.</em>, vol. 141, no. 3, Art. no. 34001, 2023, doi: <a href="https://doi.org/10.1209/0295-5075/acb288">10.1209/0295-5075/acb288</a>.</li>
+        <li>Y. Chang, Y. Wang, C. Wang, Y. Shen, and Y. Tian, “Influence of acceleration on relativistic nonlinear Thomson scattering in tightly focused linearly polarized laser pulses,” <em>Chin. Phys. B</em>, vol. 32, no. 6, Art. no. 063201, 2023, doi: <a href="https://doi.org/10.1088/1674-1056/ac89e6">10.1088/1674-1056/ac89e6</a>.</li>
+        <li>Y. Chang, Z. Zeng, C. Wang, Z. Long, and Y. Tian, “Modulation of high-energy γ-rays by collision of an ultra-high-energy electron with a tightly focused circularly polarized laser pulse,” <em>Appl. Opt.</em>, vol. 61, no. 20, pp. 6038–6045, 2022, doi: <a href="https://doi.org/10.1364/AO.459665">10.1364/AO.459665</a>.</li>
+        <li>Y. Chang, C. Wang, Y. Wang, Z. Long, Z. Zeng, and Y. Tian, “Collimation and monochromaticity of γ-rays generated by high-energy electron colliding with tightly focused circularly polarized laser with varied intensities,” <em>Laser Phys. Lett.</em>, vol. 19, no. 6, Art. no. 065301, 2022, doi: <a href="https://doi.org/10.1088/1612-202X/ac6614">10.1088/1612-202X/ac6614</a>.</li>
+        <li>Y. Chang, Y. Huang, C. Wang, and Y. Tian, “Comment on 'Even-order harmonic generation from nonlinear Thomson backscatter in a tightly focused Gaussian laser pulse' [Phys. Plasmas 29, 043102 (2022)],” <em>Phys. Plasmas</em>, vol. 29, no. 11, Art. no. 114703, 2022, doi: <a href="https://doi.org/10.1063/5.0118993">10.1063/5.0118993</a>.</li>
+      </ol>
     </div>
 </section>
 
@@ -182,7 +188,7 @@
 <div class="resume-details">
       <ul>
         <li>Invited Talk, 12th Annual Meeting of the International Academy of Cardiovascular Sciences - North American Section (IACS-NAS), 2025</li>
-        <li>Peer Reviewer, IEEE JBHI, IEEE TBME, and Frontiers in Biomedical Engineering, 2025</li>
+        <li>Peer Reviewer, IEEE Journal of Biomedical and Health Informatics (JBHI), IEEE Transactions on Biomedical Engineering (TBME), and Frontiers in Biomedical Engineering, 2025</li>
         <li>Membership, ACM and IEEE</li>
       </ul>
     </div>

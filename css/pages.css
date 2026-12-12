@@ -366,7 +366,7 @@ pre code { padding: 0; background: none; font-size: inherit; }
 .resume-details h3 { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; margin-top: 16px; color: var(--ink); font: 500 16px/24px var(--font); }
 .resume-details h3:first-child { margin-top: 0; }
 .resume-details .meta { color: var(--ink-2); font: var(--meta); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.resume-details ul { display: grid; gap: 8px; }
+.resume-details :is(ul, ol) { display: grid; gap: 8px; }
 .resume-details li { margin: 0; }
 @media (min-width: 768px) {
   .resume-section { grid-template-columns: 200px minmax(0, 1fr); gap: 48px; }
@@ -565,7 +565,9 @@ pre code { padding: 0; background: none; font-size: inherit; }
   .page-main { max-width: none; padding: 0; }
   .site-footer, .page-actions, .post-tools, .pdf-download, .link-button { display: none !important; }
   .page-head { margin-bottom: 24px; }
-  .resume-section { grid-template-columns: 130px minmax(0, 1fr); gap: 24px; padding-block: 12px; break-inside: avoid; }
+  .resume-section { grid-template-columns: 130px minmax(0, 1fr); gap: 24px; padding-block: 12px; }
+  .resume-details h3 { break-after: avoid; }
+  .resume-details li { break-inside: avoid; }
   .resume-details :is(p, li) { font-size: 10pt; line-height: 1.5; }
   .post-body :is(.table-scroll, .katex-display, pre) { overflow: visible; }
   .post-body :is(figure, tr) { break-inside: avoid; }
