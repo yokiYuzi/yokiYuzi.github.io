@@ -415,6 +415,26 @@ pre code { padding: 0; background: none; font-size: inherit; }
   .essay-section { margin-top: 72px; }
 }
 
+.zoo-album { --measure: 920px; }
+.zoo-album .essay-heading { margin-bottom: 0; }
+.zoo-album .essay-heading .essay-back { margin-bottom: 12px; }
+.zoo-album .essay-heading + .essay-section { margin-top: 24px; }
+.zoo-album .essay-toc { column-gap: 16px; }
+.zoo-album .essay-section { margin-top: 56px; }
+.zoo-album .essay-gallery + .essay-gallery { margin-top: 36px; }
+.zoo-album .essay-photo:only-child { grid-column: 1 / -1; }
+.zoo-album figcaption { max-width: 48em; line-height: 1.7; }
+.zoo-album figcaption strong { color: var(--ink); font: 600 16px/28px var(--font); }
+.zoo-album figcaption small { display: block; font: var(--meta); }
+.zoo-album figcaption p { margin-top: 8px; }
+.zoo-album a.field-guide { display: inline-block; color: var(--accent); }
+.zoo-album a.field-guide:hover { text-decoration: underline; }
+@media (min-width: 640px) {
+  /* Match the image heights without cropping differently proportioned pairs. */
+  .zoo-duck-pair { grid-template-columns: 2fr 3.29fr; }
+  .zoo-lemur-pair { grid-template-columns: 1.24fr 1.5fr; }
+}
+
 .live-photo-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
 .live-photo-gallery > .column-empty { grid-column: 1 / -1; }
 .live-photo { align-self: start; min-width: 0; margin: 0; }
