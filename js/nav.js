@@ -28,20 +28,37 @@
   var nav = document.querySelector('[data-nav]');
   if (!nav) return;
 
-  /* ------------------------------------------------ posts, loaded once and shared with home.js */
-  var postsPromise = null;
-  function loadPosts() {
-    if (postsPromise) return postsPromise;
-    var inline = document.getElementById('blog-index');
-    if (inline) {
-      try { postsPromise = Promise.resolve(JSON.parse(inline.textContent)); return postsPromise; } catch (_) { /* fall back to the network */ }
-    }
-    postsPromise = window.fetch
-      ? fetch('/blog/posts.json').then(function (r) { if (!r.ok) throw new Error('posts ' + r.status); return r.json(); })
-      : Promise.reject(new Error('no fetch'));
-    return postsPromise;
+  /* ------------------------------------------------ shared article catalogs */
+  async function loadPosts(section = 'blog') {
+    const response = await fetch('/' + section + '/posts.json', { cache: 'no-store' });
+    if (!response.ok) throw new Error('Catalog unavailable');
+    const posts = await response.json();
+    if (!Array.isArray(posts)) throw new Error('Invalid catalog');
+    return posts;
   }
-  window.siteData = { posts: loadPosts };
+
+  // Returning with Back can restore the entire page without rerunning its scripts.
+  function onPosts(section, render, failed) {
+    let latest = 0;
+    async function refresh() {
+      const request = ++latest;
+      try {
+        const posts = await loadPosts(section);
+        if (request === latest) render(posts);
+      } catch (error) {
+        if (request === latest && failed) failed(error);
+      }
+    }
+    refresh();
+    window.addEventListener('pageshow', event => { if (event.persisted) refresh(); });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+  }
+
+  function postURL(post) {
+    const version = Date.parse(post.updatedAt);
+    return Number.isFinite(version) ? post.path + '?v=' + version : post.path;
+  }
+  window.siteData = { posts: loadPosts, onPosts, postURL };
 
   function groupPosts(posts) {
     var byName = Object.create(null), groups = [];
@@ -79,8 +96,13 @@
   var aimDebug = /[?&]triangle\b/.test(location.search) ? makeAimDebug() : null;
 
   function build(groups) {
-    if (built || !flyout || !groups.length) return;
-    built = true;
+    const subject = tabs[active]?.textContent;
+    flyout.replaceChildren();
+    tabs = [];
+    panels = [];
+    active = -1;
+    built = groups.length > 0;
+    if (!built) return;
     var list = document.createElement('div');
     list.className = 'flyout-tabs';
     list.setAttribute('role', 'tablist');
@@ -114,7 +136,7 @@
         var li = document.createElement('li');
         var a = document.createElement('a');
         a.className = 'flyout-post';
-        a.href = p.path;
+        a.href = postURL(p);
         a.title = p.title || '';
         a.textContent = shortTitle(p.title || 'Untitled');
         li.appendChild(a);
@@ -129,11 +151,17 @@
       flyout.appendChild(panel);
       panels.push(panel);
     });
-    activate(0);
+    activate(Math.max(0, groups.findIndex(group => group.name === subject)));
   }
 
-  function ready() {
-    return loadPosts().then(function (posts) { build(groupPosts(posts)); return built; }, function () { return false; });
+  let menuRequest = 0;
+  async function ready() {
+    const request = ++menuRequest;
+    try {
+      const posts = await loadPosts();
+      if (request === menuRequest) build(groupPosts(posts));
+    } catch { /* Keep the previous menu when offline. */ }
+    return request === menuRequest && built;
   }
 
   function activate(i) {
@@ -168,6 +196,7 @@
   }
 
   function close(returnFocus) {
+    menuRequest++;
     clearTimeout(openTimer);
     clearTimeout(closeTimer);
     clearTimeout(switchTimer);
@@ -301,11 +330,9 @@
     if (scrim) scrim.addEventListener('click', function () { close(false); });
     window.addEventListener('scroll', function () { if (isOpen && !hovering) close(false); }, { passive: true });
 
-    // Warm the data on pointer devices so the first hover opens without waiting on the network.
-    if (hoverQuery.matches) {
-      var warm = function () { ready(); };
-      if (window.requestIdleCallback) requestIdleCallback(warm, { timeout: 2000 }); else setTimeout(warm, 600);
-    }
+    window.addEventListener('pageshow', function (event) {
+      if (event.persisted) { hovering = false; close(false); }
+    });
   }
 
   /* ------------------------------------------------ small-screen sheet */

@@ -35,7 +35,7 @@
     if (post.path.indexOf('/column/') === 0) li.lang = 'zh-CN';
     var a = document.createElement('a');
     a.className = 'row row--dated';
-    a.href = post.path;
+    a.href = window.siteData.postURL(post);
     var time = document.createElement('time');
     time.dateTime = post.date || '';
     time.textContent = (post.date || '').replace(/-/g, '.');
@@ -80,14 +80,8 @@
     if (!same) list.replaceChildren.apply(list, rows);
   }
 
-  if (window.siteData) {
-    window.siteData.posts().then(function (posts) { latest('blog', posts); })
-      .catch(function () { /* the published rows remain */ });
-  }
-  if (window.fetch) {
-    fetch('/column/posts.json').then(function (response) {
-      if (response.ok) return response.json();
-    }).then(function (posts) { latest('column', posts); })
-      .catch(function () { /* the published rows remain */ });
-  }
+  if (!window.siteData?.onPosts) return;
+  ['blog', 'column'].forEach(function (section) {
+    window.siteData.onPosts(section, posts => latest(section, posts));
+  });
 })();

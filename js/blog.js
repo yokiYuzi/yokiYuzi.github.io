@@ -4,7 +4,7 @@
   const notebook = document.getElementById('category-list');
   const archive = document.getElementById('arc-container');
   const catalog = notebook || archive;
-  if (!catalog) return;
+  if (!catalog || !window.siteData?.onPosts) return;
 
   const NS = 'http://www.w3.org/2000/svg';
 
@@ -49,7 +49,7 @@
     const item = document.createElement('li');
     const live = post.path && post.path !== '#';
     const link = element(live ? 'a' : 'div', 'row row--dated' + (live ? '' : ' row--soon'));
-    if (live) link.href = post.path;
+    if (live) link.href = window.siteData.postURL(post);
     const time = element('time', '', (post.date || (live ? '' : 'Coming soon')).replace(/-/g, '.'));
     if (post.date) time.dateTime = post.date;
     link.append(time, element('span', 'row-title', post.title || 'Untitled'));
@@ -77,36 +77,30 @@
     status.hidden = false;
     status.textContent = 'Loading the notebook…';
   }
-  fetch('/blog/posts.json')
-    .then(function (response) {
-      if (!response.ok) throw new Error('Catalog unavailable');
-      return response.json();
-    })
-    .then(function (posts) {
-      const content = document.createDocumentFragment();
-      const entries = notebook ? posts : posts.filter(function (post) {
-        return post.path && post.path !== '#';
-      }).sort(newestFirst);
-      if (!entries.length) content.append(element('p', 'catalog-status', 'No notes have been published yet.'));
+  window.siteData.onPosts('blog', function (posts) {
+    const content = document.createDocumentFragment();
+    const entries = notebook ? posts : posts.filter(function (post) {
+      return post.path && post.path !== '#';
+    }).sort(newestFirst);
+    if (!entries.length) content.append(element('p', 'catalog-status', 'No notes have been published yet.'));
 
-      if (notebook) {
-        // Keep the order in the catalog while ordering each subject's notes by date.
-        let index = 0;
-        groupPosts(entries, subjectName).forEach(function (notes, name) {
-          content.append(section('cat-' + index, name, notes.sort(newestFirst)));
-          index += 1;
-        });
-      } else {
-        groupPosts(entries, function (post) { return (post.date || '').slice(0, 4) || 'Undated'; })
-          .forEach(function (notes, year) { content.append(section('year-' + year, year, notes)); });
-      }
-      catalog.replaceChildren(content);
-      const counter = document.getElementById(notebook ? 'blog-count' : 'archive-count');
-      // Count only published notes, so Blog and Archive agree.
-      const published = entries.filter(function (post) { return post.path && post.path !== '#'; });
-      if (counter) counter.querySelector('.num').textContent = String(published.length);
-    })
-    .catch(function () {
-      if (status) status.textContent = 'The notebook could not be loaded.';
-    });
+    if (notebook) {
+      // Keep the order in the catalog while ordering each subject's notes by date.
+      let index = 0;
+      groupPosts(entries, subjectName).forEach(function (notes, name) {
+        content.append(section('cat-' + index, name, notes.sort(newestFirst)));
+        index += 1;
+      });
+    } else {
+      groupPosts(entries, function (post) { return (post.date || '').slice(0, 4) || 'Undated'; })
+        .forEach(function (notes, year) { content.append(section('year-' + year, year, notes)); });
+    }
+    catalog.replaceChildren(content);
+    const counter = document.getElementById(notebook ? 'blog-count' : 'archive-count');
+    // Count only published notes, so Blog and Archive agree.
+    const published = entries.filter(function (post) { return post.path && post.path !== '#'; });
+    if (counter) counter.querySelector('.num').textContent = String(published.length);
+  }, function () {
+    if (status) status.textContent = 'The notebook could not be loaded.';
+  });
 })();

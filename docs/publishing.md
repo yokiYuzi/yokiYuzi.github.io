@@ -169,6 +169,8 @@ firebase deploy --only functions:api --project "$PROJECT_ID"
 
 - 在文章页点 Edit，或在 Posts 找到文章。新建文章默认采用 Vditor 即时渲染。工具栏可切到所见即所得、Markdown 源码和分屏。用 `$x^2$` 与 `$$...$$` 输入数学公式，Preview 使用与发布相同的渲染器。新文中的原始 HTML 按文字显示。
 - 点击标题下的日期和分类行设置栏目、语言、分类、摘要、网址、日期和留言开关。日期用于文章展示和排序，按 Publish 即提交。网址发布后固定，已删除文章的网址也不能重新使用。
+- 提交后 GitHub Pages 会重新构建网站，通常需要几分钟。编辑器核对线上目录和正文的更新时间后才显示 Published。离开编辑器后，可以到 Posts 查看。Awaiting deployment 表示公开目录尚未更新，等 Open 出现后即可查看，期间无需重复提交。若长时间没有变化，检查 [部署记录](https://github.com/yokiYuzi/yokiYuzi.github.io/actions)。本地预览只显示 Local preview updated。
+- 旧专栏的小节标题改名后，原本同名的纯文字目录项会跟随更新。单独撰写的简称和带格式的目录项保持原样。
 - 支持拖放、剪贴板和文件选择器。可上传 JPEG、PNG、WebP、GIF、PDF 与 DOCX，每个文件最多 7 MiB，一次发布最多 15 MiB 新附件。待发布文件保存在私有草稿区，只有文中引用的文件会提交到仓库。
 - 停止输入约 1.2 秒自动保存，也可用 Command/Ctrl + S。出现 Saved 再关页。在 Posts → More → History 中选择旧版本，预览后再发布可创建恢复提交。旧文编辑器支持按节修改文字或 HTML，原有锚点、样式和图集受到保护。
 - Withdraw 把文章移到 Withdrawn，Republish 可以恢复。删除源文件前需再次输入文章 ID。与 Word 原件同步的三篇报告支持撤回和勘误。

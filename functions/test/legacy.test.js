@@ -64,6 +64,45 @@ test('only selected ranges change and metadata is escaped for its output context
   assert.equal(JSON.parse(json).headline, title);
 });
 
+const essay = `<article>
+  <div class="essay-heading"><nav class="essay-toc" aria-label="图集目录">
+    <a class="highlight" href="#wings"> 翅膀 &#38; 长腿 </a>
+    <a href="#wings"><em>翅膀 &amp; 长腿</em></a>
+    <a href="#cormorant">鸬鹚图</a>
+    <a href="#live-title">动态瞬间</a>
+    <a href="#other">动态瞬间</a>
+  </nav></div>
+  <section id="wings" aria-labelledby="birds-title">
+    <div class="essay-section-heading"><h2 id="birds-title">翅膀 &amp; <i>长腿</i></h2></div>
+    <p>正文</p>
+  </section>
+  <section id="cormorant" aria-labelledby="painting"><h2 id="painting">想起徐悲鸿的《鸬鹚图》</h2></section>
+  <h3 id="live-title">动态瞬间</h3>
+  <nav><a href="#live-title">动态瞬间</a></nav>
+</article>`;
+
+test('essay contents follow renamed headings by section label or direct ID and keep custom links', () => {
+  const edits = readLegacy(essay).map(({ id, html }) => ({ id, html: html
+    .replace('翅膀 &amp; <i>长腿</i>', '羽翅 &amp; <i>&lt;飞鸟&gt;</i>')
+    .replace('想起徐悲鸿的', '再看徐悲鸿的')
+    .replace('动态瞬间', '湖畔光景') }));
+  const expected = essay
+    .replace(' 翅膀 &#38; 长腿 ', ' 羽翅 &amp; &lt;飞鸟&gt; ')
+    .replace('翅膀 &amp; <i>长腿</i>', '羽翅 &amp; <i>&lt;飞鸟&gt;</i>')
+    .replace('想起徐悲鸿的', '再看徐悲鸿的')
+    .replace('href="#live-title">动态瞬间', 'href="#live-title">湖畔光景')
+    .replace('id="live-title">动态瞬间', 'id="live-title">湖畔光景');
+  assert.equal(applyLegacy(essay, { blocks: edits }), expected);
+});
+
+test('prose and formatting edits leave essay contents byte-for-byte intact', () => {
+  const edits = readLegacy(essay).map(({ id, html }) => ({ id, html: html
+    .replace('正文', '新正文')
+    .replace('<i>长腿</i>', '<strong>长腿</strong>') }));
+  assert.equal(applyLegacy(essay, { blocks: edits }),
+    essay.replace('正文', '新正文').replace('<i>长腿</i>', '<strong>长腿</strong>'));
+});
+
 test('blocks reject invalid markup, links, repeated identifiers and protected structure changes', () => {
   const [first, second] = readLegacy(fixture);
   const edit = (html, id = first.id) => applyLegacy(fixture, { blocks:[{ id, html }] });

@@ -1,4 +1,4 @@
-import {api,byId as $,start,status,link,deployment} from './studio.js';
+import {api,byId as $,start,status,link,deployment,preview} from './studio.js';
 
 const query = new URLSearchParams(location.search);
 const fields = ['title','section','slug','category','summary','date','lang'];
@@ -203,24 +203,31 @@ function options(publish) {
       $('options').close();
       $('workspace').inert = true;
       dirty = false;
-      status('Submitted. Waiting for deployment…');
       history.replaceState(null,'','/write/?id='+id);
       await deployment(submitted.sha,async result => {
         if (result === 'published') {
-          status(submitted.hidden ? 'Saved as withdrawn.' : 'Published.');
-          $('status').append(' ',link(submitted.hidden?'Manage posts':'View article',submitted.hidden?'/admin/':submitted.path),
+          status(submitted.hidden ? 'Saved as withdrawn.' : preview ? 'Local preview updated.' : 'Published.');
+          const url = window.siteData?.postURL?.(submitted) || submitted.path+'?v='+submitted.sha;
+          $('status').append(' ',link(submitted.hidden?'Manage posts':'View article',submitted.hidden?'/admin/':url),
             ' · ',link('Edit again','/write/?id='+id));
           await api('drafts/delete',{key,version}).catch(() => {});
         } else {
-          status(result === 'failed' ? 'Deployment failed. Your draft is saved.' : 'Deployment is still running.',true);
+          status(result === 'failed' ? 'Deployment failed. Your draft is saved.' :
+            'Submitted. The live version could not be confirmed. Your draft is saved.',true);
           $('status').append(' ',link('Check deployment','https://github.com/yokiYuzi/yokiYuzi.github.io/actions'),
             ' · ',link('Reopen source','/write/?id='+id));
         }
-      });
+      },submitted);
     } catch (error) {
       if (submitted) status('Submitted. Could not verify deployment. Check GitHub Actions.',true);
       else {
         $('form-error').textContent = error.message;
+        if (error.status === 409) {
+          const posts = link('Review posts in a new tab','/admin/#posts');
+          posts.target = '_blank';
+          posts.rel = 'noopener';
+          $('form-error').append(' ',posts);
+        }
         publishing = false;
         $('confirm').disabled = $('close').disabled = false;
         $('confirm').textContent = 'Try again';
@@ -326,7 +333,7 @@ start(async user => {
   $('saved').textContent = state.id ? 'Editing article' : version ? 'Draft' : 'New draft';
   if (dirty) changed();
   if (state.hidden) notice('This post is withdrawn. Publishing edits keeps it off the site until you republish it in Posts.');
-  fetch('/blog/posts.json').then(response => response.json()).then(rows => {
+  fetch('/blog/posts.json',{cache:'no-store'}).then(response => response.json()).then(rows => {
     for (const text of new Set(rows.map(row => row.category).filter(Boolean))) $('subjects').append(new Option(text,text));
   }).catch(() => {});
 });

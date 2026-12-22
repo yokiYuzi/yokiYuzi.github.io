@@ -193,5 +193,6 @@ export async function posts(repo, store, action, body) {
     else changes[p.meta] = json(meta);
   }
   const sha = await repo.commit(ref,changes,action+' '+id);
-  return {sha, path:p.path,hidden:!!meta.hidden};
+  return {sha, path:p.path, hidden:action === 'delete' || !!meta.hidden,
+    ...(action !== 'delete' && {updatedAt:meta.updatedAt})};
 }

@@ -63,8 +63,9 @@ try {
     await page.fill('#category','Signal processing');
     await makeShot('options');
     await click('#confirm');
-    await is('#status','Published.');
-    await page.goto(path);
+    await is('#status','Local preview updated.');
+    await page.getByRole('link',{name:'View article'}).click();
+    assert.match(page.url(),/\?v=\d+$/);
     await is('main h1',title);
     await shown('article .katex');
     await shown('#comments #gb-msg');
@@ -79,25 +80,33 @@ try {
     await click('#publish');
     await click('#allow');
     await click('#confirm');
-    await is('#status','Published.');
+    await is('#status','Local preview updated.');
     await page.goto(path);
     await is('main h1','II');
     assert.equal(await page.locator('#comments').count(),0);
+    // A repository item can be visible in Posts before Pages has updated its catalog.
+    await page.route('**/blog/posts.json',route => route.fulfill({json:[]}));
+    await page.goto('/admin/');
+    await is('#publication-'+id,'Awaiting deployment');
+    assert.equal(await page.locator('#open-'+id).evaluate(link => link.hidden),true);
+    await page.unroute('**/blog/posts.json');
     await page.goto('/admin/');
     await page.locator('#search').fill(slug);
     const more = () => page.locator('.studio-row').filter({hasText:slug}).getByRole('button',{name:'More',exact:true}).first().click();
     await more();
+    await shown('#open-'+id);
+    assert.match(await page.locator('#open-'+id).getAttribute('href'),/\?v=\d+$/);
     await page.getByRole('button',{name:'History'}).first().click();
     await shown('.versions a:first-child');
     assert.equal(await page.locator('.versions a').count(),2);
     page.on('dialog',d => d.accept(d.type()==='prompt'?id:undefined));
     await page.getByRole('button',{name:'Withdraw',exact:true}).first().click();
-    await is('#status','Site updated');
+    await is('#status','Local preview updated.');
     assert.equal((await fetch(base+path)).status,404);
     await click('a[href="#withdrawn"]');
     await more();
     await page.getByRole('button',{name:'Republish'}).first().click();
-    await is('#status','Site updated');
+    await is('#status','Local preview updated.');
     assert.equal((await fetch(base+path)).status,200);
 
     await page.setViewportSize({width:390,height:844});
@@ -118,7 +127,7 @@ try {
     await click('#preview');
     await click('#publish');
     await click('#confirm');
-    await is('#status','Published.');
+    await is('#status','Local preview updated.');
     await page.goto('/blog/posts/ecg762-hw12/');
     await is('.report-errata','A separate correction');
     await shown('.report-errata .katex');
@@ -128,7 +137,7 @@ try {
     await page.fill('#title','Test a protected layout');
     await click('#publish');
     await click('#confirm');
-    await is('#status','Published.');
+    await is('#status','Local preview updated.');
     await page.goto('/blog/posts/ecg783-midterm1/');
     await is('main h1','Test a protected layout');
     await is('main article','Revised paragraph');

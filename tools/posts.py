@@ -132,6 +132,9 @@ def with_comments(source: str, post: dict) -> str:
     head, sep, body = source.partition('</head>')
     head = head.replace('renderMathInElement(document.body,',
                         "renderMathInElement(document.querySelector('main > article'),")
+    # The editor verifies this timestamp against both the commit receipt and the public catalog.
+    if post.get('updatedAt'):
+        head += f'  <meta property="article:modified_time" content="{escape(post["updatedAt"])}">\n'
     if not post['commentsEnabled']:
         return head + sep + body
     mount = f'<section id="comments" data-article-id="{post["id"]}"></section>'

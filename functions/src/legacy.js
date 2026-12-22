@@ -24,7 +24,7 @@ const tags = new Set(('p h2 h3 h4 h5 h6 div span em strong b i small mark sup su
   'code pre blockquote ul ol li br hr a img table caption colgroup col thead tbody tfoot tr th td').split(' '));
 const voids = new Set(['br', 'hr', 'img', 'col']);
 const fixed = new Set(['id', 'class', 'style', 'role', 'aria-labelledby', 'aria-hidden', 'tabindex']);
-const skip = new Set(['post-header', 'essay-heading', 'essay-end', 'essay-back', 'pdf-download',
+const skip = new Set(['post-header', 'essay-heading', 'essay-toc', 'essay-end', 'essay-back', 'pdf-download',
   'essay-downloads', 'live-photo-gallery', 'toc', 'toc-box', 'post-figure', 'fig-grid', 'info-table',
   'prob-badge', 'algo-badge', 'case-badge', 'problem-badge']);
 
@@ -58,6 +58,7 @@ function checkElement(node) {
 
 function validateFragment(source) {
   const signature = [];
+  const headings = new Map();
   const tree = parseFragment(source, {
     sourceCodeLocationInfo: true,
     onParseError: error => {
@@ -91,13 +92,16 @@ function validateFragment(source) {
         if (node.tagName === 'pre') cursor += source.slice(cursor).match(/^\r?\n/)?.[0].length ?? 0;
         for (const child of node.childNodes) visit(child, depth + 1);
         check(cursor === loc.endTag.startOffset, 'Unexpected HTML inside an article element.');
+        if (/^h[2-6]$/.test(node.tagName) && attr(node, 'id')) {
+          headings.set(attr(node, 'id'), text(node).trim());
+        }
       }
     }
     cursor = loc.endOffset;
   }
   for (const node of tree.childNodes) visit(node, 0);
   check(cursor === source.length, 'Unexpected HTML outside the edited section.');
-  return JSON.stringify(signature);
+  return { signature: JSON.stringify(signature), headings };
 }
 
 function editable(node) {
@@ -224,11 +228,39 @@ function metadata(html, doc, article, values, replace) {
   }
 }
 
+// An essay link may point to the heading itself or to a section labelled by it.
+// Only plain labels that mirrored the old heading should follow a rename.
+function syncEssayToc(html, article, renamed, replace) {
+  if (!renamed.size) return;
+  const sections = new Map();
+  const links = new Set();
+  for (const node of walk(article)) {
+    if (node.tagName === 'section' && attr(node, 'id')) {
+      sections.set(attr(node, 'id'), attr(node, 'aria-labelledby')?.trim());
+    }
+    if (has(node, 'essay-toc')) {
+      for (const link of walk(node)) if (link.tagName === 'a') links.add(link);
+    }
+  }
+  for (const link of links) {
+    const href = attr(link, 'href');
+    if (!href?.startsWith('#') || !link.sourceCodeLocation?.endTag ||
+        link.childNodes.length !== 1 || link.childNodes[0].nodeName !== '#text') continue;
+    const id = href.slice(1);
+    const change = renamed.get(sections.get(id) ?? id);
+    if (!change || text(link).trim() !== change.before) continue;
+    const range = inner(link);
+    const source = html.slice(...range);
+    replace(range, source.replace(source.trim(), () => escape(change.after)));
+  }
+}
+
 export function applyLegacy(html, { title, summary, date, blocks = [] }) {
   const original = inspect(html);
   const remaining = new Map(original.blocks.map(b => [b.id, b]));
   check(Array.isArray(blocks) && blocks.length <= remaining.size, 'Invalid number of edited sections.');
   const patches = [];
+  const renamed = new Map();
   const replace = ([start, end], content) => patches.push({ start, end, content });
   metadata(html, original.doc, original.article, { title, summary, date }, replace);
   for (const edit of blocks) {
@@ -237,8 +269,14 @@ export function applyLegacy(html, { title, summary, date, blocks = [] }) {
     remaining.delete(block.id);
     if (edit.html === block.html) continue;
     check(edit.html.length <= 100000, 'Section is too long.');
-    check(validateFragment(edit.html) === validateFragment(block.html),
+    const edited = validateFragment(edit.html);
+    const previous = validateFragment(block.html);
+    check(edited.signature === previous.signature,
       'Keep the original styles, classes and anchor IDs in this section.');
+    for (const [id, after] of edited.headings) {
+      const before = previous.headings.get(id);
+      if (before && after && before !== after) renamed.set(id, { before, after });
+    }
     let content = edit.html;
     if (block.id === 'errata') {
       content = content.trim() ? '<section class="report-errata"><h2>Corrections</h2><div class="report-errata-body">' +
@@ -246,6 +284,7 @@ export function applyLegacy(html, { title, summary, date, blocks = [] }) {
     }
     replace([block.start, block.end], content);
   }
+  syncEssayToc(html, original.article, renamed, replace);
 
   let limit = html.length;
   for (const { start, end, content } of patches.sort((a, b) => b.start - a.start)) {

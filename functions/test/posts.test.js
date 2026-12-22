@@ -118,6 +118,8 @@ test('only referenced attachments from the current draft enter the same commit a
   assert.equal(changes[url.slice(1)].toString('base64'), png);
   assert.equal(changes['content/blog/notes/index.md'].toString(), markdown);
   const meta = JSON.parse(changes['content/blog/notes/metadata.json']);
+  assert.ok(published.updatedAt);
+  assert.equal(published.updatedAt, meta.updatedAt);
   assert.equal(meta.lang, 'zh-CN');
   assert.equal(meta.commentsEnabled, true);
   assert.equal((await run('posts/status', { sha: published.sha })).status, 'published');
@@ -173,15 +175,17 @@ test('legacy updates preserve the page shell and keep Word report corrections se
   const block = old.blocks[0];
   await assert.rejects(run('posts/publish', { ...old, blocks: [{ ...block, html: '<p>Lost anchor</p>' }] }), { status: 400 });
   const html = block.html.replace('Original text', 'Revised text');
-  await run('posts/publish', { ...old, blocks: [{ id: block.id, html }] });
+  const result = await run('posts/publish', { ...old, blocks: [{ id: block.id, html }] });
+  assert.ok(result.updatedAt);
+  assert.equal(result.updatedAt, JSON.parse(snapshot()['blog/posts.json'])[0].updatedAt);
   assert.equal(snapshot()[oldPath].toString(), original.replace('Original text', 'Revised text'));
   const id = 'blog-ecg762-hw12';
   const homework = await run('posts/get', { id });
   assert.deepEqual(homework.blocks.map(block => block.id), ['errata']);
   await run('posts/publish', { ...homework, blocks: [{ id: 'errata', html: '<p>Correction</p>' }] });
-  const result = snapshot()[reportPath].toString();
-  assert.ok(result.includes(report));
-  assert.ok(result.indexOf('Correction') > result.indexOf(report) + report.length);
+  const corrected = snapshot()[reportPath].toString();
+  assert.ok(corrected.includes(report));
+  assert.ok(corrected.indexOf('Correction') > corrected.indexOf(report) + report.length);
   await assert.rejects(run('posts/delete', { id, ref: head(), confirm: id }), { status: 400 });
 });
 

@@ -1,9 +1,35 @@
-import {api,byId,node,action,link,status,start,deployment} from './studio.js';
+import {api,byId,node,action,link,status,start,deployment,preview} from './studio.js';
+import {matchesCatalog} from './publication.js';
 
 const results = byId('results');
 const search = byId('search');
 const tabs = [...byId('tabs').children];
 let tab, items, ref, run = 0, offset = 0, more, owner;
+const publication = new Map();
+
+// Posts comes from Git immediately. The public catalogs change only after Pages deploys.
+async function trackCatalog(section, expected, attempts=45) {
+  if (expected !== run) return;
+  const posts = items.filter(item => item.updatedAt && item.path.startsWith('/'+section+'/'));
+  if (!posts.length) return;
+  let catalog;
+  try { catalog = await window.siteData.posts(section); }
+  catch { /* Keep editing available when the public catalog is unreachable. */ }
+  if (expected !== run) return;
+  let pending = false;
+  for (const post of posts) {
+    const ready = matchesCatalog(post,catalog);
+    pending ||= !ready;
+    const label = ready ? '' : !catalog ? ' · Unable to check site' :
+      attempts > 1 ? ' · Awaiting deployment' : ' · Check GitHub Actions';
+    publication.set(post.id,label);
+    const marker = byId('publication-'+post.id);
+    if (marker) marker.textContent = label;
+    const open = byId('open-'+post.id);
+    if (open) open.hidden = !ready;
+  }
+  if (pending && attempts > 1) setTimeout(() => trackCatalog(section,expected,attempts-1),10000);
+}
 
 function row(title,description,buttons) {
   const item = node('div','','studio-row');
@@ -35,12 +61,24 @@ function render(item) {
     return row(item.message,[item.name,date(item.ts),item.articleId].filter(Boolean).join(' · '),buttons);
   }
   const edit = '/write/?id='+item.id;
-  const main = row(item.title,[item.date,item.category || 'Column'].join(' · '),[
+  const section = item.id.startsWith('column-') ? 'Column' : 'Blog';
+  const main = row(item.title,[item.date,item.category || section].join(' · '),[
     link('Edit',edit),action('More',() => {extra.hidden = !extra.hidden;})
   ]);
   const extra = node('div','','studio-more');
   extra.hidden = true;
-  if (!item.hidden) extra.append(link('Open',item.path));
+  if (!item.hidden) {
+    const open = link('Open',window.siteData?.postURL?.(item) || item.path);
+    if (item.updatedAt) {
+      const label = publication.get(item.id) ?? ' · Checking site…';
+      const marker = node('span',label);
+      marker.id = 'publication-'+item.id;
+      main.querySelector('.page-meta').append(marker);
+      open.id = 'open-'+item.id;
+      open.hidden = !!label;
+    }
+    extra.append(open);
+  }
   extra.append(action('History',async () => {
     const {items:versions} = await api('posts/history',{id:item.id});
     const panel = node('div','','versions');
@@ -57,9 +95,8 @@ function render(item) {
     } else if (!confirm(operation === 'restore' ? 'Republish this article?' : 'Remove this page from the published site? Its source and comments will be kept.')) return;
     const result = await api('posts/'+operation,data);
     await load();
-    status('Submitted. Waiting for deployment…');
-    await deployment(result.sha,state => status(state === 'published' ? 'Site updated.' :
-      state === 'failed' ? 'Deployment failed. Check GitHub Actions.' : 'Deployment still pending.',state === 'failed'));
+    await deployment(result.sha,state => status(state === 'published' ? (preview ? 'Local preview updated.' : 'Site updated.') :
+      state === 'failed' ? 'Deployment failed. Check GitHub Actions.' : 'Could not confirm the live version.',state !== 'published'),result);
   }
   extra.append(action(item.hidden ? 'Republish':'Withdraw',() => update(item.hidden ? 'restore':'withdraw')));
   if (item.hidden && !/^blog-ecg762-hw1[012]$/.test(item.id)) extra.append(action('Delete',() => update('delete')));
@@ -105,12 +142,19 @@ async function load() {
   search.placeholder = request === 'posts/list' ? 'Search by title, category or date' : 'Search entries';
   byId('panel').hidden = false;
   status('');
+  publication.clear();
   display();
+  if (tab === 'posts') {
+    for (const section of ['blog','column']) trackCatalog(section,expected);
+  }
 }
 start(async user => {
   owner = user.owner;
   byId('tabs').hidden = byId('new-post').hidden = !owner;
   window.addEventListener('hashchange',() => load().catch(e => status(e.message,true)));
+  window.addEventListener('pageshow',event => {
+    if (event.persisted) load().catch(e => status(e.message,true));
+  });
   search.oninput = display;
   await load();
 },false);

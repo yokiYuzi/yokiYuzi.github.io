@@ -93,6 +93,7 @@ class PublicationTests(unittest.TestCase):
             route = f'/{section}/posts/new-article/'
             page = read(self.output / route.strip('/') / 'index.html')
             self.assertIn(f'<link rel="canonical" href="{SITE}{route}">', page)
+            self.assertIn('<meta property="article:modified_time" content="2030-04-10T00:30:12.000Z">', page)
             self.assertIn('<html lang="zh-CN">', page)
             self.assertIn('<h1>A &amp; B &lt;sample&gt;</h1>', page)
             self.assertIn('A &quot;quote&quot; &amp; a link', page)

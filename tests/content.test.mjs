@@ -7,6 +7,19 @@ const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8'
 const page = path => new JSDOM(read(path), { runScripts: 'outside-only' }).window;
 const tick = () => new Promise(resolve => setImmediate(resolve));
 
+function loadCatalogScripts(window) {
+  window.matchMedia = () => ({ matches: false });
+  for (const script of window.document.scripts) {
+    const path = script.getAttribute('src');
+    if (/^\/js\/(nav|home|column|blog)\.js$/.test(path)) window.eval(read(path.slice(1)));
+  }
+}
+
+async function restorePage(window) {
+  window.dispatchEvent(new window.PageTransitionEvent('pageshow', { persisted: true }));
+  await tick();
+}
+
 test('the retired guide has no remaining entry points', () => {
   for (const path of ['index.html', 'blog/index.html', 'archives/index.html',
     'visitors/index.html', 'guestbook/index.html', 'css/pages.css']) {
@@ -26,17 +39,99 @@ test('homepage preserves four chapters and links three essays independently of J
   const initial = links();
   assert.equal(new Set(initial).size, 3);
   assert.ok(!initial.includes('/column/posts/exam-clock/'));
-  const run = () => window.eval(read('js/home.js'));
   window.fetch = async () => { throw new Error('offline'); };
-  run();
+  loadCatalogScripts(window);
   await tick();
   assert.deepEqual(links(), initial);
   const catalog = ['oldest', 'third', 'second', 'first', 'first', 'exam-clock']
     .map((slug, index) => ({ path: '/column/posts/' + slug + '/', title: slug, date: '2026-01-0' + (index + 1) }));
   window.fetch = async () => ({ ok: true, json: () => catalog });
-  run();
-  await tick();
+  await restorePage(window);
   assert.deepEqual(links(), ['first', 'second', 'third'].map(slug => '/column/posts/' + slug + '/'));
+  window.close();
+});
+
+for (const [path, selector, section] of [
+  ['index.html', '#home-column-list', 'column'],
+  ['index.html', '#home-blog-list', 'blog'],
+  ['column/index.html', '#column-list', 'column'],
+  ['blog/index.html', '#category-list', 'blog'],
+  ['archives/index.html', '#arc-container', 'blog']
+]) {
+  test(selector + ' keeps offline links and refreshes article versions on Back', async () => {
+    const window = page(path);
+    const links = () => [...window.document.querySelectorAll(selector + ' a')].map(a => a.getAttribute('href'));
+    const initial = links();
+    assert.ok(initial.length);
+    const calls = [];
+    const article = '/' + section + '/posts/example/';
+    const older = '/' + section + '/posts/older/';
+    let updatedAt;
+    window.fetch = async (url, options) => {
+      if (url !== '/' + section + '/posts.json') return { ok: true, json: () => [] };
+      calls.push(options?.cache);
+      if (!updatedAt) throw Error('offline');
+      return { ok: true, json: () => [
+        { path: article, title: 'Example', date: '2026-01-02', updatedAt },
+        { path: older, title: 'Older', date: '2026-01-01' }
+      ] };
+    };
+    loadCatalogScripts(window);
+    await tick();
+    assert.deepEqual(links(), initial);
+    for (updatedAt of ['2026-12-22T09:37:25.588Z', '2026-12-22T09:37:25.589Z']) {
+      await restorePage(window);
+      assert.deepEqual(links(), [article + '?v=' + Date.parse(updatedAt), older]);
+    }
+    assert.deepEqual(calls, ['no-store', 'no-store', 'no-store']);
+    window.close();
+  });
+}
+
+test('the Blog menu refreshes on each open and survives a failed refresh', async () => {
+  const window = page('guestbook/index.html');
+  const { document } = window;
+  const calls = [];
+  const post = { path: '/blog/posts/example/', title: 'Note', date: '2026-01-02' };
+  window.fetch = async (url, options) => {
+    calls.push([url, options?.cache]);
+    return { ok: calls.length < 3, json: () => [post] };
+  };
+  loadCatalogScripts(window);
+  const button = document.querySelector('[data-menu-disclosure]');
+  async function checkMenu(href) {
+    button.click();
+    await tick();
+    assert.equal(button.getAttribute('aria-expanded'), 'true');
+    assert.deepEqual([...document.querySelectorAll('.flyout-post')].map(a => a.getAttribute('href')), [href]);
+    button.click();
+  }
+  await checkMenu(post.path);
+  post.updatedAt = '2026-12-22T09:37:25.588Z';
+  const versioned = post.path + '?v=' + Date.parse(post.updatedAt);
+  await checkMenu(versioned);
+  await checkMenu(versioned);
+  assert.equal(post.path, '/blog/posts/example/');
+  assert.deepEqual(calls, Array(3).fill(['/blog/posts.json', 'no-store']));
+  window.close();
+});
+
+test('a late request from before Back cannot overwrite a restored list or reopen the menu', async () => {
+  const window = page('blog/index.html');
+  const { document } = window;
+  const response = title => ({ ok: true, json: () => [{ title, path: '/blog/posts/example/' }] });
+  let finish;
+  const pending = new Promise(resolve => { finish = resolve; });
+  window.fetch = () => pending;
+  loadCatalogScripts(window);
+  const button = document.querySelector('[data-menu-disclosure]');
+  button.click();
+  window.fetch = async () => response('Current');
+  await restorePage(window);
+  finish(response('Old'));
+  await tick();
+  assert.equal(document.querySelector('#category-list .row-title').textContent, 'Current');
+  assert.equal(button.getAttribute('aria-expanded'), 'false');
   window.close();
 });
 

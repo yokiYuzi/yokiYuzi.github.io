@@ -1,4 +1,5 @@
 import {api,onAuth,signIn,configured,preview} from './auth.js';
+import {monitorPublication} from './publication.js';
 export {api,preview};
 export const byId = id => document.getElementById(id);
 export function node(tag, text, className) {
@@ -46,11 +47,17 @@ export function start(init,authorOnly=true) {
     }
   });
 }
-export async function deployment(sha, change) {
-  for (let i=0; i<45; ++i) {
-    const {status} = await api('posts/status',{sha});
-    if (status === 'published' || status === 'failed') {await change(status);return;}
-    await new Promise(resolve => setTimeout(resolve,10000));
+export async function deployment(sha, change, post = {}) {
+  status(preview ? 'Building local preview…' : 'Submitted. Building the site. This can take a few minutes.');
+  if (!preview) {
+    const progress = link('Check progress','https://github.com/yokiYuzi/yokiYuzi.github.io/actions');
+    progress.target = '_blank';
+    progress.rel = 'noopener';
+    byId('status').append(' ',progress);
   }
-  change('pending');
+  const result = await monitorPublication({...post,sha},
+    async revision => (await api('posts/status',{sha:revision})).status,
+    () => status(preview ? 'Checking local preview…' : 'Deployed. Checking the live site…'),
+    () => new Promise(resolve => setTimeout(resolve,10000)));
+  await change(result);
 }
