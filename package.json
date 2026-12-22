@@ -1,0 +1,25 @@
+{
+  "name": "one-line-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "assets": "node scripts/assets.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "preview": "npm run assets && node scripts/preview.mjs"
+  },
+  "dependencies": {
+    "@firebase/app": "0.16.2",
+    "@firebase/auth": "1.13.6",
+    "dompurify": "3.5.2",
+    "esbuild": "0.28.2",
+    "highlight.js": "11.13.0",
+    "jsdom": "31.3.0",
+    "katex": "0.19.1",
+    "markdown-it": "15.2.0",
+    "markdown-it-footnote": "4.1.0",
+    "markdown-it-texmath": "1.0.0",
+    "parse5": "8.1.1",
+    "playwright-core": "1.66.1",
+    "vditor": "4.0.1"
+  }
+}

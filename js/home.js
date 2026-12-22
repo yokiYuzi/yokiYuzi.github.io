@@ -2,7 +2,7 @@
   一线 · One Line — homepage helpers.
   · Secondary links appear once their chapter reaches the middle of the screen.
   · On touch screens, tapping the quote shows its refresh control for a few seconds.
-  · The three latest notes come from /blog/posts.json; the published rows stay if it can't load.
+  · Refresh each list from its catalog. Keep the published rows if the request fails.
 */
 (function () {
   'use strict';
@@ -30,11 +30,9 @@
     });
   }
 
-  var list = document.getElementById('home-blog-list');
-  if (!list || !window.siteData) return;
-
   function row(post) {
     var li = document.createElement('li');
+    if (post.path.indexOf('/column/') === 0) li.lang = 'zh-CN';
     var a = document.createElement('a');
     a.className = 'row row--dated';
     a.href = post.path;
@@ -55,10 +53,22 @@
     return li;
   }
 
-  window.siteData.posts().then(function (posts) {
+  function latest(section, posts) {
+    var list = document.getElementById('home-' + section + '-list');
+    if (!list || !Array.isArray(posts)) return;
+    var seen = new Set();
+    var prefix = '/' + section + '/posts/';
     var recent = posts
-      .filter(function (p) { return p.path && p.path.indexOf('/blog/posts/') === 0; })
+      .filter(function (p) {
+        return p && typeof p.path === 'string' && p.path.indexOf(prefix) === 0 &&
+          p.path !== '/column/posts/exam-clock/' && p.title && typeof p.date === 'string';
+      })
       .sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); })
+      .filter(function (p) {
+        if (seen.has(p.path)) return false;
+        seen.add(p.path);
+        return true;
+      })
       .slice(0, 3);
     if (!recent.length) return;
     var rows = recent.map(row);
@@ -68,5 +78,16 @@
       return old && old.getAttribute('href') === neu.getAttribute('href') && old.textContent === neu.textContent;
     });
     if (!same) list.replaceChildren.apply(list, rows);
-  }).catch(function () { /* the published rows remain */ });
+  }
+
+  if (window.siteData) {
+    window.siteData.posts().then(function (posts) { latest('blog', posts); })
+      .catch(function () { /* the published rows remain */ });
+  }
+  if (window.fetch) {
+    fetch('/column/posts.json').then(function (response) {
+      if (response.ok) return response.json();
+    }).then(function (posts) { latest('column', posts); })
+      .catch(function () { /* the published rows remain */ });
+  }
 })();

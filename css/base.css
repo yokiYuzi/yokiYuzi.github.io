@@ -460,3 +460,32 @@ html.sheet-open { overflow: hidden; }
   }
   .site-nav, .nav-sheet, .nav-scrim, .flyout, .skip-link { display: none !important; }
 }
+
+/* Account controls share the theme switch's dimensions. */
+.account-slot { position:relative; }
+.account-slot .icon-button { font:500 16px/1 var(--font); }
+#account-menu, .account-dialog {
+  background:var(--white); color:var(--ink); border:1px solid var(--fill-2);
+  border-radius:var(--r-16); padding:8px; box-shadow:0 12px 48px var(--shadow);
+}
+#account-menu { position:absolute; right:0; top:calc(100% + 8px); width:208px; max-height:78vh; overflow:auto; }
+#account-menu > *, .account-dialog button {
+  display:block; border:0; background:none; padding:8px 12px; width:100%; font:var(--item);
+  text-align:left; cursor:pointer; border-radius:var(--r-8);
+}
+#account-menu strong { cursor:default; color:var(--ink-2); overflow-wrap:anywhere; }
+#account-menu :is(button,a):hover,.account-dialog button:hover { background:var(--fill); }
+.account-dialog { width:min(380px,calc(100% - 32px)); padding:24px; margin:auto; }
+.account-dialog p { margin:12px 0; font:var(--item); color:var(--ink-2); }
+.account-dialog button:first-child { color:var(--accent); }
+.account-dialog::backdrop { background:var(--scrim); backdrop-filter:blur(4px); }
+.edit-article { display:inline-block; margin-bottom:16px; }
+@media(max-width: 560px) {
+  .nav-inner { gap:4px; }
+  .nav-tools { gap:0; }
+  #account-menu { right:-68px; }
+}
+@media(min-width: 1024px) and (max-width: 1120px) {
+  .nav-links > ul { gap:24px; }
+}
+@media print { .edit-article,.account-dialog { display:none; } }

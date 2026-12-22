@@ -5,7 +5,7 @@
     0 signal      hero        a measured time series, drifting slowly
     1 wave        about       the clean signal a model learns
     2 likelihood  notes       a Gaussian likelihood; a dot marks its maximum
-    3 open loop   knowledge   an open circle, gap facing down
+    3 open loop   column      an open circle, gap facing down
     4 orbit       elsewhere   the brand mark's orbit, with its bead
 
   Wide screens (≥1200px): the line leaves the hero and settles in a fixed frame right of the text;
@@ -240,6 +240,6 @@
   listen(wideQuery, setup);
   listen(reduceQuery, setup);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) { last = 0; request(); } });
-  // The notes list can change height once the latest posts load.
+  // The two lists can change height once the latest posts load.
   if (window.ResizeObserver) new ResizeObserver(function () { maxScroll = Math.max(0, root.scrollHeight - vh); request(); }).observe(document.body);
 })();

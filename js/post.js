@@ -28,7 +28,7 @@
       if (!parent) continue;
       var room = parent.clientWidth;
       // KaTeX may break between its .base groups; only a group wider than the line is a problem.
-      var bases = k.querySelectorAll('.katex-html > .base');
+      var bases = k.querySelectorAll('.katex-html > .base, .katex-html > .katex-base');
       for (var j = 0; j < bases.length; j++) {
         if (bases[j].getBoundingClientRect().width > room + 1) { k.classList.add('is-wide'); break; }
       }
@@ -121,6 +121,13 @@
   function layout() { fitInlineMath(); watchScrollers(); }
 
   function start() {
+    const corrections = body.querySelector('.report-errata');
+    if (corrections && window.renderMathInElement) {
+      window.renderMathInElement(corrections,{throwOnError:false, delimiters:[
+        {left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},
+        {left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}
+      ]});
+    }
     layout();
     buildContents();
     if (toc) {

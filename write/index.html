@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+  <script src="/js/theme.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Write | Chang Wang</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" type="image/svg+xml" href="/assets/svg/one-line.svg">
+  <link rel="preload" href="/assets/fonts/geist/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/studio.css">
+  <link rel="stylesheet" href="/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="/vendor/vditor/dist/index.css">
+  <link rel="stylesheet" href="/css/legacy.css">
+</head>
+<body class="page studio studio-write">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <!-- Reicon (MIT): chevron-right, chevron-down, chevron-left, menu4, x -->
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M8.667 3.667L17 12l-8.333 8.333" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15.333 3.667L7 12l8.333 8.333" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M20.333 8.667L12 17L3.667 8.667" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M18.47 19.53a.75.75 0 1 0 1.06-1.06L13.06 12l6.47-6.47a.75.75 0 0 0-1.06-1.06L12 10.94L5.53 4.47a.75.75 0 0 0-1.06 1.06L10.94 12l-6.47 6.47a.75.75 0 1 0 1.06 1.06L12 13.06z"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.25 14.4A8.25 8.25 0 0 1 9.6 3.75a8.25 8.25 0 1 0 10.65 10.65z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.64 5.64l1.06 1.06M17.3 17.3l1.06 1.06M5.64 18.36l1.06-1.06M17.3 6.7l1.06-1.06"/></g></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-nav" data-nav>
+    <div class="nav-inner wrap">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="12" rx="8.28" ry="2.98" transform="rotate(-26 12 12)" stroke="currentColor" stroke-width="1.5"/><circle class="bead" cx="19.44" cy="8.37" r="1.5"/></svg>
+        </span>
+        <span>Chang Wang</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <ul>
+          <li><a href="/">Home</a></li>
+          <li><a href="/resume/">Resume</a></li>
+          <li><a href="/archives/">Archives</a></li>
+          <li class="has-menu">
+            <a href="/blog/" data-menu-trigger>Blog</a>
+            <button class="menu-disclosure" type="button" aria-expanded="false" aria-controls="blog-menu" data-menu-disclosure>
+              <span class="visually-hidden">Show the Blog menu</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            </button>
+            <div class="flyout" id="blog-menu" data-flyout role="region" aria-label="Blog"></div>
+          </li>
+          <li><a href="/column/">Column</a></li>
+          <li><a href="/visitors/">Visitors</a></li>
+          <li><a href="/guestbook/">Guestbook</a></li>
+        </ul>
+      </nav>
+      <div class="nav-tools">
+        <button class="icon-button theme-toggle" type="button" aria-pressed="false" data-theme-toggle>
+          <span class="visually-hidden">Dark mode</span>
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
+        <button class="icon-button nav-toggle" type="button" aria-expanded="false" aria-controls="nav-sheet" data-nav-toggle>
+          <span class="visually-hidden" data-nav-toggle-label>Menu</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-menu" data-nav-toggle-icon/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-scrim" data-scrim></div>
+
+  <div class="nav-sheet" id="nav-sheet" data-sheet>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/resume/">Resume</a></li>
+        <li><a href="/archives/">Archives</a></li>
+        <li><a href="/blog/">Blog</a></li>
+        <li><a href="/column/">Column</a></li>
+        <li><a href="/visitors/">Visitors</a></li>
+        <li><a href="/guestbook/">Guestbook</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <main id="main-content" class="page-main" tabindex="-1">
+
+    <p class="studio-status" id="status" role="status">Checking access…</p>
+    <div id="workspace" hidden>
+      <div class="studio-line editor-bar">
+        <a class="link link--small" href="/admin/">← Posts</a>
+        <span id="saved" role="status"></span>
+        <button class="studio-action" id="save">Save draft</button>
+        <button class="studio-action" id="preview" aria-pressed="false">Preview</button>
+        <button class="studio-primary" id="publish">Publish</button>
+      </div>
+      <div id="notice" role="alert" hidden></div>
+      <textarea id="title" rows="1" placeholder="Untitled" aria-label="Title" maxlength="220" autocomplete="off"></textarea>
+      <div class="studio-line editor-meta">
+        <button class="studio-action" id="settings"></button>
+        <span id="words"></span>
+        <button class="studio-action" id="focus" aria-pressed="false">Focus</button>
+      </div>
+      <div id="writing">
+        <div id="markdown"></div>
+        <div id="legacy" hidden>
+          <p class="studio-hint">Edit the original HTML one section at a time. Layout, galleries and scripts stay in place.</p>
+          <label class="studio-label">Section<select id="blocks"></select></label>
+          <textarea id="source" aria-label="Section HTML" spellcheck="false" rows="20"></textarea>
+        </div>
+        <div class="studio-line editor-footer">
+          <button id="attach" class="studio-action">＋ Image or file</button>
+          <input hidden type="file" id="file" accept=".jpg,.jpeg,.webp,.gif,.png,.pdf,.docx" multiple>
+          <span id="file-state" role="status">PNG, JPEG, WebP, GIF, PDF, DOCX · up to 7 MB each</span>
+        </div>
+      </div>
+      <div hidden id="proof">
+        <p class="studio-hint" id="proof-label"></p>
+        <article class="post-body" id="rendered"></article>
+        <iframe title="Section preview" id="legacy-preview" sandbox="" hidden></iframe>
+      </div>
+    </div>
+    <dialog id="options" class="studio-dialog" aria-labelledby="dialog-title">
+      <form id="details">
+        <div class="studio-line">
+          <h2 id="dialog-title">Publication settings</h2>
+          <button class="studio-action" id="close" type="button">Close</button>
+        </div>
+        <div class="studio-pair">
+          <label class="studio-label">Section<select id="section"><option value="blog">Blog</option><option value="column">Column</option></select></label>
+          <label class="studio-label">Language<select id="lang"><option value="en">English</option><option value="zh-CN">中文</option></select></label>
+        </div>
+        <label class="studio-label">Category<input id="category" list="subjects" maxlength="100" placeholder="Notes"></label>
+        <datalist id="subjects"></datalist>
+        <label class="studio-label">Article URL<input id="slug" autocapitalize="off" autocomplete="off" maxlength="96"
+          pattern="[a-z0-9]+(\-[a-z0-9]+)*" placeholder="a-short-title" required></label>
+        <label class="studio-label">Summary<textarea id="summary" rows="3" maxlength="1500"></textarea></label>
+        <label class="studio-label">Publication date<input type="date" id="date" required></label>
+        <label class="studio-check"><input type="checkbox" id="allow" checked> Allow comments</label>
+        <p class="studio-hint" id="target"></p>
+        <p id="form-error" role="alert"></p>
+        <button type="submit" class="studio-primary" id="confirm">Publish</button>
+      </form>
+    </dialog>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner wrap">
+      <span>© 2026 Chang Wang</span>
+      <span class="footer-links">
+        <a href="https://github.com/yokiYuzi" rel="noopener">GitHub</a>
+        <a href="mailto:changw11@unlv.nevada.edu">Email</a>
+        <a href="/guestbook/">Guestbook</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="/js/nav.js"></script>
+  <script type="module" src="/js/editor.js"></script>
+</body>
+</html>

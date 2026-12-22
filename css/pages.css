@@ -100,12 +100,12 @@ img, video { max-width: 100%; height: auto; }
 
 /* ---------------------------------------------------------------- prose */
 
-:is(.post-body, .essay-prose, .resume-details, .knowledge-panel, .gongben-notes, .bird-note) :is(ul, ol) { padding-inline-start: 24px; }
-:is(.post-body, .resume-details, .knowledge-panel, .gongben-notes) ul { list-style: disc; }
-:is(.post-body, .resume-details, .knowledge-panel, .gongben-notes) ol { list-style: decimal; }
-:is(.post-body, .resume-details, .knowledge-panel) li { margin-block: 4px; }
-:is(.post-body, .resume-details, .knowledge-panel) li::marker { color: var(--ink-2); }
-:where(.post-body, .essay-prose, .resume-details, .knowledge-panel, .gongben-notes, .live-photos-intro, .essay-heading, .bird-note, .essay-end) a:where(:not(.link, .row)) {
+:is(.post-body, .essay-prose, .resume-details, .gongben-notes, .bird-note) :is(ul, ol) { padding-inline-start: 24px; }
+:is(.post-body, .resume-details, .gongben-notes) ul { list-style: disc; }
+:is(.post-body, .resume-details, .gongben-notes) ol { list-style: decimal; }
+:is(.post-body, .resume-details) li { margin-block: 4px; }
+:is(.post-body, .resume-details) li::marker { color: var(--ink-2); }
+:where(.post-body, .essay-prose, .resume-details, .gongben-notes, .live-photos-intro, .essay-heading, .bird-note, .essay-end) a:where(:not(.link, .row)) {
   color: var(--accent);
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
@@ -113,29 +113,13 @@ img, video { max-width: 100%; height: auto; }
   text-underline-offset: 4px;
   transition: text-decoration-color .2s var(--ease);
 }
-:where(.post-body, .essay-prose, .resume-details, .knowledge-panel, .gongben-notes, .live-photos-intro, .essay-heading, .bird-note, .essay-end) a:where(:not(.link, .row)):hover { text-decoration-color: currentColor; }
+:where(.post-body, .essay-prose, .resume-details, .gongben-notes, .live-photos-intro, .essay-heading, .bird-note, .essay-end) a:where(:not(.link, .row)):hover { text-decoration-color: currentColor; }
 /* A Reicon glyph set into a line of text. */
 .icon--inline { display: inline-block; width: 1.25em; height: 1.25em; margin-right: 2px; vertical-align: -.3em; color: var(--ink); }
 code { font-family: var(--mono); font-size: .875em; }
 :not(pre) > code { padding: 2px 4px; border-radius: 4px; background: var(--fill); color: var(--ink); }
 pre { overflow-x: auto; margin: 24px 0; padding: 16px 20px; border-radius: var(--r-12); background: var(--fill); color: var(--ink); font: 14px/24px var(--mono); }
 pre code { padding: 0; background: none; font-size: inherit; }
-
-/* ---------------------------------------------------------------- knowledge guide (blog, visitors, guestbook) */
-
-.knowledge-panel { display: grid; gap: 16px; margin-top: 96px; max-width: var(--measure); scroll-margin-top: calc(var(--nav-h) + 24px); }
-.knowledge-panel h2 { margin-bottom: 8px; }
-.knowledge-topics { display: grid; gap: 8px; margin: 8px 0; }
-.knowledge-example { padding: 16px 24px; border-radius: var(--r-16); background: var(--fill); }
-.knowledge-actions { display: flex; flex-wrap: wrap; gap: 12px 32px; margin-top: 8px; }
-.knowledge-panel .knowledge-actions a { color: var(--accent); font: 500 16px/28px var(--font); text-decoration-color: transparent; }
-.knowledge-panel .knowledge-actions a:hover { text-decoration-color: currentColor; }
-.knowledge-api { margin-top: 8px; }
-.knowledge-api summary { display: inline-flex; align-items: center; min-height: 40px; color: var(--accent); font: 500 16px/28px var(--font); cursor: pointer; }
-.knowledge-api[open] summary { margin-bottom: 8px; }
-.knowledge-api > * + * { margin-top: 16px; }
-.knowledge-api pre { white-space: pre-wrap; overflow-wrap: anywhere; }
-.page-head + .knowledge-panel { margin-top: 0; }
 
 /* ---------------------------------------------------------------- articles */
 
@@ -465,8 +449,6 @@ pre code { padding: 0; background: none; font-size: inherit; }
 /* ---------------------------------------------------------------- visitors */
 
 #setup-notice { display: none; margin-bottom: 24px; padding: 24px; border-radius: var(--r-16); background: var(--fill); }
-#setup-notice .notice-title { margin-bottom: 8px; color: var(--ink); font: 600 16px/24px var(--font); }
-.setup-steps { display: grid; gap: 4px; padding-inline-start: 24px; list-style: decimal; font: var(--meta); }
 
 .map-wrap { position: relative; margin-bottom: 96px; padding: 24px; overflow: hidden; border-radius: var(--r-24); background: var(--fill); scroll-margin-top: calc(var(--nav-h) + 24px); }
 #world-map { display: block; width: 100%; }
@@ -484,17 +466,17 @@ pre code { padding: 0; background: none; font-size: inherit; }
 .country-rank { min-width: 20px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .country-flag-img { width: 20px; height: 14px; border-radius: 2px; object-fit: cover; }
 .country-flag-fallback { color: var(--ink-2); font-size: 12px; }
-.country-name { flex: 1; min-width: 0; color: var(--ink); }
+.country-name { flex: 1; min-width: 0; color: var(--ink); overflow-wrap: anywhere; }
 .country-bar-wrap { display: flex; align-items: center; gap: 12px; width: 32%; }
 .country-bar-track { flex: 1; height: 4px; overflow: hidden; border-radius: 2px; background: var(--fill); }
 .country-bar { height: 100%; border-radius: 2px; background: var(--accent); }
 .country-count { min-width: 24px; color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
 .recent-dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 .recent-info { min-width: 0; }
-.recent-loc { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--ink); }
+.recent-loc { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--ink); overflow-wrap: anywhere; }
 .recent-time { margin-top: 2px; color: var(--ink-2); font-size: 12px; line-height: 16px; }
 #map-tooltip { display: none; position: fixed; z-index: 50; padding: 8px 12px; border-radius: var(--r-12); background: var(--white); box-shadow: 0 8px 24px var(--shadow); color: var(--ink); font: var(--meta); pointer-events: none; }
-#map-tooltip .tip-city { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+#map-tooltip .tip-city { display: flex; align-items: center; gap: 8px; max-width: min(70vw, 320px); overflow-wrap: anywhere; font-weight: 500; }
 #map-tooltip .tip-count { color: var(--ink-2); }
 #map-tooltip .tip-fresh { color: var(--accent); font-size: 12px; }
 @media (max-width: 767.98px) {
@@ -505,7 +487,6 @@ pre code { padding: 0; background: none; font-size: inherit; }
 
 /* ---------------------------------------------------------------- guestbook */
 
-.page--guestbook .knowledge-panel { margin: 0 0 96px; }
 /* The form takes columns 1–4 and the messages 6–12, both on the frame's grid. */
 .gb-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 72px; align-items: start; }
 @media (min-width: 1024px) {
@@ -602,3 +583,8 @@ pre code { padding: 0; background: none; font-size: inherit; }
   .post-body :is(h2, h3) { break-after: avoid; }
   a { color: #000; }
 }
+
+/* Syntax colors follow the article palette in light and dark modes. */
+.post-body .hljs-comment { font-style:italic; color:var(--ink-2); }
+.post-body :is(.hljs-keyword,.hljs-title,.hljs-built_in) { font-weight:600; color:var(--accent); }
+.post-body :is(.hljs-string,.hljs-number,.hljs-literal) { color:var(--accent); }

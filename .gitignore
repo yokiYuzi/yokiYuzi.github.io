@@ -2,3 +2,13 @@ _site/
 .venv-livephotos/
 __pycache__/
 *.pyc
+node_modules/
+vendor/
+.firebase/
+.firebaserc
+*.log
+.env*
+.secret.local
+*.pem
+.DS_Store
+.local-site/

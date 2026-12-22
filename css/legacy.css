@@ -1,0 +1,30 @@
+#legacy { grid-template-columns: minmax(0, 1fr); }
+.legacy-toolbar {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  border-block: 1px solid var(--hairline);
+}
+.legacy-toolbar [aria-pressed] { color: var(--ink-2); }
+.legacy-toolbar [aria-pressed="true"] { box-shadow: 0 1.5px var(--accent); color: var(--ink); }
+.legacy-toolbar button:last-child { margin-inline-start: auto; }
+.legacy-text { min-height: 32vh; padding-block: 8px 24px; color: var(--ink); }
+.legacy-text > :first-child { margin-top: 0; }
+.legacy-text [contenteditable] {
+  border-radius: 4px;
+  cursor: text;
+  caret-color: var(--accent);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.legacy-text [contenteditable]:hover { background: var(--fill); }
+.legacy-text [contenteditable]:focus {
+  outline: none;
+  box-shadow: 0 1.5px var(--accent-line);
+}
+.legacy-text [contenteditable]:empty { display: inline-block; min-width: 8ch; }
+.legacy-text [contenteditable]:empty::before { content: 'Write here…'; color: var(--ink-2); }
+.legacy-text :is(pre, code) [contenteditable] { white-space: pre-wrap; }
+.legacy-text :is(.legacy-link, small) { color: var(--accent); }
+.legacy-text table { display: block; overflow-x: auto; }
+.legacy-text table tr { min-width: max-content; }

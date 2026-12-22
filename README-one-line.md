@@ -1,8 +1,22 @@
-# 一线 · One Line — 首页接入说明
+# 一线 · One Line
+
+## 写作、留言和管理
+
+[部署与恢复指南](docs/publishing.md) 包含预览命令、Firebase 权限、GitHub App 配置和历史留言迁移。Node.js 22 与 Python 3.9 以上环境可运行下列命令。
+
+```sh
+npm ci
+npm --prefix functions ci
+npm run preview
+```
+
+打开 [本地写作页](http://127.0.0.1:4173/write/)，选择 Local sign in → Author。预览在隔离副本中运行，停止后清空。正式站点启用 GitHub 登录后，作者可以从账户菜单进入 /admin/ 管理文章、草稿和留言。文章页由构建脚本生成留言区，预览和上线均应使用构建结果。
+
+## 首页设计
 
 纯白页面上只有一条 1.5px 的绿色曲线。滚动时它依次变成信号、波、似然曲线、开环、轨道，对应首屏和四个章节。曲线用 SVG 绘制，不需要 WebGL 和 three.js。
 
-## 放进仓库（同名文件直接覆盖）
+## 主要文件
 
 | 文件 | 作用 |
 |---|---|
@@ -10,7 +24,7 @@
 | `css/base.css` | 颜色、字体、导航、页脚。内页改版时可以直接复用 |
 | `css/home.css` | 首页版式和曲线舞台 |
 | `js/nav.js` | 导航：Blog 多级菜单（开启延时、关闭延时、安全三角区）、手机全屏菜单 |
-| `js/home.js` | 首页：读取最新三篇笔记，章节靠近时显示次要链接（替换旧的 `home.js`） |
+| `js/home.js` | 首页：读取最新三篇笔记和三篇专栏，章节靠近时显示次要链接（替换旧的 `home.js`） |
 | `js/home-line.js` | 曲线引擎 |
 | `js/tractatus.js` | 只改了一行：首页识别加入 `.hero-quote`，长句仍然不上首屏 |
 | `js/visitor-tracker.js` | 原文件，未改，首页继续记录访客 |

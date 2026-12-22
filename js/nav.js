@@ -44,7 +44,7 @@
   window.siteData = { posts: loadPosts };
 
   function groupPosts(posts) {
-    var byName = {}, groups = [];
+    var byName = Object.create(null), groups = [];
     posts.forEach(function (p) {
       if (!p.path || p.path.indexOf('/blog/posts/') !== 0) return;
       var raw = p.category || 'Notes';
@@ -426,3 +426,6 @@
     draw();
   })();
 })();
+
+// Share a single account session with articles, Guestbook and the publishing workspace.
+if (location.protocol !== 'file:') import('./auth.js').catch(() => { /* Static reading stays available offline. */ });

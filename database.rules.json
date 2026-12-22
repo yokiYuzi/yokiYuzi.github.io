@@ -1,0 +1,39 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "guestbook": {".indexOn": ["ts", "likes"]},
+    "comments": {"$article": {".indexOn": ["ts", "likes"]}},
+    "locations": {
+      ".read": true,
+      "$location": {
+        ".write": "newData.exists() && (!data.exists() || (newData.child('city').val() == data.child('city').val() && newData.child('country').val() == data.child('country').val() && newData.child('country_code').val() == data.child('country_code').val() && newData.child('lat').val() == data.child('lat').val() && newData.child('lon').val() == data.child('lon').val()))",
+        ".validate": "newData.hasChildren(['lat','lon','city','country','country_code','count','last_visit'])",
+        "lat": {".validate":"newData.isNumber() && newData.val() >= -90 && newData.val() <= 90"},
+        "lon": {".validate":"newData.isNumber() && newData.val() >= -180 && newData.val() <= 180"},
+        "city": {".validate":"newData.isString() && newData.val().length <= 128"},
+        "country": {".validate":"newData.isString() && newData.val().length <= 128"},
+        "country_code": {".validate":"newData.isString() && newData.val().matches(/^[A-Z]{2}$/)"},
+        "count": {".validate":"newData.isNumber() && ((!data.exists() && newData.val() == 1) || newData.val() == data.val()+1)"},
+        "last_visit": {".validate":"newData.isNumber() && newData.val() <= now+60000 && newData.val() >= now-600000"},
+        "$other": {".validate":false}
+      }
+    },
+    "recents": {
+      ".read":true,
+      "$id":{
+        ".write":"!data.exists()",
+        ".validate":"newData.hasChildren(['ts','city','country','country_code','page'])",
+        "ts":{".validate":"newData.isNumber() && newData.val() <= now+60000 && newData.val() >= now-600000"},
+        "city":{".validate":"newData.isString() && newData.val().length <= 128"},
+        "country":{".validate":"newData.isString() && newData.val().length <= 128"},
+        "country_code":{".validate":"newData.isString() && newData.val().matches(/^[A-Z]{2}$/)"},
+        "page":{".validate":"newData.isString() && newData.val().length <= 256"},
+        "$other":{".validate":false}
+      }
+    },
+    "total": {
+      ".read":true, ".write":"newData.isNumber() && ((!data.exists() && newData.val() == 1) || newData.val() == data.val()+1)"
+    }
+  }
+}
