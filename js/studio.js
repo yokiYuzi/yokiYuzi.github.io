@@ -32,7 +32,8 @@ export function start(init,authorOnly=true) {
   onAuth(async user => {
     if (active && active !== user?.uid) return location.reload();
     if (!configured) {
-      status('Publishing services have not been connected yet.');
+      status('This workspace is currently unavailable.');
+      byId('status').append(' ',link('Visit the Guestbook','/guestbook/'));
     } else if (!user) {
       status('Sign in to continue.');
       byId('status').append(' ',action(preview ? 'Local sign in' : 'Sign in with GitHub',signIn));

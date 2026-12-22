@@ -11,7 +11,7 @@ const note = {
 };
 const page = (...items) => ({ items, total: items.length, next: null });
 
-async function render(t, { api, account = null, guestbook = false, lang = 'en', fetch } = {}) {
+async function render(t, { api, login = !!api, account = null, guestbook = false, lang = 'en', fetch } = {}) {
   const html = guestbook ? read('guestbook/index.html')
     : `<html lang="${lang}"><body><article></article><section id="comments" data-article-id="blog-example"></section></body></html>`;
   const { window } = new JSDOM(html, { url: 'https://site.test/', runScripts: 'outside-only' });
@@ -22,7 +22,8 @@ async function render(t, { api, account = null, guestbook = false, lang = 'en', 
   let auth;
   Object.assign(window, {
     fetch: fetch || (() => { throw Error('Unexpected network access'); }),
-    configured: !!api,
+    configured: login,
+    commentsConfigured: !!api,
     api: async (path, data) => {
       calls.push([path, structuredClone(data)]);
       return api(path, data);
@@ -45,6 +46,42 @@ test('unconfigured articles offer a Guestbook link without sending messages to t
   assert.equal(find('#comments a').getAttribute('href'), '/guestbook/');
   assert.equal(find('#comments form'), null);
 });
+
+for (const guestbook of [false, true]) {
+  const articleId = guestbook ? 'guestbook' : 'blog-example';
+  test(`${articleId} accepts API-only guest comments without prompting for sign-in or using the old database`, async t => {
+    let directRequests = 0;
+    const { find, calls } = await render(t, {
+      guestbook, login: false,
+      fetch() { directRequests++; throw Error('Unexpected direct request'); },
+      api(path, data) {
+        if (path === 'comments/list') return page();
+        if (path === 'comments/add' && data.message === 'Hello') {
+          return { item: { ...note, registered: false, name: 'Anonymous', message: data.message } };
+        }
+        throw Object.assign(Error('Rejected'), { status: 401 });
+      }
+    });
+    assert.equal(find('#gb-login').hidden, true);
+    assert.equal(find('#submit-btn').disabled, false);
+    assert.equal(calls[0][0], 'comments/list');
+    assert.equal(calls[0][1].articleId, articleId);
+    find('#gb-msg').value = 'Hello';
+    find('#submit-btn').click();
+    await tick();
+    assert.deepEqual(calls[1], ['comments/add', {
+      articleId, name: '', anonymous: false, message: 'Hello', parentId: null
+    }]);
+    assert.equal(find('.msg-name').textContent, 'Anonymous');
+    find('#gb-msg').value = 'Unsent';
+    find('#submit-btn').click();
+    await tick();
+    assert.match(find('#submit-status').textContent, /try again/i);
+    assert.doesNotMatch(find('#submit-status').textContent, /sign in/i);
+    assert.equal(find('#gb-msg').value, 'Unsent');
+    assert.equal(directRequests, 0);
+  });
+}
 
 test('guest can reply without signing in, page using the exact cursor, and like a comment', async t => {
   const cursor = { key: 'first', value: 123456789 };
@@ -89,6 +126,7 @@ test('login keeps the draft, editing belongs to the writer, moderation belongs t
   const { find, action, calls, auth } = await render(t, {
     api: path => path === 'comments/list' ? page({ ...note, mine: true }, { ...note, id: 'other' }) : { ok: true }
   });
+  assert.equal(find('#gb-login').hidden, false);
   find('#gb-msg').value = 'Draft';
   find('#gb-login').click();
   await tick();

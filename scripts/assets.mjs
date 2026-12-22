@@ -12,13 +12,15 @@ await build({
 });
 // Only allow public Firebase Web SDK settings through to the static build.
 const {FIREBASE_WEB_CONFIG, BLOG_API_URL} = process.env;
-if (!!FIREBASE_WEB_CONFIG !== !!BLOG_API_URL) throw Error('Provide both FIREBASE_WEB_CONFIG and BLOG_API_URL.');
 const settings = {};
-if (FIREBASE_WEB_CONFIG) {
-  const {apiKey, authDomain, projectId, appId} = JSON.parse(FIREBASE_WEB_CONFIG);
-  if (![apiKey, authDomain, projectId, appId].every(x => typeof x === 'string' && x) ||
-      !/^https:\/\/[\w.-]+(\/[\w-]+)*\/?$/.test(BLOG_API_URL)) throw Error('Invalid Firebase public settings');
-  settings.firebase = {apiKey, authDomain, projectId, appId};
+if (BLOG_API_URL) {
+  if (!/^https:\/\/[\w.-]+(\/[\w-]+)*\/?$/.test(BLOG_API_URL)) throw Error('Invalid HTTPS blog API URL.');
   settings.api = BLOG_API_URL.replace(/\/$/, '');
+}
+if (FIREBASE_WEB_CONFIG) {
+  if (!settings.api) throw Error('Firebase sign-in requires BLOG_API_URL.');
+  const {apiKey, authDomain, projectId, appId} = JSON.parse(FIREBASE_WEB_CONFIG);
+  if (![apiKey, authDomain, projectId, appId].every(x => typeof x === 'string' && x)) throw Error('Invalid Firebase public settings');
+  settings.firebase = {apiKey, authDomain, projectId, appId};
 }
 await writeFile('vendor/config.js', 'export default ' + JSON.stringify(settings) + ';\n');

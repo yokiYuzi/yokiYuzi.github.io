@@ -3,17 +3,22 @@ import {initializeApp} from 'firebase-admin/app';
 import {getDatabase} from 'firebase-admin/database';
 import {getAuth} from 'firebase-admin/auth';
 import {onRequest} from 'firebase-functions/v2/https';
-import {defineSecret,defineString} from 'firebase-functions/params';
+import {defineSecret} from 'firebase-functions/params';
 import {githubRepository} from './github.js';
 import {firebaseStore} from './store.js';
 import {check,Problem,site} from './common.js';
 import {asError,dispatch} from './api.js';
 
 initializeApp();
-const owner = defineString('OWNER_UID');
-const appId = defineString('GITHUB_APP_ID');
-const installationId = defineString('GITHUB_INSTALLATION_ID');
-const privateKey = defineSecret('GITHUB_PRIVATE_KEY');
+// Firebase supplies non-secret .env values during discovery and at runtime.
+// A comments-only deployment should never require a repository credential.
+const {GITHUB_APP_ID:appId, GITHUB_INSTALLATION_ID:installationId} = process.env;
+const publishing = !!(appId || installationId);
+if (publishing && ![appId,installationId].every(id => /^[1-9]\d*$/.test(id || ''))) {
+  throw Error('Publishing requires both GitHub App and installation IDs.');
+}
+const privateKey = publishing ? defineSecret('GITHUB_PRIVATE_KEY') : null;
+const ownerId = publishing ? process.env.OWNER_UID || null : null;
 const salt = defineSecret('COMMENT_SALT');
 let catalog, expires = 0;
 async function manifest() {
@@ -38,13 +43,14 @@ async function identify(req) {
       name = String(claims.name || 'Member').trim().slice(0,40) || 'Member';
     } catch { throw new Problem(401,'Please sign in again.'); }
   }
-  const ownerId = owner.value();
   const rateKey = createHmac('sha256',salt.value()).update(uid ? 'uid:'+uid : 'ip:'+req.ip).digest('hex');
   return {uid,name,ownerId,owner:!!ownerId && uid === ownerId, rateKey};
 }
 
 export const api = onRequest({
-  region:'us-central1',maxInstances:3,timeoutSeconds:60,cors:[site],secrets:[privateKey,salt]
+  region:'us-central1',maxInstances:1,timeoutSeconds:60,cors:[site],
+  invoker:process.env.PRIVATE_ROLLOUT === 'true' ? 'private' : 'public',
+  secrets:privateKey ? [privateKey,salt] : [salt]
 }, async (req,res) => {
   res.set('Cache-Control','private, no-store');
   try {
@@ -54,8 +60,10 @@ export const api = onRequest({
     check(req.rawBody.length <= (route === 'drafts/upload' ? 10000000 : route.startsWith('comments/') ? 16000 : 1800000),
       'Request too large.',413);
     const actor = await identify(req);
-    const repository = () => githubRepository({appId:appId.value(),installationId:installationId.value(),
-      privateKey:privateKey.value().replace(/\\n/g,'\n')});
+    const repository = () => {
+      check(privateKey && actor.owner, 'Author access required.',403);
+      return githubRepository({appId,installationId,privateKey:privateKey.value()});
+    };
     const result = await dispatch({actor, store:firebaseStore(getDatabase()), manifest,repository},route,req.body);
     res.json(result);
   } catch (error) {

@@ -2,7 +2,8 @@ import config from '/vendor/config.js';
 
 // Only the loopback preview serves a role selector. The production API ignores this header.
 export const preview = config.preview === true && location.hostname === '127.0.0.1' && config.api === '/api';
-export const configured = !!(preview || (config.firebase && config.api));
+export const commentsConfigured = config.preview === true ? preview : !!config.api;
+export const configured = commentsConfigured && (preview || !!config.firebase);
 let credentials = null, account, client, sequence = 0;
 const listeners = new Set();
 const roleKey = 'preview-role';
@@ -14,7 +15,7 @@ export function onAuth(callback) {
 }
 
 export async function api(path, data = {}) {
-  if (!configured) throw Error('Account services are not connected.');
+  if (!commentsConfigured) throw Error('The API is not connected.');
   const headers = {'Content-Type':'application/json'};
   if (credentials) headers.Authorization = 'Bearer ' + await credentials.getIdToken();
   if (preview && sessionStorage.getItem(roleKey)) headers['X-Preview-Role'] = sessionStorage.getItem(roleKey);
@@ -66,7 +67,7 @@ function dialog(title, message, options = []) {
 function notice(text) { return dialog('Account',text); }
 
 export async function signIn() {
-  if (!configured) return notice('Sign-in has not been configured yet. You can still read all published articles.');
+  if (!configured) return;
   if (preview) {
     const role = await dialog('Local preview', 'Only this test site is affected. Changes disappear when the preview stops.',
       [['owner','Author'],['reader','Reader']]);

@@ -1,5 +1,5 @@
 /* One Line — single-article discussions and the site-wide Guestbook. */
-import { api, configured, onAuth, signIn } from './auth.js';
+import { api, configured, commentsConfigured, onAuth, signIn } from './auth.js';
 
 const zh = document.documentElement.lang.startsWith('zh');
 const t = (en, cn) => zh ? cn : en;
@@ -24,7 +24,7 @@ function articleForm(section) {
   section.setAttribute('aria-labelledby', 'comments-title');
   const title = el('h2', '', t('Comments', '留言'));
   title.id = 'comments-title';
-  if (!configured) {
+  if (!commentsConfigured) {
     const note = el('p', 'page-meta', t('Comments are temporarily unavailable. ', '留言暂不可用。'));
     const link = el('a', 'link', t('Visit the Guestbook', '前往全站留言板'));
     link.href = '/guestbook/';
@@ -69,7 +69,7 @@ function articleForm(section) {
 }
 
 export function mountGuestbook(legacyGuestbook) {
-  mount(document.getElementById('main-content'), 'guestbook', configured ? null : legacyGuestbook());
+  mount(document.getElementById('main-content'), 'guestbook', commentsConfigured ? null : legacyGuestbook());
 }
 
 function errorText(error) {
@@ -78,7 +78,7 @@ function errorText(error) {
     return wait > 0 ? t(`Please try again in ${wait}s.`, `请在 ${wait} 秒后重试。`)
       : t('Please wait a moment and try again.', '操作过于频繁，请稍后再试。');
   }
-  if (error.status === 401) return t('Sign in again to continue.', '登录已过期，请重新登录。');
+  if (error.status === 401 && configured) return t('Sign in again to continue.', '登录已过期，请重新登录。');
   if (error.status === 403) return t('You cannot perform this action.', '你无权进行此操作。');
   if (error.status === 404) return t('This item is no longer available.', '内容已不可用。');
   if (error.status === 409) return t('This comment has already been posted.', '这条留言已经发布。');
@@ -334,7 +334,7 @@ function mount(root, articleId, legacy = null) {
     }
   }
 
-  login.addEventListener('click', async () => {
+  if (configured) login.addEventListener('click', async () => {
     login.disabled = true;
     try { await signIn(); }
     catch { feedback(t('Unable to sign in. You can still post as a guest.', '登录失败，你仍可作为访客留言。'), 'err'); }

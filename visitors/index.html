@@ -191,8 +191,8 @@ function visibleVisitor(row) {
     !(row.country_code.toUpperCase() === 'US' && /^las\s+vegas$/i.test(row.city.trim()));
 }
 
-async function fbGet(path) {
-  const r = await fetch(FB_URL + path + '.json');
+async function fbGet(path, query = '') {
+  const r = await fetch(FB_URL + path + '.json' + query);
   return r.ok ? r.json() : null;
 }
 
@@ -381,7 +381,8 @@ function renderRecents(recents) {
     try {
       [locations, recents] = await Promise.all([
         fbGet('/locations').then(d => d || {}),
-        fbGet('/recents').then(d => d || {})
+        // Firebase push keys follow creation order. Leave room to filter invalid entries.
+        fbGet('/recents', '?orderBy=%22%24key%22&limitToLast=40').then(d => d || {})
       ]);
     } catch(e) { /* graceful */ }
   } else {

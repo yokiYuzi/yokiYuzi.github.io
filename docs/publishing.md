@@ -55,7 +55,7 @@ FIREBASE_DATABASE_EMULATOR_HOST=127.0.0.1:9000 node --test functions/test/rules-
 ## 2. 核对云项目、费用与备份
 
 1. 在 Firebase 控制台查明现有数据库所属项目和默认实例。当前访客地图、计数以及旧留言板指向 `private-cv-web-default-rtdb.firebaseio.com`。函数使用部署项目的默认数据库。更换项目需同时迁移数据，并更新 [访客统计](../js/visitor-tracker.js)、[地图](../visitors/index.html) 和 [旧留言板兼容代码](../guestbook/index.html)。
-2. [部署 Cloud Functions 需要 Blaze 方案](https://firebase.google.com/docs/functions/get-started)。确认费用可接受后再关联结算账户。[设置预算提醒](https://firebase.google.com/docs/projects/billing/avoid-surprise-bills)，留意函数调用、数据库存储和下载、构建与密钥费用。提醒本身不会阻止继续计费。函数设置了最多 3 个实例，匿名流量仍会消耗资源。
+2. [部署 Cloud Functions 需要 Blaze 方案](https://firebase.google.com/docs/functions/get-started)。确认费用可接受后再关联结算账户。[设置预算提醒](https://firebase.google.com/docs/projects/billing/avoid-surprise-bills)，留意函数调用、数据库存储和下载、构建与密钥费用。提醒本身不会阻止继续计费。函数设置了最多 1 个实例，匿名流量仍会消耗资源。
 3. 安装 [Firebase CLI](https://firebase.google.com/docs/cli)。仓库已有 [firebase.json](../firebase.json)，无需重新执行初始化。以下命令中的 `PROJECT_ID` 换成已验证的项目 ID。确认实例匹配后再备份。
 
 ```sh
@@ -75,6 +75,8 @@ git rev-parse HEAD > "$BACKUP/local-revision.txt"
 5. 检查现有项目是否还有其他客户端、数据库路径或同名函数 `api`。CLI 部署会[覆盖现有数据库规则](https://firebase.google.com/docs/cli#partial_deploys)。如项目共用，先合并必要的其他路径规则，并检查根级授权不会放开私有数据。
 
 ## 3. 分开设置读者登录与作者发布
+
+可以先开放匿名留言。此时只需 `COMMENT_SALT`、默认数据库、新规则和 `BLOG_API_URL`，无需 GitHub 凭据。等 GitHub 登录提供商和授权域配置完毕后，再添加 `FIREBASE_WEB_CONFIG` 并重建 Pages。作者发布还需要 GitHub App 和本人 UID。
 
 | 用途 | 去哪里设置 | 授权范围 |
 | --- | --- | --- |
@@ -111,6 +113,8 @@ python3 tools/sanitize_guestbook.py "$BACKUP/guestbook-final.json" "$BACKUP/gues
 
 逐条核对旧 ID、昵称、正文、时间、点赞总数与自愿分享的地点。工具丢弃 UID、投票者、回复关系、隐藏标记等浏览器曾可伪造的字段。旧留言不会获得站长徽标。若旧记录确实需要隐藏，请先在私有副本中单独留存并从待导入文件排除，避免重新公开。异常记录会让脚本停止，保留原件并在副本中核实修正。不要对新后端产生的留言运行这个脚本。
 
+若清理前后的 JSON 内容、类型、记录 ID 完全一致，**跳过写回**。
+
 **下一条命令会整体替换指定项目的 `/guestbook` 节点。** 仅在确认备份、目标实例、节点、输出内容和记录数正确，并且维护期间没有新留言写入后执行。核对 CLI 提示后再确认。
 
 ```sh
@@ -119,10 +123,10 @@ firebase database:set /guestbook "$BACKUP/guestbook-clean.json" --project "$PROJ
 
 ## 5. 部署函数并配置网站
 
-在 `functions/.env` 写入下列[非密钥参数](https://firebase.google.com/docs/functions/config-env)。首次部署尚未取得站长 UID 时，为 `OWNER_UID` 填入一次性随机长串占位，暂时无人拥有作者权限。已有经本人核实的 Firebase UID 可直接填写。
+仅启用留言或读者登录时，省略以下三个变量和发布私钥。启用发布时，在 `functions/.env` 写入下列[非密钥参数](https://firebase.google.com/docs/functions/config-env)。两个数字 ID 必须同时提供。首次部署尚未取得站长 UID 时，可暂时省略 `OWNER_UID`，无人拥有作者权限。只有配置了发布应用并核实本人 UID 后，才能管理和发布文章。
 
 ```dotenv
-OWNER_UID=替换为本人Firebase用户UID或临时随机长串
+OWNER_UID=替换为本人Firebase用户UID
 GITHUB_APP_ID=替换为数字AppID
 GITHUB_INSTALLATION_ID=替换为数字InstallationID
 ```
@@ -130,10 +134,13 @@ GITHUB_INSTALLATION_ID=替换为数字InstallationID
 在仓库根目录执行以下命令。按提示为 `COMMENT_SALT` 设置由密码管理器生成的独立高强度随机值，用于匿名限速及投票标识。私钥文件路径按实际修改。密钥通过 [Secret Manager](https://firebase.google.com/docs/functions/config-env#secret_parameters) 绑定到函数，不放入网页、Git、Actions 变量或 `.env`。
 
 ```sh
+# 仅启用发布时需要下行
 firebase functions:secrets:set GITHUB_PRIVATE_KEY --data-file "$HOME/secure/publisher.pem" --project "$PROJECT_ID"
 firebase functions:secrets:set COMMENT_SALT --project "$PROJECT_ID"
 firebase deploy --only functions:api --project "$PROJECT_ID"
 ```
+
+初次迁移可先设置 `PRIVATE_ROLLOUT=true`，部署私有 HTTPS 函数，在切换规则并校验旧数据后移除此设置，重新部署函数以允许公开调用。业务接口仍会校验身份。
 
 函数配置见 [functions/src/index.js](../functions/src/index.js)。它运行在 `us-central1`，使用 Node.js 22，接受来自正式站点的跨域请求。匿名留言要求浏览器能够访问 HTTPS 入口，后台继续校验登录凭据和 UID。记录 [CLI 部署成功后输出的完整函数 URL](https://firebase.google.com/docs/functions/http-events)，无须另加 `/session` 等路径。
 
@@ -144,10 +151,10 @@ firebase deploy --only functions:api --project "$PROJECT_ID"
 | `FIREBASE_WEB_CONFIG` | 从同一项目 [Web App 配置](https://firebase.google.com/docs/projects/learn-more#config-files-objects) 中提取的单行 JSON，例如 `{"apiKey":"…","authDomain":"项目ID.firebaseapp.com","projectId":"项目ID","appId":"…"}` |
 | `BLOG_API_URL` | 上一步的 HTTPS 函数 URL，包含部署结果给出的完整路径 |
 
-仅使用 [Firebase Web API key](https://firebase.google.com/docs/projects/api-keys) 和公开设置。两项只填一项会令构建失败。两项均为空时没有登录入口、文章留言不可用，旧留言板会尝试直接访问数据库。迁移后请保持两项齐全，切勿为恢复旧界面而开放数据库。
+仅使用 [Firebase Web API key](https://firebase.google.com/docs/projects/api-keys) 和公开设置。只提供 `BLOG_API_URL` 时，文章和全站留言板均支持匿名留言，隐藏登录。仅提供 Web 配置而没有 API 地址会令构建失败。两项均为空时没有登录入口、文章留言不可用，旧留言板会尝试直接访问数据库。迁移后请保留 API 地址，切勿为恢复旧界面而开放数据库。
 
 1. 在 Settings → Pages → Build and deployment → Source 选择 [GitHub Actions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)。确认工作流和站点代码已合入 `master`。若变量在上次部署后才设置，进入 Actions → Build and deploy website → [Run workflow](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow)，选择 `master`。
-2. 打开正式网站，以站长的 GitHub 账号登录。进入 Firebase Authentication → Users，核实该账号的 GitHub 提供方和身份，复制其 **Firebase UID**。不要依据昵称或第一条注册记录授权。将占位的 `OWNER_UID` 换成这个值，重新执行 `firebase deploy --only functions:api --project "$PROJECT_ID"`，退出后重新登录。
+2. 打开正式网站，以站长的 GitHub 账号登录。进入 Firebase Authentication → Users，核实该账号的 GitHub 提供方和身份，复制其 **Firebase UID**。不要依据昵称或第一条注册记录授权。将 `OWNER_UID` 设为这个值，重新执行 `firebase deploy --only functions:api --project "$PROJECT_ID"`，退出后重新登录。
 3. 打开 `/articles.json` 和 `/revision.txt`，核对文章开关及上线提交。分别检查匿名读者、普通账号和作者权限。先用私有草稿验证保存与恢复，再发布可公开的内容。在 Actions 成功且线上版本对应后才算上线。文章清单在函数实例内缓存 30 秒，页面缓存还可能额外延迟。
 
 ## 6. 正常使用与故障恢复
