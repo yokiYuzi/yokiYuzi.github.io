@@ -3,7 +3,11 @@
     "title": "Phoenix Zoo 的一个下午",
     "date": "2026-12-18",
     "summary": "凤凰城动物园的 37 张照片，含 15 张松鼠猴连拍。树梢上一只仰头的鸬鹚，让我想起徐悲鸿的《鸬鹚图》。",
-    "path": "/column/posts/phoenix-zoo/"
+    "path": "/column/posts/phoenix-zoo/",
+    "category": "",
+    "lang": "zh-CN",
+    "commentsEnabled": true,
+    "updatedAt": "2026-12-22T09:34:37.134Z"
   },
   {
     "title": "工本论：黄仁勋与英伟达的工业金融图景",
