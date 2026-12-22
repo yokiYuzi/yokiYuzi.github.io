@@ -4,7 +4,7 @@
   const notebook = document.getElementById('category-list');
   const archive = document.getElementById('arc-container');
   const catalog = notebook || archive;
-  if (!catalog || !window.siteData?.onPosts) return;
+  if (!catalog) return;
 
   const NS = 'http://www.w3.org/2000/svg';
 
@@ -49,7 +49,7 @@
     const item = document.createElement('li');
     const live = post.path && post.path !== '#';
     const link = element(live ? 'a' : 'div', 'row row--dated' + (live ? '' : ' row--soon'));
-    if (live) link.href = window.siteData.postURL(post);
+    if (live) link.href = window.siteData?.postURL?.(post) || post.path;
     const time = element('time', '', (post.date || (live ? '' : 'Coming soon')).replace(/-/g, '.'));
     if (post.date) time.dateTime = post.date;
     link.append(time, element('span', 'row-title', post.title || 'Untitled'));
@@ -77,7 +77,7 @@
     status.hidden = false;
     status.textContent = 'Loading the notebook…';
   }
-  window.siteData.onPosts('blog', function (posts) {
+  function render(posts) {
     const content = document.createDocumentFragment();
     const entries = notebook ? posts : posts.filter(function (post) {
       return post.path && post.path !== '#';
@@ -100,7 +100,16 @@
     // Count only published notes, so Blog and Archive agree.
     const published = entries.filter(function (post) { return post.path && post.path !== '#'; });
     if (counter) counter.querySelector('.num').textContent = String(published.length);
-  }, function () {
+  }
+  function failed() {
     if (status) status.textContent = 'The notebook could not be loaded.';
-  });
+  }
+  if (window.siteData?.onPosts) window.siteData.onPosts('blog',render,failed);
+  else {
+    // A cached page may load this script before the new shared navigation.
+    fetch('/blog/posts.json',{cache:'no-store'}).then(response => {
+      if (!response.ok) throw Error('Catalog unavailable');
+      return response.json();
+    }).then(render).catch(failed);
+  }
 })();

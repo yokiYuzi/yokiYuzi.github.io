@@ -118,9 +118,10 @@ test('deployment status follows the matched Pages run for this revision', async 
     { workflow_runs: [] },
     { workflow_runs: [{ status: 'in_progress' }] },
     { workflow_runs: [{ status: 'completed', conclusion: 'success' }] },
+    { workflow_runs: [{ status: 'completed', conclusion: 'cancelled' }] },
     { workflow_runs: [{ status: 'completed', conclusion: 'failure' }] }
   );
-  for (const state of ['pending', 'pending', 'published', 'failed']) {
+  for (const state of ['pending', 'pending', 'published', 'cancelled', 'failed']) {
     assert.equal(await repo.status(next), state);
   }
   assert.equal(calls[0].url, api + '/actions/workflows/pages.yml/runs?branch=master&head_sha=' + next + '&per_page=1');

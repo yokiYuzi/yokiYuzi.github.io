@@ -108,6 +108,8 @@ export function githubRepository({ appId, installationId, privateKey },
       const data = await github('/actions/workflows/pages.yml/runs?' + params);
       const run = data.workflow_runs?.[0];
       if (!run || run.status !== 'completed') return 'pending';
+      // A later push can replace a queued Pages run while keeping its article changes.
+      if (run.conclusion === 'cancelled') return 'cancelled';
       return run.conclusion === 'success' ? 'published' : 'failed';
     },
     async history(path) {

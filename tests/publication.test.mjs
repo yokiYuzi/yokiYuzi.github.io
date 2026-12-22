@@ -44,17 +44,41 @@ test('pending builds, failures and expired authentication never confirm publicat
   assert.equal(requests.mock.callCount(),0);
 });
 
-test('withdrawals use the deployed revision and recover after a transient status error',async t => {
-  const hidden = {...post,hidden:true};
+test('an older API receipt uses the deployed revision and recovers after a transient status error',async t => {
+  const receipt = {sha:post.sha};
   const responses = ['a'.repeat(40),post.sha+'\n'];
   const requests = t.mock.method(globalThis,'fetch',async () => new Response(responses.shift()));
-  assert.equal(await verifyPublication(hidden),false);
+  assert.equal(await verifyPublication(receipt),false);
   let attempts = 0;
   const workflow = async () => {
     if (!attempts++) throw Error('Transient connection failure');
     return 'published';
   };
-  assert.equal(await monitorPublication(hidden,workflow,immediately,immediately),'published');
+  assert.equal(await monitorPublication(receipt,workflow,immediately,immediately),'published');
   assert.equal(attempts,2);
   assert.deepEqual(requests.mock.calls.map(call => call.arguments[0]),['/revision.txt','/revision.txt']);
+});
+
+test('withdrawal waits for removal from both catalog and article URL',async t => {
+  const hidden = {...post,hidden:true};
+  const responses = [
+    Response.json([post]),
+    Response.json([]),new Response(html),
+    Response.json([]),new Response(null,{status:503}),
+    Response.json([]),new Response(null,{status:404})
+  ];
+  const requests = t.mock.method(globalThis,'fetch',async () => responses.shift());
+  for (const ready of [false,false,false,true]) assert.equal(await verifyPublication(hidden),ready);
+  assert.equal(requests.mock.calls.at(-1).arguments[0],post.path);
+  assert.equal(requests.mock.calls.at(-1).arguments[1].method,'HEAD');
+});
+
+test('a later deployment can include the exact article from a cancelled build',async t => {
+  const responses = [Response.json([]),Response.json([post]),new Response(html)];
+  t.mock.method(globalThis,'fetch',async () => responses.shift());
+  const workflow = t.mock.fn(async () => 'cancelled');
+  const wait = t.mock.fn(immediately);
+  assert.equal(await monitorPublication(post,workflow,immediately,wait),'published');
+  assert.equal(workflow.mock.callCount(),1);
+  assert.equal(wait.mock.callCount(),1);
 });

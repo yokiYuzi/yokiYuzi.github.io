@@ -57,7 +57,8 @@ export async function deployment(sha, change, post = {}) {
   }
   const result = await monitorPublication({...post,sha},
     async revision => (await api('posts/status',{sha:revision})).status,
-    () => status(preview ? 'Checking local preview…' : 'Deployed. Checking the live site…'),
+    state => status(preview ? 'Checking local preview…' : state === 'cancelled' ?
+      'Build cancelled. Checking for your changes in a later deployment…' : 'Deployed. Checking the live site…'),
     () => new Promise(resolve => setTimeout(resolve,10000)));
   await change(result);
 }

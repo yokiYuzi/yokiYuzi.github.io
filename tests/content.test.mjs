@@ -88,6 +88,16 @@ for (const [path, selector, section] of [
   });
 }
 
+test('Blog renders with cached HTML that loads the notebook before the navigation', async () => {
+  const window = page('blog/index.html');
+  const post = {path:'/blog/posts/example/',title:'Note',date:'2026-01-02'};
+  window.fetch = async () => ({ok:true,json:() => [post]});
+  window.eval(read('js/blog.js'));
+  await tick();
+  assert.equal(window.document.querySelector('#category-list .row').getAttribute('href'),post.path);
+  window.close();
+});
+
 test('the Blog menu refreshes on each open and survives a failed refresh', async () => {
   const window = page('guestbook/index.html');
   const { document } = window;
