@@ -32,7 +32,7 @@ test('homepage preserves four chapters and links three essays independently of J
   const window = page('index.html');
   const { document } = window;
   const chapters = [...document.querySelectorAll('[data-chapter]')];
-  assert.deepEqual(chapters.map(el => el.id), ['about', 'notes', 'column', 'elsewhere']);
+  assert.deepEqual(chapters.map(el => el.id), ['about', 'research', 'column', 'elsewhere']);
   for (const chapter of chapters) assert.ok(chapter.querySelector('[data-chapter-copy]'));
   assert.equal(document.querySelectorAll('main a[href="/column/"]').length, 1);
   const links = () => [...document.querySelectorAll('#home-column-list a')].map(a => a.getAttribute('href'));
@@ -51,9 +51,37 @@ test('homepage preserves four chapters and links three essays independently of J
   window.close();
 });
 
+test('selected research links directly to paper questions and survives catalog refreshes', async () => {
+  const window = page('index.html');
+  const { document } = window;
+  const papers = JSON.parse(read('content/papers.json'));
+  const list = document.querySelector('#home-research-list');
+  const original = list.innerHTML;
+  const links = [...list.querySelectorAll('a')];
+  assert.equal(links.length, 3);
+  assert.equal(new Set(links.map(link => link.getAttribute('href'))).size, 3);
+  for (const link of links) {
+    const slug = link.getAttribute('href').match(/^\/resume\/papers\/([a-z0-9-]+)\/$/)?.[1];
+    assert.ok(papers[slug]);
+    assert.ok(link.querySelector('.paper-name').textContent.trim());
+    assert.equal(link.querySelector('.row-title').textContent, papers[slug].question);
+  }
+  assert.ok(document.querySelector('#research a[href="/resume/#publications"]'));
+  assert.ok(document.querySelector('nav a[href="/blog/"]'));
+  const calls = [];
+  window.fetch = async url => {
+    calls.push(url);
+    return { ok: true, json: () => [] };
+  };
+  loadCatalogScripts(window);
+  await restorePage(window);
+  assert.deepEqual(calls, ['/column/posts.json', '/column/posts.json']);
+  assert.equal(list.innerHTML, original);
+  window.close();
+});
+
 for (const [path, selector, section] of [
   ['index.html', '#home-column-list', 'column'],
-  ['index.html', '#home-blog-list', 'blog'],
   ['column/index.html', '#column-list', 'column'],
   ['blog/index.html', '#category-list', 'blog'],
   ['archives/index.html', '#arc-container', 'blog']

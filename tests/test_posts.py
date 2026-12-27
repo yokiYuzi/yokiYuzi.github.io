@@ -89,6 +89,12 @@ class PublicationTests(unittest.TestCase):
         self.assertIs(allowed['blog-new-article'], True)
         self.assertIs(allowed['column-new-article'], False)
         sitemap = ET.parse(self.output / 'sitemap.xml')
+        home = read(self.output / 'index.html')
+
+        def research(page):
+            return page.split('id="home-research-list">')[1].split('</ul>')[0]
+
+        self.assertEqual(research(home), research(read(self.source / 'index.html')))
         for section, listing in [('blog', 'archives'), ('column', 'column')]:
             route = f'/{section}/posts/new-article/'
             page = read(self.output / route.strip('/') / 'index.html')
@@ -109,8 +115,8 @@ class PublicationTests(unittest.TestCase):
             entry, = [item for item in index if item['path'] == route]
             self.assertEqual(entry['format'], 'markdown')
             self.assertEqual(entry['id'], section + '-new-article')
-            for target in ('index.html', f'{listing}/index.html'):
-                self.assertIn(f'href="{route}"', read(self.output / target))
+            self.assertIn(f'href="{route}"', read(self.output / listing / 'index.html'))
+            self.assertEqual(f'href="{route}"' in home, section == 'column')
             self.assertEqual([node.findtext('{*}lastmod') for node in sitemap.getroot()
                               if node.findtext('{*}loc') == SITE + route], ['2030-04-10'])
 

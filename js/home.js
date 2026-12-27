@@ -2,7 +2,7 @@
   一线 · One Line — homepage helpers.
   · Secondary links appear once their chapter reaches the middle of the screen.
   · On touch screens, tapping the quote shows its refresh control for a few seconds.
-  · Refresh each list from its catalog. Keep the published rows if the request fails.
+  · Refresh the essays from the Column catalog. Keep the published rows if the request fails.
 */
 (function () {
   'use strict';
@@ -32,7 +32,7 @@
 
   function row(post) {
     var li = document.createElement('li');
-    if (post.path.indexOf('/column/') === 0) li.lang = 'zh-CN';
+    li.lang = post.lang || 'zh-CN';
     var a = document.createElement('a');
     a.className = 'row row--dated';
     a.href = window.siteData.postURL(post);
@@ -53,14 +53,13 @@
     return li;
   }
 
-  function latest(section, posts) {
-    var list = document.getElementById('home-' + section + '-list');
+  function latestEssays(posts) {
+    var list = document.getElementById('home-column-list');
     if (!list || !Array.isArray(posts)) return;
     var seen = new Set();
-    var prefix = '/' + section + '/posts/';
     var recent = posts
       .filter(function (p) {
-        return p && typeof p.path === 'string' && p.path.indexOf(prefix) === 0 &&
+        return p && typeof p.path === 'string' && p.path.indexOf('/column/posts/') === 0 &&
           p.path !== '/column/posts/exam-clock/' && p.title && typeof p.date === 'string';
       })
       .sort(function (a, b) { return (b.date || '').localeCompare(a.date || ''); })
@@ -80,8 +79,5 @@
     if (!same) list.replaceChildren.apply(list, rows);
   }
 
-  if (!window.siteData?.onPosts) return;
-  ['blog', 'column'].forEach(function (section) {
-    window.siteData.onPosts(section, posts => latest(section, posts));
-  });
+  window.siteData?.onPosts?.('column', latestEssays);
 })();

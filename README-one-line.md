@@ -14,7 +14,7 @@ npm run preview
 
 ## 简历与论文页
 
-在 [Publications](http://127.0.0.1:4173/resume/#publications) 点击标题进入论文页。宽屏下悬停或聚焦标题可切换右侧预览。图形是原理示意，播放进度不表示实测数值。
+首页 [Selected research](http://127.0.0.1:4173/#research) 展示三项研究，选文和顺序在 `index.html` 的 `home-research-list` 中维护。每个问题直达论文页，All papers 打开 [Publications](http://127.0.0.1:4173/resume/#publications)。宽屏下悬停或聚焦简历中的论文标题可切换右侧预览。图形是原理示意，播放进度不表示实测数值。
 
 - `resume/index.html` 保留论文顺序、作者、题名、出处、状态和 DOI。标题链接为 `/resume/papers/<slug>/`，新增时沿用相邻条目的标记。
 - `content/papers.json` 用同一 slug 补充书目信息。用 `question` 和 `stakes` 交代问题与影响，`claim` 和 `summary` 解释贡献，`conclusion` 用一句通俗的话回答开头的问题。更新录用或发表状态时，同步检查简历条目。
@@ -34,7 +34,7 @@ npm run preview
 | `css/base.css` | 颜色、字体、导航、页脚。内页改版时可以直接复用 |
 | `css/home.css` | 首页版式和曲线舞台 |
 | `js/nav.js` | 导航：Blog 多级菜单（开启延时、关闭延时、安全三角区）、手机全屏菜单 |
-| `js/home.js` | 首页：读取最新三篇笔记和三篇专栏，章节靠近时显示次要链接（替换旧的 `home.js`） |
+| `js/home.js` | 刷新最新三篇专栏，章节靠近时显示次要链接 |
 | `js/home-line.js` | 曲线引擎 |
 | `js/tractatus.js` | 只改了一行：首页识别加入 `.hero-quote`，长句仍然不上首屏 |
 | `js/visitor-tracker.js` | 原文件，未改，首页继续记录访客 |

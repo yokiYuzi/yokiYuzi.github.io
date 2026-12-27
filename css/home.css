@@ -144,6 +144,15 @@ main { position: relative; z-index: 1; }
 
 .chapter-head { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; }
 
+.paper-name { color: var(--ink-2); font: var(--meta); }
+.row--paper:is(:hover, :focus-visible) .paper-name { color: var(--accent); }
+.row--paper .row-title { text-wrap: pretty; }
+@media (min-width: 640px) {
+  .row--paper { grid-template-columns: 96px minmax(0, 1fr) 24px; align-items: baseline; }
+  .row--paper .row-title { grid-column: 2; }
+  .row--paper .icon { grid-column: 3; grid-row: 1; align-self: center; }
+}
+
 .actions { display: flex; flex-wrap: wrap; gap: 12px 32px; }
 
 /* Secondary links wait until the reader is in the chapter, hovers it or tabs to them.

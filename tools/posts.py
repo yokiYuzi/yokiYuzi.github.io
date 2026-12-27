@@ -198,7 +198,7 @@ def update_sitemap(path: Path, catalogs: dict[str, list[dict]]) -> None:
         # A withdrawal or edit also changes the list pages.
         latest = max((p.get('updatedAt', '')[:10] or p['date'] for p in entries if p['path'] != '#'),
                      default='')
-        for route in ['/', f'/{section}/'] + (['/archives/'] if section == 'blog' else []):
+        for route in [f'/{section}/', '/archives/' if section == 'blog' else '/']:
             if route in by_path:
                 lastmod = by_path[route].find(ns + 'lastmod')
                 if lastmod is not None:
@@ -232,14 +232,14 @@ def publish_posts(root: Path, output: Path, catalogs: dict[str, list[dict]]) -> 
             article.write_text(with_comments(source, post), encoding='utf-8')
             comments[post['id']] = post['commentsEnabled']
         write_json(output / section / 'posts.json', visible)
-        recent = [post for post in published if post['path'] != CLOCK][:3]
-        update_list(output / 'index.html', f'id="home-{section}-list"', recent)
         page = output / section / 'index.html'
         if section == 'blog':
             count = f'<span class="num">{len(published)}</span>'
             page.write_text(read(page).replace('<span class="num"></span>', count), encoding='utf-8')
             update_list(output / 'archives' / 'index.html', 'class="archive-fallback"', published, archive=True)
         else:
+            recent = [post for post in published if post['path'] != CLOCK][:3]
+            update_list(output / 'index.html', 'id="home-column-list"', recent)
             update_list(page, 'id="column-list"', published)
     write_json(output / 'articles.json', comments)
     if catalogs:

@@ -4,7 +4,7 @@
   One line changes shape as the chapters scroll past:
     0 signal      hero        a measured time series, drifting slowly
     1 wave        about       the clean signal a model learns
-    2 likelihood  notes       a Gaussian likelihood; a dot marks its maximum
+    2 likelihood  research    a Gaussian likelihood with a dot at its maximum
     3 open loop   column      an open circle, gap facing down
     4 orbit       elsewhere   the brand mark's orbit, with its bead
 
