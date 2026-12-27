@@ -14,7 +14,7 @@ npm run preview
 
 ## 简历与论文页
 
-首页 [Selected research](http://127.0.0.1:4173/#research) 展示三项研究，选文和顺序在 `index.html` 的 `home-research-list` 中维护。每个问题直达论文页，All papers 打开 [Publications](http://127.0.0.1:4173/resume/#publications)。宽屏下悬停或聚焦简历中的论文标题可切换右侧预览。图形是原理示意，播放进度不表示实测数值。
+首页 [Selected research](http://127.0.0.1:4173/#research) 展示三项研究，选文和顺序在 `index.html` 的 `home-research-list` 中维护。每个问题直达论文页，All papers 打开 [Publications](http://127.0.0.1:4173/resume/#publications)。宽屏下悬停或聚焦简历中的论文标题可切换右侧预览。标有 Schematic 的图形是原理示意。JBHI 页的交互图使用原稿表 IV、X 的归一化归因值，数据与绘图在 `js/paper-attribution.js`。
 
 - `resume/index.html` 保留论文顺序、作者、题名、出处、状态和 DOI。标题链接为 `/resume/papers/<slug>/`，新增时沿用相邻条目的标记。
 - `content/papers.json` 用同一 slug 补充书目信息。用 `question` 和 `stakes` 交代问题与影响，`claim` 和 `summary` 解释贡献，`conclusion` 用一句通俗的话回答开头的问题。更新录用或发表状态时，同步检查简历条目。

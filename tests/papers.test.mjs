@@ -45,6 +45,13 @@ test('the static paper pages match the CV and cite the published versions', t =>
     const source = page.querySelector('#evidence .evidence-source');
     assert.ok(source.textContent.includes(evidence.source));
     assert.equal(source.querySelector('a')?.href, evidence.url);
+    if (paper.cohort) {
+      const cohort = page.querySelector('#cohort');
+      assert.equal(cohort.querySelector('.result-number').textContent, paper.cohort.metric);
+      assert.deepEqual([...cohort.querySelectorAll('tbody tr')].map(tr => [...tr.cells].map(cell => cell.textContent)), paper.cohort.rows);
+      assert.ok(cohort.querySelector('.evidence-source').textContent.includes(paper.cohort.source));
+      assert.ok(page.querySelector('.paper-links a[href="#cohort"]'));
+    }
     assert.equal(!!page.querySelector('.paper-links a[href="#algorithm"]'), !!algorithm);
     assert.deepEqual([...page.querySelectorAll('#algorithm li code')].map(el => el.textContent),
       algorithm?.steps.map(([step]) => step) ?? []);
@@ -70,6 +77,22 @@ test('the static paper pages match the CV and cite the published versions', t =>
       assert.equal(page.querySelector('[name="citation_doi"]'), null);
       assert.ok(row.textContent.toLowerCase().includes(page.querySelector('.paper-status').textContent.toLowerCase()));
     }
+  }
+});
+
+test('FHNet shows the highest-scoring lead in each manuscript interval for both tasks', () => {
+  const plot = plates['fetal-ecg-reconstruction'];
+  for (const [task, winners] of [
+    ['detection', [1, 5, 1, 1, 1, 5, 5, 1]],
+    ['reconstruction', [1, 3, 2, 2, 2, 2, 1, 2]]
+  ]) {
+    for (const [i, lead] of winners.entries()) {
+      const frame = plot(i / 8, task);
+      assert.match(frame, new RegExp('lead ' + lead + ' ranks first'));
+      assert.ok(frame.includes('L' + lead + ' 1.0000'));
+      assert.equal(plot((i + .9) / 8, task), frame);
+    }
+    assert.equal(plot(1, task), plot(7 / 8, task));
   }
 });
 

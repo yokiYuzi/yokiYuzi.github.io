@@ -1,5 +1,6 @@
-// Shared by the static build and the timeline. These drawings are schematic.
+// Shared by the static build and the timeline. Only the FHNet attribution plot uses reported data.
 // All geometry is a function of playback position so a frame can be revisited.
+import { attribution } from './paper-attribution.js';
 import { physics } from './paper-physics.js';
 
 const { sin, cos, PI, exp } = Math;
@@ -58,29 +59,6 @@ function trace(wave, start = 60, end = 660) {
     return xy(x, wave(x)) + ' ';
   });
 }
-function reconstruction(t) {
-  const center = 222 + 363 * t;
-  const lower = x => 389 - 66 * beat(x);
-  let signals = '', arcs = '';
-  for (const [i, y] of [111, 221].entries()) {
-    const channel = x => y - 42 * beat(x - 3 * i) + (i ? 1 : -1) * 26 * beat(x * .62 + 36) + 4 * sin(.25 * x + i);
-    signals += text(76, y - 65, 'Lead ' + (i + 1)) + path(trace(channel), ink, 1.75);
-    // Follow a moving window across the two input leads.
-    for (let j = -4; j <= 4; j++) {
-      const x = center + j * 38;
-      if (x < 60 || x > 660) continue;
-      const dx = j * 9 + 9 * i;
-      arcs += path('M' + xy(x, channel(x)) + 'Q' + xy(x + (i ? 80 : -80), 270) +
-        ' ' + xy(center + dx, lower(center + dx)), color, 1.35, .55 - .08 * Math.abs(j));
-      signals += dot(x, channel(x), 3.5);
-    }
-  }
-  return arcs + signals + text(122, 309, 'Reconstruction')
-    + path(trace(lower), color, 3.3)
-    + path('M' + xy(center, 297) + 'v130', grey, 1, .7, '4 5') + dot(center, lower(center), 7)
-    + layer(5, k => path('M' + (120 + k * 120) + ' 446v18', color, 3));
-}
-
 function fusion(t) {
   const split = x => Math.max(0, Math.min(1, (x - 198) / 255));
   const strand = (x, level) => {
@@ -158,7 +136,7 @@ export const still = slug => slug === 'cogent' ? .5 : .65;
 
 export const plates = {
   'fhnet-sde': relations,
-  'fetal-ecg-reconstruction': reconstruction,
+  'fetal-ecg-reconstruction': attribution,
   cogent: coinage,
   fhnet: fusion,
   dpmixsgd: saddle,

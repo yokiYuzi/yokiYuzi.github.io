@@ -45,45 +45,87 @@
   "fetal-ecg-reconstruction": {
     "venue": "IEEE Journal of Biomedical and Health Informatics",
     "status": "Submitted",
-    "topic": "Fetal ECG reconstruction",
-    "caption": "Arcs show how two synthetic leads can inform one interval of the reconstructed trace. The classifier uses the encoded leads directly.",
-    "question": "Can we flag an irregular rhythm before we recover a clear heartbeat?",
-    "stakes": "An abdominal ECG picks up two hearts at once. The mother’s heartbeat can drown out the fetal signal. If a detector first needs a clean fetal trace, any missing beat in that reconstruction can change its verdict.",
-    "claim": "Detect an irregular rhythm directly from the mixed ECG.",
-    "summary": "We built two tasks around the same FHNet encoder design. A decoder reconstructs the fetal waveform. A separate classifier reads patterns across leads and time directly from the encoder, so its decision does not depend on a reconstructed trace.",
+    "topic": "Explaining FHNet’s lead choices",
+    "caption": "Each column is one time interval. Dot area shows the magnitude of each lead’s Integrated Gradients (IG) score. The ring marks the highest score, scaled to 1 in each interval. The noise test follows below.",
+    "question": "Can we explain a fetal ECG prediction one lead at a time?",
+    "stakes": "A mother’s heartbeat can overwhelm the fetal signal. When a model reconstructs a beat or flags an irregular rhythm, we want to know which lead mattered, when it mattered and what happens if that lead picks up noise.",
+    "claim": "Trace each lead’s contribution, then put the explanation to the test.",
+    "summary": "We trained two FHNet models separately. One reconstructs the fetal ECG. The other detects irregular rhythms directly from mixed signals. We measured each lead’s contribution every quarter second for reconstruction and every half second for detection. We then tested how noise changed the leading input. Finally, we compared lead use across whole recordings.",
     "evidence": {
-      "kind": "Ablation study",
-      "title": "Which additions helped the detector?",
-      "metric": "+0.0684",
-      "label": "Gain in mean F1 from the basic encoder to the full model.",
+      "kind": "Rhythm detection · Noise test",
+      "title": "Lead 5 often took over from lead 1. The reverse was rare.",
+      "metric": "47.7%",
+      "label": "of intervals originally led by L1 switched to L5 when we added the strongest noise to L1.",
       "columns": [
-        "Encoder configuration",
-        "Mean F1 ↑",
-        "Fold SD"
+        "Noisy lead",
+        "Top lead after noise",
+        "Rate"
       ],
       "rows": [
         [
-          "Temporal attention",
-          "0.6513",
-          "0.1736"
+          "L1",
+          "L5",
+          "47.7%"
         ],
         [
-          "With attention across leads",
-          "0.6720",
-          "0.1961"
+          "L5",
+          "L1",
+          "1.6%"
         ],
         [
-          "With multi-scale filters too",
-          "0.7197",
-          "0.2184"
+          "L5",
+          "L5",
+          "98.4%"
         ]
       ],
-      "focus": 2,
-      "guide": "We added one component at a time. The largest step came when the encoder could examine both short and long patterns. F1 balances finding irregular rhythms with avoiding false alarms.",
-      "note": "We trained for 15 epochs on four-second windows from 25 six-lead NIFEA recordings. Scores varied substantially across the ten validation folds. This small study evaluated rhythm classification only.",
-      "source": "JBHI manuscript · April 2026 version · Table VII, p. 10"
+      "focus": 0,
+      "guide": "Each row counts only intervals where the noisy lead ranked first before we added noise. As we increased white noise on L1 from −20 to −5 dB relative to its signal, the switch rate to L5 rose from 7.2% to 47.7%. The table shows the −5 dB results.",
+      "note": "This test used correctly detected arrhythmia examples from fold 6 of NIFEA where the predicted class stayed the same. In a separate two-second reconstruction example, L2 took over in one of two L1-led intervals at −5 dB.",
+      "source": "JBHI manuscript · Figures 4 and 7, pp. 10 and 13"
     },
-    "conclusion": "The mixed recording still contains clues about rhythm, even when it’s hard to draw a clean trace of each beat."
+    "cohort": {
+      "kind": "Record-level comparison",
+      "metric": "23",
+      "label": "NIFEA recordings after addressing duplicate signals. Each counted once, regardless of length. The separate prediction benchmark used 25 recordings.",
+      "title": "Lead 5 was less dominant in arrhythmia recordings",
+      "columns": [
+        "Measure",
+        "Arrhythmia (10)",
+        "Normal (13)"
+      ],
+      "rows": [
+        [
+          "L5 balance (RAB)",
+          "−0.812",
+          "−1.180"
+        ],
+        [
+          "L5 mean share",
+          "30.82%",
+          "39.71%"
+        ],
+        [
+          "L5 ranked first",
+          "65.84%",
+          "95.85%"
+        ],
+        [
+          "L6 ranked first",
+          "33.92%",
+          "3.99%"
+        ],
+        [
+          "L6 mean share",
+          "24.28%",
+          "20.15%"
+        ]
+      ],
+      "focus": 0,
+      "guide": "We introduced Relative Attribution Balance (RAB), a log-ratio comparing one lead’s attribution with the other five. A higher value means weaker dominance of that lead. For abdominal lead 5, the group difference had an unadjusted p of 0.0011 and Cliff’s δ of +0.815. The ranking percentages show how often each lead came first across half-second intervals, averaged by recording.",
+      "note": "The maternal chest lead (L6) ranked first more often in arrhythmia recordings (adjusted q = 0.0302). Its mean share showed no significant difference (q = 0.4907). We fitted and studied the model on the same cohort. These exploratory findings describe model behavior. Their physiological meaning remains an open question.",
+      "source": "JBHI manuscript · Equation 4, p. 7 and Table XI, p. 13"
+    },
+    "conclusion": "FHNet’s prediction can stay the same even as the most influential ECG lead changes. Now we can see when that happens."
   },
   "cogent": {
     "venue": "NAACL 2027",

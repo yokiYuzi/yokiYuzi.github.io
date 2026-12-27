@@ -2,6 +2,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { JSDOM } from 'jsdom';
+import { attributionSource, tasks } from '../js/paper-attribution.js';
 import { physicsInset } from '../js/paper-insets.js';
 import { leadNames, plates, still } from '../js/paper-plates.js';
 
@@ -52,22 +53,23 @@ function source(entry) {
   return `<p class="evidence-source"><a href="${escape(entry.url)}">${title} <span aria-hidden="true">↗</span></a></p>`;
 }
 
-function evidenceView(p) {
-  const e = p.evidence;
+function evidenceView(p, id = 'evidence') {
+  const e = p[id];
+  const guideId = id === 'evidence' ? 'reading-guide' : id + '-guide';
   if (!e.rows.length || e.rows.some(row => row.length !== e.columns.length)) {
     throw Error('Incomplete comparison for ' + p.slug);
   }
   const spotlight = e.metric
     ? `<p class="result-number">${escape(e.metric)}</p><p class="result-caption">${escape(e.label)}</p>`
     : `<figure class="result-sketch">${physicsInset(p.slug)}<figcaption>Qualitative illustration</figcaption></figure>`;
-  return `<section class="paper-section" id="evidence" aria-labelledby="evidence-title">
+  return `<section class="paper-section" id="${id}" aria-labelledby="${id}-title">
         <div class="result-lead">
           <p class="section-label">${escape(e.kind)}</p>
           ${spotlight}
         </div>
         <div class="section-text">
-          <h2 id="evidence-title">${escape(e.title)}</h2>
-          <table class="comparison${e.metric ? ' numeric' : ''}" aria-labelledby="evidence-title" aria-describedby="reading-guide">
+          <h2 id="${id}-title">${escape(e.title)}</h2>
+          <table class="comparison${e.metric ? ' numeric' : ''}" aria-labelledby="${id}-title" aria-describedby="${guideId}">
             <thead><tr>${e.columns.map(s => `<th scope="col">${escape(s)}</th>`).join('')}</tr></thead>
             <tbody>${e.rows.map(([key,...values], i) => `
               <tr${i === e.focus ? ' class="featured"' : ''}>
@@ -75,7 +77,7 @@ function evidenceView(p) {
               </tr>`).join('')}
             </tbody>
           </table>
-          <p id="reading-guide">${escape(e.guide)}</p>
+          <p class="reading-guide" id="${guideId}">${escape(e.guide)}</p>
           <p class="study-note">${escape(e.note)}</p>
           ${source(e)}
         </div>
@@ -105,6 +107,7 @@ function paperView(p, i) {
   const authors = p.authors.map(a => a === 'C. Wang' ? '<strong>Chang Wang</strong>' : escape(a)).join(', ');
   const label = p.status || (p.title.startsWith('Comment on') ? 'Comment' : p.volume ? 'Journal article' : 'Conference paper');
   const frame = still(p.slug);
+  const hasTasks = p.slug === 'fetal-ecg-reconstruction';
   const arrow = '<span aria-hidden="true">↗</span>';
   return `
     <nav class="paper-nav" aria-label="Publications">
@@ -123,24 +126,31 @@ function paperView(p, i) {
         </header>
         <p class="paper-stakes">${escape(p.stakes)}</p>
         <figure class="plate" data-plate="${p.slug}">
-          <svg id="diagram" viewBox="0 0 720 520" fill="none" role="img" aria-labelledby="figure-title" aria-describedby="caption">
+          ${hasTasks ? `<div role="group" class="task-switch" aria-label="FHNet task" hidden>
+            ${Object.entries(tasks).map(([key, task]) => `<label>
+              <input type="radio" name="task" value="${key}" aria-controls="diagram"${key === 'detection' ? ' checked' : ''}>
+              <span>${escape(task.label)}</span>
+            </label>`).join('')}
+          </div>` : ''}
+          <svg id="diagram" viewBox="0 0 720 520" fill="none" role="img" aria-labelledby="figure-title" aria-describedby="${hasTasks ? 'interval-summary ' : ''}caption">
             <title id="figure-title">${escape(p.topic)}</title>
             <g id="drawing">${plates[p.slug](frame)}</g>
           </svg>
           <div class="controls" hidden>
             <button type="button" aria-controls="diagram">Play</button>
-            <input class="scrubber" aria-label="Illustration progress" aria-controls="diagram" type="range" min="0" max="100" step="1" value="${frame * 100}">
+            <input class="scrubber" aria-label="${hasTasks ? 'ECG time interval' : 'Illustration progress'}" aria-controls="diagram" type="range" min="0" max="${hasTasks ? 7 : 100}" step="1" value="${hasTasks ? Math.floor(frame * 8) : frame * 100}">
             ${p.slug === 'fhnet-sde' ? `<label>Lead <select aria-controls="diagram">
               <option value="all">All</option>${leadNames.map(c => `<option>${c}</option>`).join('')}
             </select></label>` : '<span class="progress" aria-hidden="true"></span>'}
           </div>
-          <figcaption id="caption"><strong>Schematic</strong> · ${escape(p.caption)}</figcaption>
+          <figcaption id="caption"><strong>${hasTasks ? escape(attributionSource()) : 'Schematic'}</strong> · ${escape(p.caption)}</figcaption>
         </figure>
         <div class="paper-meta">
           <h1>${escape(p.title)}</h1>
           <p class="byline">${authors}</p>
           <div class="paper-links">
-            <a href="#evidence">Results ↓</a>
+            <a href="#evidence">${p.cohort ? 'Noise test' : 'Results'} ↓</a>
+            ${p.cohort ? '<a href="#cohort">Recordings ↓</a>' : ''}
             ${p.algorithm ? '<a href="#algorithm">Algorithm ↓</a>' : ''}
             ${p.doi ? `<a href="https://doi.org/${escape(p.doi)}">Read paper ${arrow}</a>` : ''}
             ${p.preprint ? `<a href="https://arxiv.org/abs/${escape(p.preprint)}">Preprint ${arrow}</a>` : ''}
@@ -157,6 +167,7 @@ function paperView(p, i) {
       </section>
       ${algorithmView(p.algorithm)}
       ${evidenceView(p)}
+      ${p.cohort ? evidenceView(p, 'cohort') : ''}
       <section class="paper-section" id="takeaway">
         <h2 class="section-label">Takeaway</h2>
         <p>${escape(p.conclusion)}</p>

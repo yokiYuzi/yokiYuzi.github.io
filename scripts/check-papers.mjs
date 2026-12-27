@@ -46,8 +46,11 @@ async function checkPaperContent(page, path) {
     assert.equal(new URL(await link.getAttribute('href'), base).protocol, 'https:', path + ' invalid evidence URL');
   }
 
-  const table = page.locator('#evidence table');
-  assert.ok(await table.isVisible(), path + ' missing evidence table');
+  assert.ok(await page.locator('#evidence table').isVisible(), path + ' missing evidence table');
+  for (const table of await page.locator('.comparison').all()) await checkTable(table, path);
+}
+
+async function checkTable(table, path) {
   assert.ok(await table.locator('thead th').count() && await table.locator('tbody td').count(),
     path + ' missing evidence headings or data');
   const clipped = await table.evaluate(el => {
@@ -59,7 +62,7 @@ async function checkPaperContent(page, path) {
     for (let box = el.parentElement; box; box = box.parentElement) {
       if (box.scrollWidth > box.clientWidth + 1 && ['hidden', 'clip'].includes(getComputedStyle(box).overflowX))
         return box.id || box.className || box.tagName;
-      if (box.id === 'evidence') break;
+      if (box.classList.contains('paper-section')) break;
     }
     return null;
   });
@@ -69,6 +72,7 @@ async function checkPaperContent(page, path) {
 async function checkControls(page, reduced) {
   const button = page.locator('.controls button');
   const slider = page.locator('.controls input[type=range]');
+  const max = Number(await slider.getAttribute('max'));
   await slider.scrollIntoViewIfNeeded();
   const value = async () => Number(await slider.inputValue());
   const label = async () => (await button.innerText()).trim();
@@ -111,17 +115,33 @@ async function checkControls(page, reduced) {
   await page.mouse.down();
   await page.mouse.move(x + width * 0.7, y + height / 2, { steps: 5 });
   await page.mouse.up();
-  assert.ok(Math.abs(await value() - 70) < 10, page.url() + ' did not seek');
+  assert.ok(Math.abs(await value() / max - .7) < .1, page.url() + ' did not seek');
   assert.ok(await drawing() !== paused, page.url() + ' did not redraw after seeking');
   assert.equal(await label(), 'Play');
   await stationary();
   await slider.press('End');
-  assert.equal(await value(), 100);
+  assert.equal(await value(), max);
   assert.equal(await label(), 'Replay');
   await button.click();
   assert.equal(await label(), 'Pause');
-  assert.ok(await value() < 100);
-  await slider.fill('50');
+  assert.ok(await value() < max);
+  await slider.fill(String(Math.floor(max / 2)));
+}
+
+async function checkAttribution(page) {
+  const slider = page.locator('.controls input[type=range]');
+  await slider.fill('5');
+  const task = page.locator('.task-switch input:checked');
+  assert.equal(await task.inputValue(), 'detection');
+  assert.match(await slider.getAttribute('aria-valuetext'), /2\.50–3\.00 s, lead 5 ranks first/);
+  await task.press('ArrowRight');
+  assert.equal(await task.inputValue(), 'reconstruction');
+  assert.match(await page.locator('#caption strong').innerText(), /Table IV · 4 leads over 2 s/);
+  assert.match(await slider.getAttribute('aria-valuetext'), /1\.25–1\.50 s, lead 2 ranks first/);
+  await slider.press('ArrowRight');
+  assert.match(await slider.getAttribute('aria-valuetext'), /1\.50–1\.75 s, lead 1 ranks first/);
+  await task.press('ArrowLeft');
+  assert.match(await page.locator('#caption strong').innerText(), /Table X · 6 leads over 4 s/);
 }
 
 async function run(name, options) {
@@ -188,6 +208,7 @@ async function run(name, options) {
       assert.ok(await page.locator('.controls').isHidden());
     } else {
       await checkControls(page, options.reducedMotion === 'reduce');
+      if (await page.locator('.task-switch').count()) await checkAttribution(page);
       if (name === 'desktop') {
         const bib = page.locator('#bibtex');
         if (await bib.count()) await page.locator('#citation summary').click();
@@ -209,6 +230,10 @@ async function run(name, options) {
       }
     }
     await inspect(page, name + '-' + path.split('/').at(-2));
+    if (await page.locator('#cohort').count()) {
+      await page.locator('.paper-links a[href="#cohort"]').click();
+      await page.waitForURL(base + path + '#cohort');
+    }
     const algorithm = page.locator('.paper-links a[href="#algorithm"]');
     if (await algorithm.count()) {
       await algorithm.click();
