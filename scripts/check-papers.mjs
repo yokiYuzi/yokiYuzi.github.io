@@ -162,6 +162,11 @@ async function run(name, options) {
     if (response.status() >= 400) errors.push(response.status() + ' ' + response.url());
   });
 
+  // Simulate a visitor reaching the second title before the lazy diagram import resolves.
+  if (name === 'desktop') await page.route('**/js/paper-plates.js', async route => {
+    await page.locator('#publications a.paper-title').nth(1).focus();
+    await route.continue();
+  }, { times: 1 });
   await page.goto(resume);
   const titles = page.locator('#publications a.paper-title');
   const papers = await titles.evaluateAll(links => links.map(link =>
@@ -173,6 +178,7 @@ async function run(name, options) {
   if (name === 'desktop') {
     await preview.waitFor();
     const caption = preview.locator('a');
+    assert.equal(await caption.getAttribute('href'), base + papers[1].path);
     const last = papers.at(-1);
     await titles.last().hover();
     await page.waitForFunction(url => document.querySelector('.paper-preview a').pathname === url, last.path);

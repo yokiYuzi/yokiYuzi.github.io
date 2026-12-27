@@ -55,7 +55,9 @@ async function enable() {
   wide.addEventListener('change', describeShortcut);
   describeShortcut();
   slider.addEventListener('input', paint);
-  show(titles[0]);
+  // Focus or hover may already be on a paper when the diagram module finishes loading.
+  show(titles.find(link => link === document.activeElement)
+    ?? titles.find(link => link.matches(':hover')) ?? titles[0]);
   preview.hidden = false;
 }
 wide.addEventListener('change', enable);
