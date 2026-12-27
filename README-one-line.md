@@ -12,6 +12,16 @@ npm run preview
 
 打开 [本地写作页](http://127.0.0.1:4173/write/)，选择 Local sign in → Author。预览在隔离副本中运行，停止后清空。正式站点启用 GitHub 登录后，作者可以从账户菜单进入 /admin/ 管理文章、草稿和留言。文章页由构建脚本生成留言区，预览和上线均应使用构建结果。
 
+## 简历与论文页
+
+在 [Publications](http://127.0.0.1:4173/resume/#publications) 点击标题进入论文页。宽屏下悬停或聚焦标题可切换右侧预览。图形是原理示意，播放进度不表示实测数值。
+
+- `resume/index.html` 保留论文顺序、作者、题名、出处、状态和 DOI。标题链接为 `/resume/papers/<slug>/`，新增时沿用相邻条目的标记。
+- `content/papers.json` 用同一 slug 补充书目信息。用 `question` 和 `stakes` 交代问题与影响，`claim` 和 `summary` 解释贡献，`conclusion` 用一句通俗的话回答开头的问题。更新录用或发表状态时，同步检查简历条目。
+- `evidence` 记录同一条件下的结果表、读法、局限与出处。用 `metric` 和 `label` 突出定量结果，定性对照图在 `js/paper-insets.js` 注册。可选的 `algorithm.steps` 逐行配对伪代码和解释。核对版本和表号，公开前检查在审稿件的可披露范围。
+- 首屏动图在 `js/paper-plates.js` 与 `js/paper-physics.js` 中，输入为 0 到 1 的播放进度。
+- `tools/build_site.py` 调用 `scripts/papers.mjs` 生成静态子页和站点地图。修改后重启预览，另开终端执行 `node scripts/check-papers.mjs`，用本机 Chrome 检查宽屏、手机和禁用脚本的布局。两个终端使用相同的 `PORT`，默认 4173。
+
 ## 首页设计
 
 纯白页面上只有一条 1.5px 的绿色曲线。滚动时它依次变成信号、波、似然曲线、开环、轨道，对应首屏和四个章节。曲线用 SVG 绘制，不需要 WebGL 和 three.js。

@@ -1,0 +1,450 @@
+{
+  "fhnet-sde": {
+    "venue": "IEEE BigData 2026",
+    "status": "Accepted",
+    "topic": "Inter-lead dynamics",
+    "caption": "Select one of five abdominal leads (A1–A5) or the chest lead (Ch) to follow its connections. The changing weights are illustrative.",
+    "question": "Did the model learn the fetal rhythm or recognize the recording?",
+    "stakes": "We shuffled the labels on fetal ECG recordings. A classifier still guessed the assigned label on 99.2% of test clips. How? Clips from the same recording appeared in training and testing. Recognizing a familiar recording could pass for detecting an irregular heartbeat.",
+    "claim": "Trace a prediction back to 54 features of the ECG leads.",
+    "summary": "We added a second path to FHNet that tracks how the six ECG leads relate to one another. Nine statistics per lead describe how it distributes weight across leads, how fast those weights change and how much weight stays on itself. We can inspect the same 54 features that feed the classifier.",
+    "evidence": {
+      "kind": "Held-out recordings",
+      "title": "How well did the detector handle new recordings?",
+      "metric": "0.840",
+      "label": "Macro-F1 on unseen recordings, up from 0.799 with FHNet alone.",
+      "columns": [
+        "Detector",
+        "Macro-F1 ↑",
+        "Bootstrap SD"
+      ],
+      "rows": [
+        [
+          "BiLSTM",
+          "0.688",
+          "0.097"
+        ],
+        [
+          "FHNet",
+          "0.799",
+          "0.080"
+        ],
+        [
+          "FHNet-SDE",
+          "0.840",
+          "0.073"
+        ]
+      ],
+      "focus": 2,
+      "guide": "We trained on 24 complete recordings from NIFEA and tested on the one left out, rotating through all 25. Each recording got one prediction. Macro-F1 gives equal weight to normal and irregular rhythms. The last column shows how much the score varied under resampling.",
+      "note": "In the separate overlap test above, we froze the features and retrained a random forest. Its average accuracy on individual clips was 99.0% with the original labels and 99.2% across 1,000 random shuffles of the recording labels.",
+      "source": "IEEE BigData 2026 presentation · Slides 7–11 and 13"
+    },
+    "conclusion": "To see whether a detector can spot an irregular rhythm, test it on a whole recording it has never seen."
+  },
+  "fetal-ecg-reconstruction": {
+    "venue": "IEEE Journal of Biomedical and Health Informatics",
+    "status": "Submitted",
+    "topic": "Fetal ECG reconstruction",
+    "caption": "Arcs show how two synthetic leads can inform one interval of the reconstructed trace. The classifier uses the encoded leads directly.",
+    "question": "Can we flag an irregular rhythm before we recover a clear heartbeat?",
+    "stakes": "An abdominal ECG picks up two hearts at once. The mother’s heartbeat can drown out the fetal signal. If a detector first needs a clean fetal trace, any missing beat in that reconstruction can change its verdict.",
+    "claim": "Detect an irregular rhythm directly from the mixed ECG.",
+    "summary": "We built two tasks around the same FHNet encoder design. A decoder reconstructs the fetal waveform. A separate classifier reads patterns across leads and time directly from the encoder, so its decision does not depend on a reconstructed trace.",
+    "evidence": {
+      "kind": "Ablation study",
+      "title": "Which additions helped the detector?",
+      "metric": "+0.0684",
+      "label": "Gain in mean F1 from the basic encoder to the full model.",
+      "columns": [
+        "Encoder configuration",
+        "Mean F1 ↑",
+        "Fold SD"
+      ],
+      "rows": [
+        [
+          "Temporal attention",
+          "0.6513",
+          "0.1736"
+        ],
+        [
+          "With attention across leads",
+          "0.6720",
+          "0.1961"
+        ],
+        [
+          "With multi-scale filters too",
+          "0.7197",
+          "0.2184"
+        ]
+      ],
+      "focus": 2,
+      "guide": "We added one component at a time. The largest step came when the encoder could examine both short and long patterns. F1 balances finding irregular rhythms with avoiding false alarms.",
+      "note": "We trained for 15 epochs on four-second windows from 25 six-lead NIFEA recordings. Scores varied substantially across the ten validation folds. This small study evaluated rhythm classification only.",
+      "source": "JBHI manuscript · April 2026 version · Table VII, p. 10"
+    },
+    "conclusion": "The mixed recording still contains clues about rhythm, even when it’s hard to draw a clean trace of each beat."
+  },
+  "cogent": {
+    "venue": "NAACL 2027",
+    "status": "Under review",
+    "topic": "Shared vocabulary",
+    "caption": "In this invented example, one agent calls the gap between two circles “ollo.” The other learns the same word for the same gap.",
+    "question": "Can two AI agents solve more problems by inventing words?",
+    "stakes": "Two agents solving a hard problem may have to explain the same idea again and again. Each retelling takes time and can change the meaning. What if they could agree on a word for it once?",
+    "claim": "Give the agents a shared dictionary for one problem.",
+    "summary": "In COGENT, each agent first works alone. Over two rounds, they coin terms and post definitions on a shared board. In one Sudoku puzzle, an agent coined “vorcell” for a cell with only one possible digit. Its partner picked up the word and used it too.",
+    "evidence": {
+      "kind": "Benchmark comparison",
+      "title": "Shorter final messages, more correct answers",
+      "metric": "56.5%",
+      "label": "Fewer tokens in the final debate round on Humanity’s Last Exam.",
+      "columns": [
+        "Two-agent debate",
+        "Accuracy ↑",
+        "Final tokens ↓"
+      ],
+      "rows": [
+        [
+          "Standard debate",
+          "18.33%",
+          "988.76"
+        ],
+        [
+          "COGENT",
+          "27.00%",
+          "430.39"
+        ]
+      ],
+      "focus": 1,
+      "guide": "For two Claude Sonnet 4.6 agents, accuracy rose by 8.67 percentage points. The last column counts the average number of tokens, or pieces of text, the pair generated in round three.",
+      "note": "We ran each setting once. Creating and sharing terms takes extra model calls, so a shorter final round can still mean a more expensive conversation.",
+      "source": "COGENT · October 2026 manuscript under a different title · Tables 2 and 10, limitations"
+    },
+    "conclusion": "Once both agents knew what a word meant, they could say less in the last round and still solve more problems."
+  },
+  "fhnet": {
+    "venue": "ACM BCB 2025",
+    "year": 2025,
+    "pages": "45:1–45:6",
+    "preprint": "2509.19308",
+    "topic": "Multi-scale fusion",
+    "caption": "A synthetic trace separates into maternal and fetal rhythms. The brackets mark three time scales over the same interval.",
+    "question": "How do you separate two heartbeats recorded at the same time?",
+    "stakes": "A fetal heartbeat can almost disappear under the mother’s ECG. Finding the time of a beat only tells part of the story. To study its shape, researchers also need the small peaks and dips that interference can erase.",
+    "claim": "Use each lead to fill gaps in the others.",
+    "summary": "We built FetalHealthNet (FHNet) to learn which abdominal leads carry useful information at each moment. A graph links the leads, and a Transformer combines short features within a beat with longer patterns across beats. Together they reconstruct one fetal ECG trace.",
+    "evidence": {
+      "kind": "Waveform reconstruction",
+      "title": "How close was the recovered waveform?",
+      "metric": "0.991",
+      "label": "R² for FHNet on both real and simulated signals at the same window setting.",
+      "columns": [
+        "Model",
+        "Real R² ↑",
+        "Synthetic R² ↑"
+      ],
+      "rows": [
+        [
+          "LSTM",
+          "0.921",
+          "0.990"
+        ],
+        [
+          "Transformer",
+          "0.973",
+          "0.948"
+        ],
+        [
+          "FHNet_2",
+          "0.991",
+          "0.991"
+        ]
+      ],
+      "focus": 2,
+      "guide": "We compared models trained for 30 epochs at the same 300–50 input–output window setting. An R² closer to 1 means the recovered waveform more closely matches the reference. The advantage over the LSTM was much larger on real recordings.",
+      "note": "The real benchmark, ADFECGDB, covers five participants. FECGSYNDB provides simulated signals. Both scores measure waveform reconstruction. Testing for an irregular rhythm requires a separate evaluation.",
+      "source": "ACM BCB preprint · Table 1, p. 5",
+      "url": "https://arxiv.org/pdf/2509.19308#page=5"
+    },
+    "conclusion": "When a beat gets buried in one lead, another lead can help bring its shape back into view."
+  },
+  "dpmixsgd": {
+    "venue": "ACM MobiHoc 2025",
+    "year": 2025,
+    "pages": "371–380",
+    "preprint": "2508.07505",
+    "topic": "Decentralized optimization",
+    "caption": "Each dot cluster represents a noisy message between two devices. The contours illustrate the competing directions of a min-max problem.",
+    "question": "Can devices learn together without giving away their training data?",
+    "stakes": "Even when files stay on a device, updates sent to neighbors can reveal details of the data. How much noise can we add to protect those details before prediction quality suffers?",
+    "claim": "Add noise before devices share their updates.",
+    "summary": "DPMixSGD lets devices solve a min-max problem together. Each device tracks two noisy gradients, one to move downhill and the other uphill. Devices average updates with their neighbors without a central coordinator.",
+    "algorithm": {
+      "title": "One round on a device",
+      "steps": [
+        [
+          "g, h ← STORM(batch)",
+          "Estimate both gradients."
+        ],
+        [
+          "G, H ← g + nₓ, h + nᵧ",
+          "Add independent Gaussian noise."
+        ],
+        [
+          "Δ ← (G, H) − previous(G, H)",
+          "Find the change since last round."
+        ],
+        [
+          "v, u ← mix((v, u) + Δ)",
+          "Share and mix the updated trackers."
+        ],
+        [
+          "x′, y′ ← x − ηₓv, y + ηᵧu",
+          "Step downhill in x and uphill in y."
+        ],
+        [
+          "x, y ← mix(x′, y′)",
+          "Mix the proposed values."
+        ]
+      ],
+      "source": "Simplified from Algorithm 1 · p. 5",
+      "url": "https://arxiv.org/pdf/2508.07505#page=5"
+    },
+    "evidence": {
+      "kind": "Noise sensitivity",
+      "title": "What changed when the noise doubled?",
+      "metric": "−0.0130",
+      "label": "Change in Fashion-MNIST AUC as σ rose from 0.5 to 1.",
+      "columns": [
+        "Method",
+        "MNIST ↑",
+        "Fashion-MNIST ↑"
+      ],
+      "rows": [
+        [
+          "DM-HSGD",
+          "0.9937",
+          "0.9859"
+        ],
+        [
+          "DPMixSGD · σ = 0.5",
+          "0.9897",
+          "0.9757"
+        ],
+        [
+          "DPMixSGD · σ = 1",
+          "0.9796",
+          "0.9627"
+        ]
+      ],
+      "focus": 1,
+      "guide": "AUC measures how well the model ranks positive examples above negative ones. DM-HSGD is the non-private baseline. Both DPMixSGD runs used no gradient clipping.",
+      "note": "Here σ is the noise standard deviation. The privacy guarantee also depends on the number of devices, training rounds and assumptions in Theorem 2.",
+      "source": "MobiHoc preprint · Appendix C.1, Table 3, p. 29",
+      "url": "https://arxiv.org/pdf/2508.07505#page=29"
+    },
+    "conclusion": "Noise helps protect each device’s data. Doubling it made the model slightly worse at ranking examples on both tests."
+  },
+  "magnetic-backscatter": {
+    "venue": "EPL · 2023",
+    "year": 2023,
+    "volume": "141",
+    "number": "3",
+    "pages": "34001",
+    "topic": "Longitudinal field component",
+    "caption": "Arrows along the beam isolate the longitudinal component of the laser’s vector potential.",
+    "question": "Can the predicted spectrum change while the magnetic field stays the same?",
+    "stakes": "An experimenter adds a magnetic field and looks for a stronger signal coming back from an electron. To tell how much the magnet changes the light, the calculation first has to describe the laser accurately near its focus.",
+    "claim": "Restore the part of the laser field that points along the beam.",
+    "summary": "We revisited a calculation for a stationary electron in a magnetic field. The original model omitted the longitudinal component of the laser’s vector potential. We put that term back and recalculated the electron’s motion and the light it emitted in a tightly focused, circularly polarized pulse.",
+    "evidence": {
+      "kind": "Model comparison",
+      "title": "How the change reaches the spectrum",
+      "columns": [
+        "Recalculated quantity",
+        "Effect of restoring the longitudinal term"
+      ],
+      "rows": [
+        [
+          "Trajectory",
+          "The electron follows a different path through the pulse."
+        ],
+        [
+          "Electron energy",
+          "The calculated energy changes along that path."
+        ],
+        [
+          "Backscattered light",
+          "The predicted distribution of energy across frequencies changes too."
+        ]
+      ],
+      "guide": "The two calculations describe the same physical setup. Changing how the laser is modeled alters the predicted light traveling back toward its source, even with the magnetic field held fixed.",
+      "note": "The comment reports an effect under most of the conditions examined. Its size depends on the pulse and magnetic field settings.",
+      "source": "EPL · published comment, opening discussion",
+      "url": "https://academic.oup.com/epl/article-abstract/141/3/acb288/8765283"
+    },
+    "conclusion": "Changing the laser model can change which frequencies stand out in the scattered light, even when the magnet stays the same."
+  },
+  "electron-acceleration": {
+    "venue": "Chinese Physics B · 2023",
+    "year": 2023,
+    "volume": "32",
+    "number": "6",
+    "pages": "063201",
+    "topic": "Transverse acceleration",
+    "caption": "A point follows an idealized figure eight. The arrow shows transverse acceleration.",
+    "question": "Why does one side of a radiation pattern shine brighter?",
+    "stakes": "A linearly polarized laser pushes an electron from side to side. The light it gives off can form two bright regions. A detector aimed at one can receive far more energy than a detector aimed at the other.",
+    "claim": "Link the brighter peak to the electron’s sideways acceleration.",
+    "summary": "We simulated one electron’s motion across the beam. Stronger sideways acceleration meant more energy in the brightest direction. Sharper changes in that acceleration between the front and back of the pulse made the two peaks less evenly matched.",
+    "evidence": {
+      "kind": "Simulation",
+      "title": "Two thresholds in the laser scan",
+      "columns": [
+        "Field amplitude",
+        "What changed in the simulation"
+      ],
+      "rows": [
+        [
+          "a₀ above 5",
+          "Sideways acceleration became stronger early in the pulse and fell sharply later."
+        ],
+        [
+          "a₀ above 6",
+          "The angular pattern split into two branches as the radiation moved closer to the beam axis."
+        ]
+      ],
+      "guide": "Here a₀ measures the laser field strength. The wavelength was 1 μm, the beam waist and pulse width were each three wavelengths, and the initial phase was zero.",
+      "note": "Across this scan, peak energy per unit solid angle grew roughly as a₀⁵. The thresholds describe this pulse geometry and can shift with other settings.",
+      "source": "Chinese Physics B · Section 3.2, Figures 6–9",
+      "url": "https://cpb.iphy.ac.cn/en/article/doi/10.1088/1674-1056/ac89e6"
+    },
+    "conclusion": "As the pulse got stronger, where you placed the detector mattered more. One side brightened much faster than the other."
+  },
+  "gamma-modulation": {
+    "venue": "Applied Optics · 2022",
+    "year": 2022,
+    "volume": "61",
+    "number": "20",
+    "pages": "6038–6045",
+    "topic": "Circular polarization",
+    "caption": "A rotating electric field traces a helix along the laser’s direction of travel.",
+    "question": "How can a γ-ray beam carry more energy in a narrower cone?",
+    "stakes": "A detector with a small opening collects only the rays that reach it. A collision can release more energy overall and still send much of that energy past the detector.",
+    "claim": "Identify which change raises energy and tightens the beam.",
+    "summary": "We modeled one high-energy electron colliding with a tightly focused, circularly polarized laser pulse. We varied the electron’s starting energy, the laser intensity and the pulse duration separately. For each change, we calculated how much energy the collision radiated and where it went.",
+    "evidence": {
+      "kind": "Simulation",
+      "title": "Only one change narrowed the beam",
+      "columns": [
+        "What increased",
+        "Radiated energy",
+        "Beam spread"
+      ],
+      "rows": [
+        [
+          "Electron energy",
+          "Higher",
+          "Narrower"
+        ],
+        [
+          "Laser intensity",
+          "Higher overall",
+          "Wider"
+        ],
+        [
+          "Pulse duration",
+          "Higher",
+          "Wider"
+        ]
+      ],
+      "focus": 0,
+      "guide": "The simulated electrons started with at least 1,000 times their rest energy (γ ≥ 1,000). In the electron-energy scan, the normalized laser amplitude was 1 and the pulse length was three wavelengths.",
+      "note": "The table shows the direction of each effect. Raising the laser intensity also produced an abrupt change in radiated energy within the scan.",
+      "source": "Applied Optics · Abstract and Fig. 5",
+      "url": "https://opg.optica.org/ao/abstract.cfm?uri=ao-61-20-6038"
+    },
+    "conclusion": "Giving the electron more energy narrowed the beam. Making the laser pulse stronger or longer spread the rays farther apart."
+  },
+  "gamma-collimation": {
+    "venue": "Laser Physics Letters · 2022",
+    "year": 2022,
+    "volume": "19",
+    "number": "6",
+    "pages": "065301",
+    "topic": "Beam and spectrum",
+    "caption": "The fan shows the angular spread of γ-rays. As laser intensity rises, harmonic lines shift toward lower frequencies.",
+    "question": "Can a stronger laser keep γ-rays at nearly one energy?",
+    "stakes": "For some experiments, most of the rays need to hit the same small target and carry nearly the same energy. A tight beam solves the first problem. A narrow range of frequencies solves the second.",
+    "claim": "Track where the rays go and how their energy spreads.",
+    "summary": "We modeled a high-energy electron colliding with a focused, circularly polarized laser pulse. As we increased laser intensity, we measured two properties of the simulated radiation separately. Collimation describes the spread of directions. Monochromaticity describes how similar the photon energies are.",
+    "evidence": {
+      "kind": "Simulation",
+      "title": "A narrow band can open into a continuum",
+      "columns": [
+        "Laser intensity",
+        "Radiated energy",
+        "Spectrum"
+      ],
+      "rows": [
+        [
+          "Low",
+          "Rises with intensity",
+          "Narrow band"
+        ],
+        [
+          "Relativistic",
+          "Can change abruptly",
+          "Broad, tunable band"
+        ]
+      ],
+      "guide": "At low intensity the rays stayed tightly grouped. As intensity rose, peaks in the spectrum shifted toward lower frequencies. This is called a redshift. At high intensity a continuous band of frequencies could emerge.",
+      "note": "These trends apply to the focused pulse in the model. The sketch illustrates the change in spectral shape. It has no numerical frequency scale.",
+      "source": "Laser Physics Letters · Abstract",
+      "url": "https://iopscience.iop.org/article/10.1088/1612-202X/ac6614"
+    },
+    "conclusion": "A weaker pulse kept the rays close in energy. A strong pulse could produce a much wider range for experiments that need it."
+  },
+  "pulse-position": {
+    "venue": "Physics of Plasmas · 2022",
+    "year": 2022,
+    "volume": "29",
+    "number": "11",
+    "pages": "114703",
+    "topic": "Initial electron position",
+    "caption": "The two trajectories begin on opposite sides of the focus. Watch the direction of each electron as the pulse passes.",
+    "question": "What makes an electron turn back as a laser pulse fades?",
+    "stakes": "A laser pulse pushes an electron forward, then slows it down. Some electrons turn around as the pulse fades. If the starting point alone can reverse the outcome, a simulation needs to specify exactly where the electron begins.",
+    "claim": "Move the starting point and leave the laser alone.",
+    "summary": "In this comment, we test the role of the electron’s initial position. We use a Gaussian pulse model that accounts for how the beam changes near its focus. We then place an electron before, at and beyond that focus and follow its motion through the same pulse.",
+    "evidence": {
+      "kind": "Simulation",
+      "title": "Three starting points, two final directions",
+      "columns": [
+        "Starting point",
+        "Motion as the pulse ends"
+      ],
+      "rows": [
+        [
+          "Before focus (z < 0)",
+          "Turns back toward −z."
+        ],
+        [
+          "At focus (z = 0)",
+          "Continues toward +z."
+        ],
+        [
+          "Beyond focus (z > 0)",
+          "Continues toward +z."
+        ]
+      ],
+      "focus": 0,
+      "guide": "The pulse traveled along +z. We held its normalized amplitude at 0.5, its width at ten wavelengths and its waist radius at five wavelengths, with zero initial phase.",
+      "note": "Although the electron’s final direction changed, the simulations showed the same backscattered spectrum and harmonic orders across the positions tested.",
+      "source": "Physics of Plasmas · Comment 114703, Figures 1–3",
+      "url": "https://pubs.aip.org/aip/pop/article-pdf/doi/10.1063/5.0118993/16632677/114703_1_online.pdf"
+    },
+    "conclusion": "The same pulse could send the electron either way. In these simulations, only the electron starting before the focus turned back."
+  }
+}

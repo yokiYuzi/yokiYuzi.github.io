@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import subprocess
 
 from posts import load_catalogs, publish_posts
 
@@ -39,6 +40,9 @@ def build(root: Path, output: Path, *, skip_livephotos: bool = False) -> list[di
     (output / '.nojekyll').touch()
     (output / 'revision.txt').write_text((os.environ.get('GITHUB_SHA') or 'local') + '\n', encoding='utf-8')
     publish_posts(root, output, catalogs)
+    if (root / 'resume/index.html').exists():
+        renderer = Path(__file__).resolve().parents[1] / 'scripts/papers.mjs'
+        subprocess.run(['node', str(renderer), str(root), str(output)], check=True, timeout=30)
     if skip_livephotos:
         print(f'Built {output} for preview without Live Photos.', flush=True)
         return []
