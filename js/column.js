@@ -19,7 +19,7 @@
     var entries = document.createDocumentFragment();
     published.forEach(function (post) {
       var item = document.createElement('li');
-      item.lang = 'zh-CN';
+      item.lang = post.lang || 'zh-CN';
       var link = document.createElement('a');
       link.className = 'row row--dated';
       link.href = window.siteData.postURL(post);

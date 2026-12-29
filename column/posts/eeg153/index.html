@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can you beat 153 bytes? · EEG 153</title>
+<link rel="canonical" href="https://yokiyuzi.github.io/column/posts/eeg153/">
+<meta name="description" content="Left or right? Try four real brain recordings against 153 bytes of Python, then see what the code got right.">
+<meta name="theme-color" content="#ffffff"><meta name="color-scheme" content="light">
+<meta property="og:title" content="Can you beat 153 bytes?"><meta property="og:description" content="Three seconds of brain waves. One left-or-right guess.">
+<meta property="og:url" content="https://yokiyuzi.github.io/column/posts/eeg153/">
+<meta property="article:published_time" content="2026-12-29">
+<meta property="og:image" content="https://yokiyuzi.github.io/column/posts/eeg153/cover.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M0 20h9l4-9 5 21 6-30 5 22 4-4h7' stroke='%236900ab' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#141217;--mut:#625e6a;--v:#6b00b6;--b:#284abc;--rule:#e5e2e9;--pale:#f6f0fc;--mono:ui-monospace,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{color:var(--ink);font:17px/1.57 Arial,"Helvetica Neue",sans-serif;margin:0}::selection{background:#e8d4ff}
+main,nav,footer{width:min(1180px,88vw);margin:auto}header{border-bottom:1px solid var(--rule)}
+a,button,summary{font:inherit;color:inherit;cursor:pointer;text-underline-offset:4px}button{padding:0;border:none;background:none}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #9878ee;outline-offset:4px}
+a{text-decoration:none}a:hover,button:hover{color:var(--v)}[hidden]{display:none!important}
+nav,.brand,.actions,.small,.header,.tiny,.choice,.legend,footer,.flex,.next{display:flex;align-items:center}nav{height:80px;gap:35px;font-size:15px}
+.brand{gap:11px;margin-right:auto;font:700 20px var(--mono);letter-spacing:-.04em}.brand svg{width:50px;color:var(--v)}
+.small{gap:7px;color:var(--v);font:600 15px var(--mono)}.small svg{width:18px;height:18px}
+.hero{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:7.3%;padding:clamp(58px,7vw,108px) 0 clamp(65px,7.5vw,110px);align-items:center}
+h1,h2,p{margin:0}h1{font-size:clamp(60px,6.2vw,87px);line-height:.99;letter-spacing:-.071em}h1 span{color:var(--v);display:block}
+.intro .meta{margin-bottom:18px;font-size:13px}
+.intro p{margin:25px 0 30px;font-size:clamp(18px,1.54vw,22px);line-height:1.48;letter-spacing:-.017em;max-width:455px}
+.actions{gap:23px;flex-wrap:wrap}.watch,.next{display:inline-flex;align-items:center;border-radius:100px;background:var(--ink);color:#fff;padding:14px 23px;gap:11px;font-weight:600;font-size:16px}
+.watch:hover,.next:hover{background:var(--v);color:white}.watch svg{width:14px;height:15px}.watch span{font:14px var(--mono);opacity:.78;padding-left:3px}
+.jump{font-size:16px;font-weight:600;display:inline-flex;align-items:center;gap:7px}.jump svg{height:16px;width:16px}
+.trial{min-width:0}.tiny{font:14px var(--mono);color:var(--mut);gap:10px}.header{justify-content:space-between;gap:16px}
+.header strong{color:var(--v);font:600 15px var(--mono)}.lights{display:flex;gap:6px}
+.lights i{display:block;width:20px;height:4px;background:#e3ddeb}.lights i.active{background:var(--v)}.lights i.done{background:#b18ccc}
+.signal{margin-top:16px;position:relative}.signal img{display:block;width:100%;height:auto}.signal:after{content:"";position:absolute;inset:0 0 0 auto;width:0;pointer-events:none}
+.signal.scan:after{animation:scan .83s ease-out both;background:#fff;border-left:2px solid var(--v)}
+@keyframes scan{0%{width:100%;opacity:1}84%{opacity:1}100%{width:0;opacity:0}}
+.legend{font:13px var(--mono);color:var(--mut);justify-content:space-between;margin:6px 0 20px}
+.guess,.feedback{display:grid;grid-template-columns:1fr 1fr;gap:15px;min-height:82px}
+.choice{border:1.5px solid #aaa4b4;border-radius:11px;gap:15px;justify-content:center;font-size:21px;font-weight:600;letter-spacing:-.025em;transition:background .14s,border-color .14s}
+.choice svg{height:51px;width:51px}.choice:first-child svg{transform:scaleX(-1)}.choice:hover,.choice:focus-visible{background:var(--pale);border-color:var(--v);color:var(--v)}
+.feedback{grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}.next{font-size:15px;padding:11px 18px}.feedback b{font-size:20px;letter-spacing:-.03em}
+#compare{font-size:15px;color:var(--mut)}.trial .foot{font-size:13px;color:var(--mut);margin-top:11px;text-align:center}
+section{scroll-margin-top:24px}section+section{border-top:1px solid var(--rule);padding:58px 0}
+h2{font-size:clamp(31px,3.25vw,45px);letter-spacing:-.052em;line-height:1.1}
+.caption{font-size:16px;color:var(--mut);margin-top:13px}.actions.tight{font-size:14px;gap:22px}
+.actions.tight button{font-weight:600}
+.codepart{display:grid;grid-template-columns:minmax(0,1.46fr) minmax(0,1fr);gap:6%;align-items:center}
+.codepart>div{min-width:0}
+pre{font:clamp(14px,1.46vw,20px)/1.84 var(--mono);padding:4px 0 10px;margin:22px 0 8px;overflow-x:auto;tab-size:2}
+mark{background:var(--pale);color:var(--v);font-weight:bold;box-shadow:0 0 0 2px var(--pale)}
+.decode{display:flex;gap:19px;align-items:center;justify-content:space-between}
+.decode p{color:var(--mut);font-size:15px;line-height:1.45}.decode b{font-size:17px;color:var(--ink);display:block;margin:0 0 6px}
+.gridbox{flex:0 0 43%;position:relative}canvas{width:100%;display:block;aspect-ratio:1}
+#chars{display:grid;grid-template-columns:repeat(22,minmax(0,1fr));margin:13px 0}
+#chars button{font:18px var(--mono);padding:7px 0;border-bottom:1px solid #ddd;color:var(--ink);border-radius:0}
+#chars button[aria-pressed=true],#chars button:hover{background:var(--v);color:white;border-color:var(--v)}
+#weights{color:var(--v);font:600 15px/1.35 var(--mono)}.codepart .quiet{color:var(--mut);font-size:14px;max-width:620px}
+details{margin-top:22px;color:var(--mut);font-size:15px}summary{font-size:15px;font-weight:600;color:var(--ink);width:max-content;max-width:100%}details p{margin-top:12px;max-width:850px}
+.results{display:grid;grid-template-columns:1fr 1.06fr;gap:6%;align-items:center}
+.totals{display:flex;align-items:baseline;gap:45px;margin:24px 0 19px}.totals b{font-size:clamp(55px,5vw,72px);display:block;line-height:1.12;letter-spacing:-.07em}
+.totals div:first-child b{color:var(--v)}.totals small{font-size:15px}.totals span{display:block;color:var(--mut);font:13px var(--mono);margin-top:6px}
+.results figure{margin:0}
+.chart{position:relative;margin:22px 0 14px;padding:0 9px 0 49px}
+#bars{height:160px;position:relative;display:flex;justify-content:space-between;gap:0}
+#bars:before,#bars:after{position:absolute;border-top:1px dashed #ccc7d2;width:100%;content:"";left:0;bottom:18.1818%}
+#bars:after{bottom:63.63636%;border-top-style:solid;border-color:#edeaf1}
+#bars button{width:11%;height:100%;position:relative;z-index:1;font:13px var(--mono);color:var(--mut);border-radius:4px}
+#bars button:after{content:"";position:absolute;left:50%;bottom:18.1818%;height:var(--h);width:3px;background:currentColor;transform:translateX(-50%)}
+#bars button:before{content:"";position:absolute;background:currentColor;width:13px;height:13px;bottom:calc(18.1818% + var(--h));transform:translate(-50%,50%);border-radius:50%;left:50%}
+#bars button[aria-pressed=true],#bars button:hover{background:#f1e5fc80;color:var(--v);font-weight:700}
+#bars button span{position:absolute;bottom:-4px;left:50%;transform:translateX(-50%)}
+.tick{position:absolute;left:0;bottom:18.1818%;font:13px var(--mono);color:var(--mut);transform:translateY(48%)}.tick.t75{bottom:63.63636%}
+#readout{font:15px var(--mono);color:var(--v);text-align:center;margin:20px 0 0}
+footer{border-top:1px solid var(--rule);padding:24px 0 34px;gap:18px 28px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+footer a{text-decoration:underline}.push{margin-left:auto}dialog{padding:0;border:0;max-height:100dvh;max-width:100vw;overflow:visible;background:transparent}
+dialog::backdrop{background:#101012db}dialog video{display:block;width:min(89vw,83vh,1080px);height:auto;background:#fff;aspect-ratio:1}
+dialog .header{margin-bottom:10px;color:white;font-size:15px}dialog .header button{font-size:16px;padding:4px 0 4px 9px}
+dialog .header button:hover{color:white;text-decoration:underline}
+@media(max-width:1040px){main,nav,footer{width:91vw}.hero{gap:5%}h1{font-size:6.36vw}.codepart{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:4%}.decode{display:block}.totals{gap:30px}}
+@media(min-width:811px) and (max-width:1040px){.gridbox{width:170px;margin:20px auto 0}}
+@media(max-width:810px){nav{height:62px;gap:21px;font-size:14px}.brand{font-size:17px}.brand svg{width:39px}main,nav,footer{width:min(88vw,590px)}.hero,.codepart,.results{grid-template-columns:minmax(0,1fr);gap:38px}.hero{padding:39px 0 48px}.intro p{margin:16px 0 20px;max-width:490px;font-size:18px}h1{font-size:clamp(51px,11vw,72px)}.trial .foot{font-size:12px}.choice{gap:7px}.choice svg{width:45px;height:45px}.guess,.feedback{min-height:70px}section+section{padding:42px 0}pre{font-size:clamp(12px,2.82vw,18px)}.decode{display:flex;gap:22px}.gridbox{display:block;flex-basis:31%}.results{gap:18px}.push{margin-left:0}.actions{gap:17px}.watch{padding:12px 18px}.watch,.jump{font-size:15px}.totals{gap:27px;justify-content:space-between}.tiny{font-size:13px}.signal{margin-top:11px}.legend{margin-bottom:14px}}
+@media(max-width:550px){nav .optional{display:none}.brand{gap:7px}nav .small{font-size:13px}.hero{gap:34px}.intro p{font-size:17px}.choice{font-size:18px}.choice svg{height:41px;width:41px}.feedback b{font-size:17px}#compare{font-size:13px}.next{font-size:14px;padding:10px 13px}.header{gap:6px}.codepart .header{flex-wrap:wrap;gap:18px}.decode{flex-direction:column;align-items:flex-start}.gridbox{width:61%;margin:0 auto}.decode>div:first-child{width:100%}.totals small{font-size:13px}.totals span{font-size:12px}#readout{font-size:13px}.tick{font-size:12px}.chart{padding-left:34px}#chars button{font-size:17px}.actions{gap:16px}.lights i{width:13px}.watch span{display:none}.watch:after{content:"26s";font:13px var(--mono)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.signal.scan:after{display:none}}
+</style></head>
+<body>
+<header><nav aria-label="Main">
+<a href="#" class="brand" aria-label="EEG 153 home"><svg viewBox="0 0 56 36" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linejoin="round" aria-hidden="true"><path d="M0 18h7l4-8 6 17 6-25 8 32 5-21 4 9 5-7 3 3h8"/></svg>EEG 153</a>
+<a class="optional" href="#code">The code</a><a href="#results">Results</a>
+<a class="small" href="153.py" download="153.py"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M12 2v13M6 9l6 6 6-6M4 15v5h16v-5"/></svg>153.py</a>
+</nav></header>
+<main>
+<article>
+<section class="hero">
+<div class="intro essay-prose">
+<div class="meta tiny"><a href="/column/">← Personal Column</a> · <time datetime="2026-12-29">2026-12-29</time></div>
+<h1>Can you beat <span>153 bytes?</span></h1>
+<p>Someone imagined moving one hand. Can you tell which one from three seconds of brain waves? Try it against four lines of Python.</p>
+<div class="actions">
+<button class="watch" id="watch"><svg viewBox="0 0 14 16" fill="currentColor" aria-hidden="true"><path d="M1 1L13 8 1 15Z"/></svg>Watch the film <span>0:26</span></button>
+<a href="#code" class="jump">See the code <svg viewBox="0 0 22 22" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><path d="M11 2v17M4 12l7 7 7-7"/></svg></a>
+</div></div>
+<div class="trial" aria-label="Guess the cue">
+<div class="header"><div class="tiny"><strong id="trialNo">Trial 1 of 4</strong><div aria-hidden="true" class="lights" id="steps"><i class="active"></i><i></i><i></i><i></i></div></div><span class="tiny">3 of 22 EEG sensors</span></div>
+<div class="signal scan" id="sweep"><img id="wave" alt="Brain waves from three scalp sensors during the trial" width="1440" height="510" src="t1.png"></div>
+<div class="legend"><span>0 s</span><span>1 s</span><span>2 s</span><span>3 s</span></div>
+<div id="guess" class="guess"><button class="choice" id="left"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M 38 94 C 38 84 35 81 29 75 C 23 69 19 60 10 50 C 7 47 9 43 13 43 C 19 42 24 49 29 54 C 31 56 33 55 32 51 L 24 19 C 22 11 32 8 35 16 L 43 42 C 44 44 45 43 45 41 L 42 11 C 41 3 53 2 54 10 L 57 41 C 57 43 59 43 59 41 L 62 16 C 63 8 74 9 73 17 L 71 45 C 71 47 73 48 74 45 L 81 29 C 84 22 93 25 91 32 L 84 55 C 81 65 83 74 76 82 C 73 86 73 89 73 94"/>
+</svg> Left</button><button class="choice" id="right"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M 38 94 C 38 84 35 81 29 75 C 23 69 19 60 10 50 C 7 47 9 43 13 43 C 19 42 24 49 29 54 C 31 56 33 55 32 51 L 24 19 C 22 11 32 8 35 16 L 43 42 C 44 44 45 43 45 41 L 42 11 C 41 3 53 2 54 10 L 57 41 C 57 43 59 43 59 41 L 62 16 C 63 8 74 9 73 17 L 71 45 C 71 47 73 48 74 45 L 81 29 C 84 22 93 25 91 32 L 84 55 C 81 65 83 74 76 82 C 73 86 73 89 73 94"/>
+</svg> Right</button></div>
+<div id="feedback" class="feedback" hidden><div role="status"><b id="cue"></b><div id="compare"></div></div><button id="next" class="next">Next →</button></div>
+<p class="foot" id="foot">Pick a hand to reveal the cue and the computer’s guess.</p>
+</div></section>
+<section id="code">
+<div class="codepart"><div>
+<div class="header"><h2>Four lines of Python</h2><div class="actions tight"><button class="small" id="copy">Copy code</button></div></div>
+<p class="caption">The filter, weights and final decision fit in 153 bytes.</p>
+<pre id="python" aria-label="Python classifier" tabindex="0">from numpy import*
+X=fft.irfft(fft.rfft(X)*(abs(r_[:193]-57)&lt;34))
+a=r_[*b&#x27;<mark>+G&gt;5&gt;?HcP&gt;OaXcQHX^RGPG</mark>&#x27;]-76
+p=(a//9)@X@abs(log(X.clip(1e-8))).T@(a%9-4)&gt;=-96124</pre>
+<p class="quiet">The code keeps brain rhythms from 8 to 30 Hz and combines them into one score. At or above the cutoff, it predicts right. Below it, left.</p>
+</div><div class="decode"><div style="min-width:0;flex:1">
+<p><b>22 characters. 44 weights.</b>Each character stores two numbers for one sensor. Pick a character to see its pair.</p>
+<div id="chars" role="group" aria-label="Encoded weights"></div><div id="weights" aria-live="polite"></div></div>
+<div class="gridbox"><canvas id="matrix" width="440" height="440" role="img" aria-label="The 22 by 22 weight grid with the selected row and column highlighted"></canvas></div></div>
+<details><summary>How to run it</summary>
+<p>Give the program a NumPy array called <code>X</code>. It needs three seconds of electrical activity recorded at the scalp (EEG), starting half a second after the cue. Use 22 rows of 384 samples each, in microvolts at 128 samples per second, with dtype <code>float64</code>. We tested Python 3.13 and NumPy 2.3.5. The program reassigns <code>X</code>. Its answer <code>p</code> is true for right and false for left.</p>
+<p>Sensor order: Fz, FC3, FC1, FCz, FC2, FC4, C5, C3, C1, Cz, C2, C4, C6, CP3, CP1, CPz, CP2, CP4, P1, Pz, P2, POz.</p>
+<p>Subtract 76 from each character’s ASCII value. Floor division by 9 gives the first weight. The remainder minus 4 gives the second. Multiplying the two sets of weights together, one row and one column at a time, gives 484 entries. Purple means positive and blue means negative. We chose this encoding and fitted the values on training data.</p>
+<p><a class="small" href="153.py" download="153.py">Download the exact 153 bytes ↓</a></p>
+</details>
+</section>
+<section id="results"><div class="results">
+<div><h2>How often was it right?</h2>
+<div class="totals"><div><small>Featured person</small><b>84%</b><span>242 / 288 correct</span></div><div><small>All 9 people</small><b>66%</b><span>1,717 / 2,592 correct</span></div></div>
+<p class="caption">We trained the code on eight people and tested it on the ninth. We repeated this for everyone. Each program took 153 or 154 bytes.</p></div>
+<figure><div class="header"><strong>Accuracy by person</strong><div class="tiny">Chance ≈ 50%</div></div>
+<div class="chart"><span class="tick">50%</span><span class="tick t75">75%</span><div id="bars" aria-label="Select a person"></div></div>
+<figcaption id="readout" aria-live="polite"></figcaption></figure>
+</div>
+<details><summary>What did we test?</summary><p>In a lab, a screen told people which hand to imagine moving. The program had to predict that instruction from brain activity. For this two-choice task, we used only the left and right trials from BCI Competition IV, dataset 2a. Each person had 144 trials per session, evenly split between hands.</p>
+<p>The four examples above are consecutive trials 5–8 from person 03’s second session. The plots show three filtered sensor traces. The program used all 22. This person and feature were chosen after earlier experiments. The results are exploratory and vary substantially from person to person.</p>
+<p>We fitted the weights using only the other eight people’s first sessions. After evaluation, we shortened two pieces of NumPy syntax. All 2,592 predictions stayed the same. The byte count includes the Python source with LF line endings and no final newline. It excludes Python, NumPy and preparing the three-second input.</p>
+<p><a class="small" href="results.csv" download="results.csv">Download all nine results ↓</a></p></details></section>
+</article>
+</main>
+<footer><span>EEG 153</span><a href="https://www.bbci.de/competition/iv/desc_2a.pdf" rel="noopener">BCI Competition IV · 2a</a><a href="https://doi.org/10.3389/fnins.2012.00055" rel="noopener">Tangermann et al. (2012)</a><a class="push" href="153.mp4" download>Download film ↓</a></footer>
+<dialog aria-label="Watch the film" id="film">
+  <div class="header"><span>Left or right? · 26 seconds</span><button id="exit" autofocus>Close ×</button></div>
+  <video id="video" controls muted playsinline preload="none" poster="cover.png" src="153.mp4" aria-describedby="film-description"><a href="153.mp4">Open film</a></video>
+  <p id="film-description" hidden>Silent animation showing four trials of a left-or-right guessing task. A person was asked to imagine moving one hand. Four lines of Python use three seconds of electrical activity from 22 scalp sensors to guess the cue. The program gets three of the four examples right. Its 22 characters encode two weights per sensor. The featured program got 242 of 288 trials right for one person, or 84%. Across nine people, programs trained on the other eight averaged 66%.</p>
+</dialog>
+<script>
+const $=id=>document.getElementById(id), RECORD={"channels": ["Fz", "FC3", "FC1", "FCz", "FC2", "FC4", "C5", "C3", "C1", "Cz", "C2", "C4", "C6", "CP3", "CP1", "CPz", "CP2", "CP4", "P1", "Pz", "P2", "POz"], "counts": [198, 162, 242, 175, 157, 181, 154, 247, 201], "trials": [{"cue": "Right", "prediction": "Right"}, {"cue": "Left", "prediction": "Left"}, {"cue": "Right", "prediction": "Left"}, {"cue": "Right", "prediction": "Right"}]},episodes=RECORD.trials, SENSOR=RECORD.channels;
+let ix=0,won=0,cpu=0;
+function guess(input){
+ const event=episodes[ix];won+=+(event.cue===input);cpu+=+(event.cue===event.prediction);
+ $('cue').textContent='The cue was '+event.cue.toLowerCase()+'.';
+ $('compare').textContent='You chose '+input.toLowerCase()+'. Python chose '+event.prediction.toLowerCase()+'.';
+ $('foot').textContent='You  '+won+'/'+(ix+1)+'   ·   Python  '+cpu+'/'+(ix+1);
+ $('guess').hidden=true;$('feedback').hidden=false;
+ $('next').textContent=ix===3?'Play again':'Next →';$('next').focus({preventScroll:true});
+}
+$('left').onclick=()=>guess('Left');$('right').onclick=()=>guess('Right');
+$('next').onclick=()=>{
+ ix=(ix+1)%4;if(!ix)won=cpu=0;
+ $('guess').hidden=false;$('feedback').hidden=true;
+ $('trialNo').textContent='Trial '+(ix+1)+' of 4';
+ [...$('steps').children].forEach((e,i)=>e.className=i==ix?'active':i<ix?'done':'');
+ $('wave').src='t'+(ix+1)+'.png';
+ $('sweep').classList.remove('scan');void $('sweep').offsetWidth;$('sweep').classList.add('scan');
+ $('foot').textContent=ix?'You  '+won+'/'+ix+'   ·   Python  '+cpu+'/'+ix:'Pick a hand to reveal the cue and the computer’s guess.';
+ if($('next').matches(':focus-visible'))$('left').focus({preventScroll:true})
+};
+const modal=$('film'),v=$('video');
+$('watch').onclick=()=>{modal.showModal();v.currentTime=0;v.play().catch(()=>{})};
+$('exit').onclick=()=>modal.close();
+modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});modal.onclose=()=>v.pause();
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('python').textContent);$('copy').textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents($('python'));getSelection().removeAllRanges();getSelection().addRange(r);$('copy').textContent='Selected'}setTimeout(()=>$('copy').textContent='Copy code',1400)};
+const bytes=[...$('python').querySelector('mark').textContent],a=bytes.map(c=>c.charCodeAt(0)-76),u=a.map(t=>Math.floor(t/9)),w=a.map((t,i)=>t-9*u[i]-4);
+function pick(k){
+ [...$('chars').children].forEach((e,i)=>e.setAttribute('aria-pressed',String(i===k)));
+ $('weights').textContent=SENSOR[k]+'   “'+bytes[k]+'”  →  '+u[k]+' and '+w[k];
+ const ctx=$('matrix').getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,440,440);
+ for(let i=0;i<22;i++)for(let j=0;j<22;j++){
+  const n=u[i]*w[j];ctx.fillStyle=n===0?'#eeeef3':n>0?'#6b00b6':'#284abc';
+  ctx.globalAlpha=n===0?1:.13+.87*Math.sqrt(Math.abs(n)/16);ctx.fillRect(j*20,i*20,19,19)
+ }
+ ctx.globalAlpha=1;ctx.strokeStyle='#161320';ctx.lineWidth=3;
+ ctx.strokeRect(1,k*20,438,20);ctx.strokeRect(k*20,1,20,438)
+}
+bytes.forEach((s,i)=>{const el=document.createElement('button');el.textContent=s;el.title=SENSOR[i];el.setAttribute('aria-label',SENSOR[i]+' character '+s);el.onclick=()=>pick(i);$('chars').appendChild(el)});pick(7);
+function highlight(i){
+ [...$('bars').children].forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
+ const n=RECORD.counts[i];$('readout').textContent='Person 0'+(i+1)+' · '+n+'/288 · '+(n/2.88).toFixed(1)+'%';
+}
+RECORD.counts.forEach((n,i)=>{const e=document.createElement('button');e.setAttribute('aria-label','Person '+(i+1)+', '+n+' correct out of 288');e.innerHTML='<span>0'+(i+1)+'</span>';e.style.setProperty('--h',((n/2.88-50)/55*100)+'%');e.onclick=()=>highlight(i);$('bars').append(e)});highlight(2)
+</script><script>if(location.protocol==='file:'){let a=document.querySelector('footer a[download]');a.removeAttribute('download');a.setAttribute('target','_blank');a.textContent='Open film ↗'}</script></body></html>

@@ -1,0 +1,3 @@
+# Keep the EEG 153 downloads byte-for-byte identical to the release.
+column/posts/eeg153/153.py text eol=lf
+column/posts/eeg153/results.csv -text whitespace=cr-at-eol
